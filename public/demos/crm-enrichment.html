@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore synthetic CRM enrichment events, outcomes and audit trails.">
+  <title>CRM Enrichment Monitor</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #f1f4fa;
+      --surface: #fff;
+      --ink: #172237;
+      --muted: #4d5b72;
+      --line: #dce4ef;
+      --accent: #2847a4;
+      --completed: #08785f;
+      --waiting: #2559b0;
+      --review: #946009;
+      --failed: #ad344d;
+      --queued: #5c6385;
+      --shadow: 0 8px 24px #28395e0b;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15px;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); line-height: 1.5; }
+    h1, h2, h3, p, dl, dd, ol { margin: 0; }
+    button, input, select { font: inherit; color: inherit; }
+    button, select { cursor: pointer; }
+    :focus-visible { outline: 3px solid #536ee4; outline-offset: 3px; }
+    .wrap { width: min(1280px, calc(100% - 72px)); margin-inline: auto; }
+    .masthead { background: #111b36; color: #fff; }
+    .masthead .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; }
+    .app-name { display: flex; align-items: center; gap: 11px; font-size: .94rem; font-weight: 700; }
+    .app-mark { display: grid; grid-template-columns: repeat(2, 5px); align-content: center; justify-content: center; gap: 3px; width: 29px; height: 29px; border-radius: 8px; background: #adc0ff; }
+    .app-mark i { width: 5px; height: 5px; border-radius: 1px; background: #25386d; }
+    .app-mark i:last-child { opacity: .47; }
+    .demo-label { display: inline-flex; align-items: center; gap: 8px; flex: none; padding: 5px 12px; border: 1px solid #566898; border-radius: 999px; color: #e6ecff; font-size: .79rem; font-weight: 650; }
+    .demo-label::before, .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .demo-label::before { background: #a6e4cf; }
+    .intro { padding: 36px 0 25px; }
+    h1 { font-size: clamp(2.15rem, 4vw, 3.65rem); letter-spacing: -.058em; line-height: 1.04; }
+    h2 { font-size: 1.26rem; letter-spacing: -.025em; line-height: 1.2; }
+    h3 { font-size: 1.2rem; letter-spacing: -.02em; }
+    .intro p { color: var(--muted); margin-top: 11px; }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .metric, .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 15px; box-shadow: var(--shadow); }
+    .metric { padding: 15px 17px 13px; }
+    .metric dt { font-size: .85rem; font-weight: 680; color: var(--muted); }
+    .metric dd { font-size: 2.15rem; font-weight: 750; line-height: 1.19; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+    .metric:first-child { background: #e6edff; border-color: #ccd9fc; }
+    .metric:first-child dd { color: var(--accent); }
+    .breakdown { padding: 17px 20px; margin-bottom: 16px; }
+    .breakdown h2 { font-size: 1.03rem; margin-bottom: 13px; }
+    .distribution { display: flex; gap: 3px; height: 10px; border-radius: 5px; overflow: hidden; }
+    .segment { flex: var(--count); background: var(--tone); }
+    .legend { display: flex; flex-wrap: wrap; gap: 7px 19px; margin-top: 10px; }
+    .legend .status { padding: 0; background: none; }
+    .legend .status span { color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 500; }
+    .completed { --tone: var(--completed); --tint: #e4f5ee; }
+    .waiting { --tone: var(--waiting); --tint: #e8f0ff; }
+    .review { --tone: var(--review); --tint: #fff1d1; }
+    .failed { --tone: var(--failed); --tint: #fbe9ee; }
+    .queued { --tone: var(--queued); --tint: #edf0f8; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(270px, 1fr); gap: 16px; align-items: start; }
+    .panel-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 20px 19px 0; }
+    #result-count, .muted { color: var(--muted); font-size: .83rem; }
+    .controls { display: flex; align-items: end; gap: 10px; flex-wrap: wrap; padding: 13px 19px 17px; }
+    .field { display: grid; align-content: start; gap: 4px; font-size: .79rem; font-weight: 650; }
+    .search { flex: 1 1 160px; min-width: 0; }
+    input, select, button { min-height: 42px; background: #fff; border: 1px solid #c8d2e3; border-radius: 8px; padding: 7px 10px; }
+    input { width: 100%; }
+    input::placeholder { color: #5e6b80; opacity: 1; }
+    button:hover { border-color: #627bbd; background: #eef3ff; }
+    .reset { color: var(--accent); font-size: .84rem; font-weight: 680; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: .87rem; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid #e5ebf4; }
+    th { background: #f5f7fc; color: var(--muted); font-size: .76rem; font-weight: 670; }
+    th:first-child, td:first-child { padding-left: 19px; }
+    th:last-child, td:last-child { padding-right: 19px; text-align: right; }
+    th:nth-child(4), th:nth-child(5), td:nth-child(4), td:nth-child(5) { text-align: right; font-variant-numeric: tabular-nums; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tr.selected { background: #f0f4ff; }
+    .event-id { color: var(--accent); font-weight: 720; white-space: nowrap; }
+    .status { display: inline-flex; align-items: center; gap: 6px; width: fit-content; padding: 3px 8px; background: var(--tint); color: var(--tone); border-radius: 999px; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+    .inspect { min-height: 36px; padding-block: 4px; color: var(--accent); font-size: .83rem; font-weight: 680; }
+    .inspect[aria-pressed="true"] { background: #e1eaff; border-color: #8eaae7; }
+    .empty { padding: 18px 19px; color: var(--muted); }
+    .audit { scroll-margin-top: 14px; }
+    .audit .panel-heading { border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+    .audit-content { padding: 15px 19px 20px; }
+    .event-heading { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .event-heading small { display: block; font-size: .76rem; color: var(--muted); }
+    .timeline { list-style: none; padding: 0; }
+    .timeline li { position: relative; margin-left: 5px; border-left: 1px solid #cad7ec; padding: 2px 0 13px 16px; }
+    .timeline li:last-child { border-color: transparent; padding-bottom: 0; }
+    .timeline li::before { content: ""; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: #5c77c5; box-shadow: 0 0 0 3px #edf2ff; }
+    .timeline li:last-child::before { background: var(--tone); box-shadow: 0 0 0 3px var(--tint); }
+    .timeline strong, .timeline span { display: block; }
+    .timeline strong { font-size: .85rem; }
+    .timeline span { margin-top: 3px; color: var(--muted); font-size: .79rem; }
+    footer { padding: 19px 0 27px; color: var(--muted); font-size: .81rem; }
+    .sr-only, .cell-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media (max-width: 1040px) {
+      .wrap { width: calc(100% - 40px); }
+      .workspace { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: calc(100% - 28px); }
+      .masthead .wrap { min-height: 58px; gap: 8px; }
+      .app-name { font-size: .83rem; gap: 8px; }
+      .demo-label { padding-inline: 8px; font-size: .72rem; }
+      .intro { padding: 25px 0 18px; }
+      .intro p { font-size: .9rem; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .metric { padding: 10px 12px; }
+      .metric dt { font-size: .77rem; }
+      .metric dd { font-size: 1.75rem; }
+      .breakdown, .controls { padding-inline: 13px; }
+      .legend { gap: 4px 11px; }
+      .panel-heading, .audit-content { padding-inline: 13px; }
+      .search { flex-basis: 100%; }
+      .controls select, .controls .reset { min-height: 44px; }
+      thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      table, tbody { display: block; }
+      tbody { padding: 0 12px 12px; }
+      tbody:empty { padding: 0; }
+      tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 9px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px; }
+      tbody tr + tr { margin-top: 7px; }
+      tbody td, tbody td:first-child, tbody td:last-child, tbody td:nth-child(4), tbody td:nth-child(5) { padding: 0; border: 0; text-align: left; }
+      tbody td:nth-child(2), tbody td:nth-child(6) { text-align: right; }
+      tbody td:nth-child(3) { grid-column: 1 / -1; }
+      tbody td:nth-child(6) { grid-column: 1 / -1; }
+      .inspect { min-height: 44px; }
+      .cell-label { position: static; width: auto; height: auto; margin: 0; clip-path: none; display: inline; color: var(--muted); font-size: .78rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <div class="app-name"><span class="app-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>CRM Enrichment Engine</div>
+      <span class="demo-label">Synthetic demo</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">Enrichment monitor</h1>
+      <p>Track processing outcomes and inspect the audit trail for each demo event.</p>
+    </section>
+    <dl class="metrics" aria-label="Overview of all demo events" id="metrics"></dl>
+    <section class="panel breakdown" aria-labelledby="breakdown-title">
+      <h2 id="breakdown-title">Processing breakdown</h2>
+      <div class="distribution" id="distribution" aria-hidden="true"></div>
+      <div class="legend" id="legend"></div>
+    </section>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="ledger-title">
+        <div class="panel-heading">
+          <h2 id="ledger-title">Event ledger</h2>
+          <p id="result-count" role="status"></p>
+        </div>
+        <div class="controls">
+          <div class="field search"><label for="search">Search events</label><input type="search" id="search" placeholder="Event ID or object type"></div>
+          <div class="field"><label for="filter">Status</label><select id="filter"><option value="">All statuses</option></select></div>
+          <button class="reset" type="button" id="reset">Reset demo</button>
+        </div>
+        <p id="no-results" class="empty" hidden>No matching events. Try a different search or status.</p>
+        <table role="table" aria-label="Synthetic event ledger" id="ledger">
+          <thead role="rowgroup"><tr role="row">
+            <th role="columnheader" scope="col">Event</th><th role="columnheader" scope="col">Object</th>
+            <th role="columnheader" scope="col">Status</th><th role="columnheader" scope="col">Enriched</th>
+            <th role="columnheader" scope="col">Duplicates</th><th role="columnheader" scope="col">Audit</th>
+          </tr></thead>
+          <tbody id="rows" role="rowgroup"></tbody>
+        </table>
+      </section>
+      <section class="panel audit" id="audit-panel" aria-labelledby="audit-title">
+        <div class="panel-heading"><h2 id="audit-title" tabindex="-1">Event audit</h2></div>
+        <div class="audit-content" id="audit" aria-live="polite"></div>
+      </section>
+    </div>
+    <footer>All records and outcomes are simulated. The demo runs locally in your browser.</footer>
+  </main>
+  <script>
+    const events = [
+      {id: "EV-101", type: "Company", status: "completed", enriched: 5, duplicates: 2},
+      {id: "EV-102", type: "Contact", status: "completed", enriched: 1, duplicates: 0},
+      {id: "EV-103", type: "Company", status: "waiting", enriched: 0, duplicates: 0},
+      {id: "EV-104", type: "Contact", status: "review", enriched: 0, duplicates: 1},
+      {id: "EV-105", type: "Contact", status: "completed", enriched: 1, duplicates: 0},
+      {id: "EV-106", type: "Company", status: "failed", enriched: 0, duplicates: 0},
+      {id: "EV-107", type: "Contact", status: "queued", enriched: 0, duplicates: 0},
+      {id: "EV-108", type: "Company", status: "completed", enriched: 3, duplicates: 1},
+    ];
+    const outcomes = {
+      completed: {label: "Completed", title: "Enrichment completed", detail: "Only missing contact fields were filled."},
+      waiting: {label: "Waiting", title: "Provider job pending", detail: "The email lookup can resume from its saved job ID."},
+      review: {label: "Needs review", title: "Identity conflict", detail: "An ambiguous match paused the update for manual review."},
+      failed: {label: "Failed", title: "Processing stopped", detail: "The provider returned an error after the retry limit."},
+      queued: {label: "Queued", title: "Waiting for the worker", detail: "The event is saved and ready for processing."},
+    };
+
+    const byId = id => document.getElementById(id);
+    const statusFilter = byId("filter");
+    const search = byId("search");
+    const rows = byId("rows");
+    const audit = byId("audit");
+    let selectedId = events[0].id;
+
+    function element(tag, text = "", className = "") {
+      const item = document.createElement(tag);
+      item.textContent = text;
+      item.className = className;
+      return item;
+    }
+
+    function statusBadge(status) {
+      return element("span", outcomes[status].label, "status " + status);
+    }
+
+    function renderOverview() {
+      const sum = key => events.reduce((total, event) => total + event[key], 0);
+      const count = status => events.filter(event => event.status === status).length;
+      const metrics = [
+        ["Events received", events.length],
+        ["Completed", count("completed")],
+        ["Contacts enriched", sum("enriched")],
+        ["Duplicates prevented", sum("duplicates")],
+      ];
+      for (const [label, value] of metrics) {
+        const metric = element("div", "", "metric");
+        metric.append(element("dt", label), element("dd", value));
+        byId("metrics").append(metric);
+      }
+      for (const status of Object.keys(outcomes)) {
+        const total = count(status);
+        const segment = element("span", "", "segment " + status);
+        segment.style.setProperty("--count", total);
+        byId("distribution").append(segment);
+        const legendItem = statusBadge(status);
+        legendItem.append(element("span", String(total)));
+        byId("legend").append(legendItem);
+        statusFilter.add(new Option(outcomes[status].label, status));
+      }
+    }
+
+    function renderAudit(event) {
+      if (!event) {
+        audit.replaceChildren(element("p", "Select an event to inspect its processing history.", "muted"));
+        return;
+      }
+      const heading = element("div", "", "event-heading");
+      const identity = element("div");
+      identity.append(element("h3", event.id), element("small", event.type + " creation"));
+      heading.append(identity, statusBadge(event.status));
+
+      const outcome = outcomes[event.status];
+      const steps = [["Receipt saved", "The creation event was recorded in the ledger."]];
+      if (event.status !== "queued") {
+        steps.push(["Identity checked", "The worker evaluated matching and duplicate rules."]);
+      }
+      steps.push([outcome.title, outcome.detail]);
+      const timeline = element("ol", "", "timeline " + event.status);
+      for (const [title, detail] of steps) {
+        const step = element("li");
+        step.append(element("strong", title), element("span", detail));
+        timeline.append(step);
+      }
+      audit.replaceChildren(heading, timeline);
+    }
+
+    function inspect(event) {
+      selectedId = event.id;
+      for (const row of rows.rows) {
+        const selected = row.dataset.id === selectedId;
+        row.classList.toggle("selected", selected);
+        row.querySelector("button").setAttribute("aria-pressed", String(selected));
+      }
+      renderAudit(event);
+      if (matchMedia("(max-width: 1040px)").matches) {
+        byId("audit-title").focus({preventScroll: true});
+        byId("audit-panel").scrollIntoView({block: "start"});
+      }
+    }
+
+    function renderRow(event) {
+      const row = element("tr");
+      row.setAttribute("role", "row");
+      row.dataset.id = event.id;
+      row.classList.toggle("selected", event.id === selectedId);
+      function cell(text = "", className = "") {
+        const item = element("td", text, className);
+        item.setAttribute("role", "cell");
+        row.append(item);
+        return item;
+      }
+      cell(event.id, "event-id");
+      cell(event.type);
+      cell().append(statusBadge(event.status));
+      cell().append(element("span", "Enriched ", "cell-label"), document.createTextNode(event.enriched));
+      cell().append(element("span", "Duplicates ", "cell-label"), document.createTextNode(event.duplicates));
+      const button = element("button", "Inspect", "inspect");
+      button.type = "button";
+      button.setAttribute("aria-label", "Inspect " + event.id);
+      button.setAttribute("aria-pressed", String(event.id === selectedId));
+      button.setAttribute("aria-controls", "audit");
+      button.addEventListener("click", () => inspect(event));
+      cell().append(button);
+      return row;
+    }
+
+    function renderLedger() {
+      const query = search.value.trim().toLowerCase();
+      const visible = events.filter(event =>
+        (!statusFilter.value || event.status === statusFilter.value) &&
+        (event.id.toLowerCase().includes(query) || event.type.toLowerCase().includes(query))
+      );
+      const selected = visible.find(event => event.id === selectedId) || visible[0];
+      selectedId = selected?.id;
+      rows.replaceChildren(...visible.map(renderRow));
+      byId("no-results").hidden = visible.length > 0;
+      byId("ledger").hidden = visible.length === 0;
+      byId("result-count").textContent = visible.length + " of " + events.length + " events";
+      renderAudit(selected);
+    }
+
+    search.addEventListener("input", renderLedger);
+    statusFilter.addEventListener("change", renderLedger);
+    byId("reset").addEventListener("click", () => {
+      search.value = "";
+      statusFilter.value = "";
+      selectedId = events[0].id;
+      renderLedger();
+    });
+    renderOverview();
+    renderLedger();
+  </script>
+</body>
+</html>
