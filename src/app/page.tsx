@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { exploring, integrationGroups, professionalExperience, projects } from "@/data/portfolio";
+import { ProjectOrbit } from "@/components/project-orbit";
 import { ProjectCard } from "@/components/project-card";
 import { SystemMap } from "@/components/system-map";
 
@@ -10,23 +10,7 @@ export default function HomePage() {
 
   return (
     <main>
-      <section className="hero showcase-hero">
-        <div className="shell hero-grid">
-          <div className="hero-copy">
-            <p className="hero-name">Arjun Choudhary</p>
-            <h1>AI &amp; Automation Engineer</h1>
-            <p className="hero-lede">I build workflows and business systems that connect APIs, AI, and operational dashboards.</p>
-            <div className="hero-actions">
-              <Link className="button button-primary" href="/demos/crm-enrichment.html">Try the CRM demo <ArrowRight size={16} /></Link>
-              <Link className="button button-secondary" href="/projects">All projects</Link>
-            </div>
-          </div>
-          <figure className="hero-preview">
-            <Image src="/projects/crm-monitor.webp" alt="CRM Enrichment Engine showing event outcomes and an audit timeline" width={960} height={540} sizes="(max-width: 760px) 100vw, 550px" priority />
-            <figcaption>CRM Enrichment Engine · synthetic demo</figcaption>
-          </figure>
-        </div>
-      </section>
+      <ProjectOrbit />
       <section className="section-pad featured-section" aria-labelledby="featured-title">
         <div className="shell">
           <div className="section-heading"><h2 id="featured-title">Featured personal projects</h2></div>
