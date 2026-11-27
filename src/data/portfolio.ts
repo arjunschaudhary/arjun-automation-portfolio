@@ -173,8 +173,9 @@ export const exploring = [
 export const integrationGroups = [
   { label: "Automation", items: ["n8n", "Apps Script", "Webhooks", "Schedulers"] },
   { label: "AI", items: ["OpenAI", "Gemini", "AI calling assistants"] },
-  { label: "Data & operations", items: ["Google Sheets", "AppSheet", "Zoho", "Supabase"] },
+  { label: "Data & operations", items: ["Google Sheets", "PostgreSQL", "HubSpot", "AppSheet", "Zoho", "Supabase"] },
   { label: "Communication", items: ["Gmail", "WhatsApp APIs", "WebinarJam", "Freshdesk exploration"] },
   { label: "Workspace & documents", items: ["Google Docs", "Drive", "Calendar", "Odoo Sign"] },
   { label: "Applications", items: ["React", "Next.js", "TypeScript", "Vercel"] },
+  { label: "Backend & APIs", items: ["Python", "FastAPI", "Docker", "SerpAPI"] },
 ];

@@ -17,7 +17,7 @@
   padding-block: clamp(44px, 7vh, 76px) clamp(36px, 5vh, 54px);
   grid-template-columns: minmax(0, 1fr) minmax(280px, 1.65fr) minmax(0, 1fr);
   grid-template-areas: "west intro east" ". south .";
-  --orbit-duration: 24s;
+  --orbit-duration: 38s;
   gap: 8px clamp(14px, 2vw, 30px);
   align-items: center;
   justify-items: center;
@@ -77,7 +77,7 @@
   border-radius: 999px;
   background: #0f1c20;
   color: var(--tool-color);
-  font: 650 .72rem/1.1 "Cabinet", sans-serif;
+  font: 650 .76rem/1.1 "Cabinet", sans-serif;
   white-space: nowrap;
   box-shadow: 0 3px 12px #050b1166;
 }
@@ -168,7 +168,9 @@
 
 .invitation { color: #c4d4cb; margin: 16px 0 7px; font-size: 1.05rem; }
 
-.indexLink {
+.links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 20px; }
+
+.indexLink, .stackLink {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
@@ -178,6 +180,8 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+.stackLink { color: #c4d4cb; }
 
 .west {
   grid-area: west;
@@ -237,7 +241,7 @@
 
 .card:is(:hover, :focus-visible) { border-color: var(--accent); box-shadow: 0 10px 32px #020806aa; }
 .card:is(:hover, :focus-visible) .arrow { color: #07140d; background: var(--accent); border-color: var(--accent); }
-.card:focus-visible, .indexLink:focus-visible { outline: 3px solid var(--mint); outline-offset: 4px; }
+.card:focus-visible, .links a:focus-visible { outline: 3px solid var(--mint); outline-offset: 4px; }
 
 @media (prefers-reduced-motion: no-preference) {
   .card { animation: arrive .85s cubic-bezier(.16, 1, .3, 1) var(--delay) backwards; }
@@ -249,39 +253,70 @@
   to { opacity: 1; transform: none; }
 }
 
+.launchIcon, .cardStack { display: none; }
+
 @media (max-width: 740px) {
+  :global(body):has(.orbit) :global(.contact-float) { display: none; }
+
   .stage {
-    width: min(450px, 100% - 32px);
+    width: min(470px, 100% - 32px);
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "intro" "motion" "west" "east" "south";
-    gap: 9px;
-    padding-block: 28px 32px;
+    grid-template-areas: "intro" "west" "east" "south";
+    gap: 10px;
+    padding-block: 24px 28px;
   }
 
-  .intro { padding: 0 0 6px; }
-  .role { margin-bottom: 9px; }
-  .intro h1 { font-size: clamp(2.25rem, 9vw, 3rem); max-width: none; }
-  .invitation { margin: 9px 0 0; font-size: 1rem; }
-  .paths {
-    inset-inline: -46%;
-    mask-image: linear-gradient(transparent 30%, #000b 53%, transparent);
-  }
-  .motion { position: relative; grid-area: motion; width: min(100%, 360px); height: 74px; }
-  .track { inset: 1px 52px 1px 6px; }
-  .tool { padding: 5px; }
-  .tool span { display: none; }
-  .pause { top: 50%; bottom: auto; transform: translateY(-50%); }
+  .intro { width: 100%; padding: 0 0 6px; text-align: left; }
+  .role { margin-bottom: 8px; }
+  .intro h1 { max-width: none; font-size: clamp(2rem, 8.7vw, 3rem); letter-spacing: -.037em; }
+  .invitation { margin: 8px 0 2px; font-size: .99rem; }
+  .links { justify-content: start; }
+  .links a { font-size: .92rem; }
+  .motion { display: none; }
+  .paths { mask-image: linear-gradient(transparent 24%, #0009 70%, transparent); }
 
   .card {
     width: 100%;
-    grid-template-columns: clamp(60px, 19vw, 94px) minmax(0, 1fr) auto;
-    column-gap: 9px;
-    --from-x: 0px;
-    --from-y: 18px;
-    --tilt: 0deg;
+    min-height: 81px;
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    column-gap: 11px;
+    padding: 8px 10px;
+    animation: none;
   }
-  .frame { grid-column: auto; height: 62px; aspect-ratio: auto; }
-  .frame img { object-position: top left; }
-  .caption { padding: 6px 0; }
-  .arrow { margin-right: 2px; }
+
+  .frame { display: none; }
+  .launchIcon {
+    display: grid;
+    z-index: 1;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, #1b282e);
+    border-radius: 10px;
+    background: #15242a;
+    color: var(--accent);
+  }
+  .west::after, .east::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: 30px;
+    top: calc(50% + 20px);
+    width: 1px;
+    height: calc(100% - 30px);
+    background: #4f7473;
+    pointer-events: none;
+  }
+  .caption { padding: 0; }
+  .label { font-size: .635rem; letter-spacing: .055em; }
+  .action { margin-top: 3px; }
+  .cardStack {
+    display: block;
+    margin-top: 3px;
+    color: #bacac8;
+    font-size: .74rem;
+    line-height: 1.28;
+  }
+  .arrow { width: 24px; height: 24px; margin: 0; }
+  .arrow svg { width: 14px; height: 14px; }
 }

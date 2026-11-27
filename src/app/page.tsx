@@ -36,7 +36,7 @@ export default function HomePage() {
           <SystemMap />
         </div>
       </section>
-      <section className="section-pad section-tint">
+      <section className="section-pad section-tint" id="tools-and-integrations">
         <div className="shell">
           <div className="section-heading"><h2>Tools &amp; integrations</h2></div>
           <div className="integration-grid">

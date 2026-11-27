@@ -395,7 +395,7 @@ body { background: radial-gradient(circle at 84% 3%, rgba(29, 112, 78, .18), tra
 .project-cta:hover { text-decoration: underline; }
 .project-preview { border-bottom: 1px solid var(--line); }
 .operating-section .system-map { max-width: 740px; margin-inline: auto; }
-#professional-experience { scroll-margin-top: 78px; }
+#professional-experience, #tools-and-integrations { scroll-margin-top: 78px; }
 
 .job-demo { padding: clamp(28px, 5vw, 70px) 0 90px; }
 .job-demo .back-link { margin-bottom: 20px; }
