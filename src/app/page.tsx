@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Briefcase, CheckCircle2, Clock, MapPin } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock, MapPin } from "lucide-react";
 import { exploring, integrationGroups, professionalExperience, projects, site } from "@/data/portfolio";
 import { ProjectOrbit } from "@/components/project-orbit";
 import { ProjectCard } from "@/components/project-card";
@@ -14,7 +14,6 @@ export default function HomePage() {
       <section className="at-a-glance" aria-label="At a glance">
         <div className="shell at-a-glance-row">
           <span><MapPin size={15} /> {site.location}</span>
-          <span><Briefcase size={15} /> About 6 months professional automation experience</span>
           <span><Clock size={15} /> Open to remote full-time, freelance and junior roles</span>
           <Link href="/about">Background &amp; results <ArrowRight size={15} /></Link>
         </div>
