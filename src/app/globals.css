@@ -118,7 +118,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .cta-card .eyebrow { color: var(--mint); }
 .cta-card p { max-width: 680px; margin: 14px 0 0; color: #d2e7df; }
 .cta-card .button { position: relative; z-index: 1; flex: none; }
-.site-footer { margin-top: 40px; border-top: 1px solid var(--line); background: white; }
+.site-footer { margin-top: 40px; padding-bottom: 92px; border-top: 1px solid var(--line); background: white; }
 .footer-wrap { padding: 38px 0; display: flex; justify-content: space-between; gap: 30px; }
 .footer-wrap p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
 .footer-links { display: flex; align-items: center; gap: 20px; color: var(--muted); font-size: 13px; }
@@ -287,6 +287,10 @@ body { background: radial-gradient(circle at 84% 3%, rgba(29, 112, 78, .18), tra
 .contact-form-success { display: flex; align-items: center; gap: 8px; color: var(--mint); }
 .contact-form-error { color: #ffc6ab; }
 .contact-honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Floating contact pill: fixed, so it floats over whatever scrolls under the
+   bottom-right corner. It is hidden on /contact (see ContactFloat) where it
+   covered the form, and the footer carries bottom padding so page-end
+   content can scroll clear of it. The h1-h4 word-spacing fix above is untouched. */
 .contact-float { position: fixed; right: 24px; bottom: 24px; z-index: 45; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 15px; border: 1px solid #3d705a; border-radius: 999px; color: #03110b; background: var(--green); box-shadow: 0 16px 38px rgba(0,0,0,.35); font-size: 14px; font-weight: 750; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
 .contact-float:hover { transform: translateY(-3px); background: #64e8af; box-shadow: 0 20px 42px rgba(0,0,0,.44); }
 .quick-view-button { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; color: var(--green); background: transparent; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
@@ -348,7 +352,8 @@ body { background: radial-gradient(circle at 84% 3%, rgba(29, 112, 78, .18), tra
   .demo-body { grid-template-columns: 1fr; }
   .demo-sidebar { display: none; }
   .demo-layout { grid-template-columns: 1fr; }
-  .contact-float { right: 14px; bottom: 14px; }
+  .contact-float { right: 14px; bottom: 14px; bottom: max(14px, env(safe-area-inset-bottom)); width: 44px; min-height: 44px; padding: 0; justify-content: center; }
+  .contact-float span { display: none; }
   .system-node-edge { width: 100%; }
   .system-middle-row { grid-template-columns: 1fr; gap: 9px; }
   .system-middle-row::before { top: 8%; bottom: 8%; left: 50%; right: auto; border-top: 0; border-left: 1px solid #355b4a; }
@@ -480,3 +485,4 @@ body { background: radial-gradient(circle at 84% 3%, rgba(29, 112, 78, .18), tra
 @media (max-width: 500px) {
   .basics-facts { grid-template-columns: 1fr; }
 }
+
