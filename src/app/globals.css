@@ -18,7 +18,11 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; color: var(--ink); background: var(--paper); font-family: "Cabinet", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 16px; line-height: 1.6; }
-h1, h2, h3, h4 { font-family: "Clash", "Cabinet", ui-sans-serif, sans-serif; }
+/* Clash Display's space glyph is only 0.154em wide, and headings also use
+   negative letter-spacing (down to -.058em), so word gaps collapsed to
+   ~0.10em and headings read as one run-on word. Explicit word-spacing
+   restores a normal ~0.24em gap without changing the tight letter fit. */
+h1, h2, h3, h4 { font-family: "Clash", "Cabinet", ui-sans-serif, sans-serif; word-spacing: .14em; }
 a { color: inherit; text-decoration: none; }
 button, a { -webkit-tap-highlight-color: transparent; }
 .shell { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
