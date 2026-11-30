@@ -513,7 +513,7 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
    of animating on page load below the fold. Tilt lives in --tilt so the
    scroll-reveal transform can keep it. */
 .exploring-grid article { position: relative; transform: rotate(var(--tilt, 0deg)); }
-.exploring-grid article[data-reveal] { opacity: 0; transform: none; transition: none; }
+html.js-reveal .exploring-grid article[data-reveal] { opacity: 0; transform: none; transition: none; }
 .exploring-grid article[data-reveal].is-visible { opacity: 1; animation: settle-in .55s cubic-bezier(.2,.75,.25,1) both; }
 .exploring-grid article:nth-child(odd) { --tilt: -.7deg; }
 .exploring-grid article:nth-child(even) { --tilt: .6deg; }
@@ -530,7 +530,7 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .work-node::before { content: ""; position: absolute; top: -10px; left: 18px; width: 56px; height: 18px; transform: rotate(-3deg); background: rgba(15,95,92,.28); border: 1px solid rgba(15,95,92,.2); }
 .work-node:nth-child(odd) { --node-tilt: -.5deg; }
 .work-node:nth-child(even) { --node-tilt: .5deg; }
-.work-node[data-reveal] { transform: translateY(12px) rotate(var(--node-tilt, 0deg)); }
+html.js-reveal .work-node[data-reveal] { transform: translateY(12px) rotate(var(--node-tilt, 0deg)); }
 .work-node[data-reveal].is-visible { transform: rotate(var(--node-tilt, 0deg)); }
 
 /* Project cards tilt a touch on hover, like a card picked up off the bench. */
@@ -541,7 +541,9 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
    One small IntersectionObserver (src/components/scroll-reveal.tsx) adds
    .is-visible once an element scrolls into view; nothing animates on page
    load below the fold. Keep delays short so reading is never blocked. */
-[data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity .6s ease var(--reveal-delay, 0s), transform .6s cubic-bezier(.2,.75,.25,1) var(--reveal-delay, 0s); }
+/* Hidden only when JS has run: ScrollReveal adds .js-reveal to <html> before
+   observing. Without JS, or if JS fails, content is visible by default. */
+html.js-reveal [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity .6s ease var(--reveal-delay, 0s), transform .6s cubic-bezier(.2,.75,.25,1) var(--reveal-delay, 0s); }
 [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
 
 /* Project cards rise in sequence within a grid; hover lift still works
