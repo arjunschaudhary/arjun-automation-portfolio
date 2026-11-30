@@ -19,9 +19,64 @@ export const site = {
   github: "https://github.com/arjunschaudhary",
   linkedin: "https://www.linkedin.com/in/arjun-s-choudhary-789535161",
   email: "arjunschoudhary.work@gmail.com",
+  location: "Delhi NCR, India",
 };
 
 export const capabilities = ["AI Automation", "n8n & Workflow Automation", "APIs & Webhooks", "Business Process Automation", "AI Agents", "Data & Operational Systems"];
+
+export const employmentHistory = [
+  {
+    role: "Automation Intern",
+    company: "Help Study Abroad / Migrant Minds",
+    dates: "Jun 2026 – Present",
+    summary: "n8n/Zoho webinar workflows, TeleCRM follow-ups, WhatsApp/Gmail/RCS campaigns and SEO monitoring.",
+    highlights: [
+      "Webinar reminder batch cut from 15–20 minutes to about 1–2 minutes.",
+      "Built and tested multi-sender outreach, Meta Instagram and AI-calling workflows.",
+    ],
+  },
+  {
+    role: "Automation Intern",
+    company: "Jarurat Care Foundation",
+    dates: "May – Sep 2026",
+    summary: "HR offer-letter automation and the HR lifecycle platform (React, Supabase).",
+    highlights: [
+      "Approval-based offer-letter workflow with record validation, PDF generation and signed-offer verification.",
+      "HR lifecycle platform covering offers, probation, verification, performance and exit feedback.",
+    ],
+  },
+];
+
+export const otherWork =
+  "Also worked across WayGood EdTech and ZobsAI, and on projects for Brookstone, Zeroth Care and 1GT. Mentored an automation intern.";
+
+export const measuredOutcomes = [
+  {
+    value: "15–20 min → 1–2 min",
+    label: "Webinar reminder batch runtime",
+    note: "Time-sensitive reminder batch at Help Study Abroad / Migrant Minds.",
+  },
+  {
+    value: "38,281",
+    label: "URLs migrated to n8n + Supabase",
+    note: "SEO monitoring inventory moved from Make / Google Sheets.",
+  },
+  {
+    value: "200+",
+    label: "n8n workflows built",
+    note: "Built for the organisation across lead, webinar, HR and SEO operations.",
+  },
+];
+
+export const education = [
+  { title: "Senior Secondary (Class XII)", detail: "CBSE" },
+  { title: "Google AI Essentials & Prompting Essentials", detail: "Coursera · 2026" },
+  { title: "Foundation Course on AI Readiness", detail: "IICT · 2026" },
+];
+
+export const availability =
+  "Open to paid remote full-time, part-time, freelance and scoped project work, including international remote work while based in India. About 5–10 hours per week for flexible part-time or project-based engagements. Also open to internships and junior roles.";
+
 
 export const projects: Project[] = [
   {

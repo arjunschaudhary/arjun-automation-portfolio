@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { BadgeCheck, CopyCheck, Database, GitBranch, Network, Route, ScanSearch, ShieldCheck, UserCheck } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, BadgeCheck, Briefcase, Clock, CopyCheck, Database, GitBranch, GraduationCap, Mail, MapPin, Network, Route, ScanSearch, ShieldCheck, UserCheck } from "lucide-react";
+import { availability, education, employmentHistory, measuredOutcomes, otherWork, site } from "@/data/portfolio";
 
 export const metadata: Metadata = {
   title: "About",
@@ -33,6 +35,48 @@ export default function AboutPage() {
       </section>
       <section className="section-pad">
         <div className="shell">
+          <section className="employer-basics" aria-labelledby="background">
+            <div className="section-heading">
+              <div><span className="eyebrow">Background</span><h2 id="background">The short version for hiring.</h2></div>
+              <p>Dates, employers, education and measured results — the things a first screen needs.</p>
+            </div>
+            <dl className="basics-facts">
+              <div><dt><MapPin size={14} /> Location</dt><dd>{site.location}</dd></div>
+              <div><dt><Briefcase size={14} /> Experience</dt><dd>About 6 months in professional automation roles, since June 2026</dd></div>
+              <div><dt><Clock size={14} /> Availability</dt><dd>Open to remote full-time, part-time, freelance and junior roles</dd></div>
+              <div><dt><Mail size={14} /> Contact</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+            </dl>
+            <h3>Employment</h3>
+            <ol className="basics-timeline">
+              {employmentHistory.map((job) => <li key={job.company}>
+                <span className="basics-dates">{job.dates}</span>
+                <div>
+                  <h4>{job.role}</h4>
+                  <span className="basics-company">{job.company}</span>
+                  <p>{job.summary}</p>
+                  <ul>{job.highlights.map((point) => <li key={point}>{point}</li>)}</ul>
+                </div>
+              </li>)}
+            </ol>
+            <p className="basics-note">{otherWork}</p>
+            <h3>Measured results</h3>
+            <div className="basics-metrics">
+              {measuredOutcomes.map((outcome) => <article key={outcome.label}>
+                <strong>{outcome.value}</strong><span>{outcome.label}</span><small>{outcome.note}</small>
+              </article>)}
+            </div>
+            <div className="basics-two-col">
+              <div>
+                <h3><GraduationCap size={20} /> Education</h3>
+                <ul>{education.map((item) => <li key={item.title}><strong>{item.title}</strong> — {item.detail}</li>)}</ul>
+              </div>
+              <div>
+                <h3>Availability</h3>
+                <p>{availability}</p>
+                <Link className="button button-primary" href="/contact">Contact Arjun <ArrowRight size={16} /></Link>
+              </div>
+            </div>
+          </section>
           <section className="how-work-section" aria-labelledby="how-i-work">
             <div className="how-work-heading">
               <div><span className="eyebrow">Working method</span><h2 className="how-work-title" id="how-i-work" aria-label="How I work"><span aria-hidden="true">How</span><span aria-hidden="true">I</span><span aria-hidden="true">work</span></h2></div>
