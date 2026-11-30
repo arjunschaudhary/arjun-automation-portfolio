@@ -131,9 +131,10 @@
   background: #fffdf6;
   cursor: pointer;
   pointer-events: auto;
+  transition: transform .2s ease, color .2s ease, border-color .2s ease;
 }
 
-.pause:hover { color: var(--terra); border-color: var(--terra); }
+.pause:hover { color: var(--terra); border-color: var(--terra); transform: scale(1.08); }
 .pauseInput:focus-visible + .pause { outline: 3px solid var(--terra); outline-offset: 3px; }
 .pause .playIcon, .pauseInput:checked + .pause .pauseIcon { display: none; }
 .pauseInput:checked + .pause .playIcon { display: block; }
@@ -142,8 +143,12 @@
   .tool, .dot {
     animation: circulate var(--orbit-duration) linear infinite;
     animation-delay: calc(-1 * var(--phase) * var(--orbit-duration));
+    will-change: offset-distance;
   }
   .pauseInput:checked ~ .track :is(.tool, .dot) { animation-play-state: paused; }
+  /* Hero intro rises gently on load — it is the first viewport, so a load
+     animation is correct here, unlike below-the-fold sections. */
+  .intro { animation: rise-in .7s cubic-bezier(.2,.75,.25,1) both; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -235,7 +240,7 @@
   padding: 6px;
   background: #fffdf6;
   box-shadow: 0 12px 28px rgba(120, 70, 20, .12);
-  transition: border-color .18s, box-shadow .18s;
+  transition: border-color .18s, box-shadow .18s, transform .25s ease;
 }
 
 .frame {
@@ -253,7 +258,7 @@
 .action { display: block; margin-top: 4px; font: 650 clamp(1rem, 1.5vw, 1.18rem)/1.2 "Clash", sans-serif; }
 .arrow { display: grid; place-items: center; width: 29px; height: 29px; margin-right: 6px; border: 1px solid #d8c9a8; border-radius: 50%; color: var(--accent); }
 
-.card:is(:hover, :focus-visible) { border-color: var(--accent); box-shadow: 0 10px 32px rgba(120, 70, 20, .16); }
+.card:is(:hover, :focus-visible) { border-color: var(--accent); box-shadow: 0 10px 32px rgba(120, 70, 20, .16); transform: translateY(-3px); }
 .card:is(:hover, :focus-visible) .arrow { color: #fffdf6; background: var(--accent); border-color: var(--accent); }
 .card:focus-visible, .links a:focus-visible { outline: 3px solid var(--terra); outline-offset: 4px; }
 
@@ -263,7 +268,7 @@
 }
 
 @keyframes arrive {
-  from { opacity: .15; transform: translate(var(--from-x), var(--from-y)) rotate(var(--tilt)) scale(.95); }
+  from { opacity: 0; transform: translate(var(--from-x), var(--from-y)) rotate(var(--tilt)) scale(.96); }
   to { opacity: 1; transform: none; }
 }
 

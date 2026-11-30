@@ -3,6 +3,7 @@ import Script from "next/script";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ContactFloat } from "@/components/contact-float";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { site } from "@/data/portfolio";
 import "./globals.css";
 
@@ -36,6 +37,7 @@ export default function RootLayout({
         <div id="main-content">{children}</div>
         <ContactFloat />
         <SiteFooter />
+        <ScrollReveal />
 
         <Script id="vercel-analytics-init" strategy="afterInteractive">
           {`window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };`}

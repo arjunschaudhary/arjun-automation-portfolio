@@ -5,7 +5,7 @@ import type { Project } from "@/data/portfolio";
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="project-card">
+    <article className="project-card" data-reveal>
       {project.preview && (
         <Image
           className="project-preview"
