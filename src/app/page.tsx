@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { exploring, integrationGroups, professionalExperience, projects } from "@/data/portfolio";
+import { ArrowRight, CheckCircle2, Clock, MapPin } from "lucide-react";
+import { exploring, integrationGroups, professionalExperience, projects, site } from "@/data/portfolio";
 import { ProjectOrbit } from "@/components/project-orbit";
 import { ProjectCard } from "@/components/project-card";
 import { SystemMap } from "@/components/system-map";
@@ -11,6 +11,13 @@ export default function HomePage() {
   return (
     <main>
       <ProjectOrbit />
+      <section className="at-a-glance" aria-label="At a glance">
+        <div className="shell at-a-glance-row">
+          <span><MapPin size={15} /> {site.location}</span>
+          <span><Clock size={15} /> Open to remote full-time, freelance and junior roles</span>
+          <Link href="/about">Background &amp; results <ArrowRight size={15} /></Link>
+        </div>
+      </section>
       <section className="section-pad featured-section" aria-labelledby="featured-title">
         <div className="shell">
           <div className="section-heading"><h2 id="featured-title">Featured personal projects</h2></div>

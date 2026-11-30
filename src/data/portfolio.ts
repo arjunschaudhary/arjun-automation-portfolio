@@ -19,9 +19,32 @@ export const site = {
   github: "https://github.com/arjunschaudhary",
   linkedin: "https://www.linkedin.com/in/arjun-s-choudhary-789535161",
   email: "arjunschoudhary.work@gmail.com",
+  location: "Delhi NCR, India",
 };
 
 export const capabilities = ["AI Automation", "n8n & Workflow Automation", "APIs & Webhooks", "Business Process Automation", "AI Agents", "Data & Operational Systems"];
+
+export const measuredOutcomes = [
+  {
+    value: "15–20 min → 1–2 min",
+    label: "Webinar reminder batch runtime",
+    note: "Time-sensitive reminder batch at Help Study Abroad / Migrant Minds.",
+  },
+  {
+    value: "38,281",
+    label: "URLs migrated to n8n + Supabase",
+    note: "SEO monitoring inventory moved from Make / Google Sheets.",
+  },
+  {
+    value: "200+",
+    label: "n8n workflows built",
+    note: "Built for the organisation across lead, webinar, HR and SEO operations.",
+  },
+];
+
+export const availability =
+  "Open to paid remote full-time, part-time, freelance and scoped project work, including international remote work while based in India. About 5–10 hours per week for flexible part-time or project-based engagements. Also open to internships and junior roles.";
+
 
 export const projects: Project[] = [
   {

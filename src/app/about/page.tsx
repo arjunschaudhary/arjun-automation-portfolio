@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { BadgeCheck, CopyCheck, Database, GitBranch, Network, Route, ScanSearch, ShieldCheck, UserCheck } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, BadgeCheck, Clock, CopyCheck, Database, GitBranch, Mail, MapPin, Network, Route, ScanSearch, ShieldCheck, UserCheck } from "lucide-react";
+import { availability, measuredOutcomes, site } from "@/data/portfolio";
 
 export const metadata: Metadata = {
   title: "About",
@@ -33,6 +35,30 @@ export default function AboutPage() {
       </section>
       <section className="section-pad">
         <div className="shell">
+          <section className="employer-basics" aria-labelledby="background">
+            <div className="section-heading">
+              <div><span className="eyebrow">Background</span><h2 id="background">The short version for hiring.</h2></div>
+              <p>Location, availability and measured results — the things a first screen needs.</p>
+            </div>
+            <dl className="basics-facts">
+              <div><dt><MapPin size={14} /> Location</dt><dd>{site.location}</dd></div>
+              <div><dt><Clock size={14} /> Availability</dt><dd>Open to remote full-time, part-time, freelance and junior roles</dd></div>
+              <div><dt><Mail size={14} /> Contact</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+            </dl>
+            <h3>Measured results</h3>
+            <div className="basics-metrics">
+              {measuredOutcomes.map((outcome) => <article key={outcome.label}>
+                <strong>{outcome.value}</strong><span>{outcome.label}</span><small>{outcome.note}</small>
+              </article>)}
+            </div>
+            <div className="basics-two-col">
+              <div>
+                <h3>Availability</h3>
+                <p>{availability}</p>
+                <Link className="button button-primary" href="/contact">Contact Arjun <ArrowRight size={16} /></Link>
+              </div>
+            </div>
+          </section>
           <section className="how-work-section" aria-labelledby="how-i-work">
             <div className="how-work-heading">
               <div><span className="eyebrow">Working method</span><h2 className="how-work-title" id="how-i-work" aria-label="How I work"><span aria-hidden="true">How</span><span aria-hidden="true">I</span><span aria-hidden="true">work</span></h2></div>
