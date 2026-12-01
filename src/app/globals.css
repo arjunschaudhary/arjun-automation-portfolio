@@ -316,9 +316,9 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .quick-view-flow span { min-height: 80px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: #f2e7cd; font-size: 12px; line-height: 1.35; }
 .quick-view-flow small { display: block; margin-bottom: 7px; color: var(--terra); font-family: "SFMono-Regular", Consolas, monospace; font-size: 9px; }
 .quick-view-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
-.hero-copy, .hero-panel { animation: rise-in .65s cubic-bezier(.2,.75,.25,1) both; }
+.hero-copy, .hero-panel { animation: rise-in .65s cubic-bezier(.2,.75,.25,1) backwards; }
 .hero-panel { animation-delay: .08s; }
-@keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes rise-in { from { transform: translateY(14px); } to { transform: translateY(0); } }
 
 @media (max-width: 980px) {
   .hero-grid { grid-template-columns: 1fr; gap: 50px; }
@@ -492,42 +492,83 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
   .basics-facts { grid-template-columns: 1fr; }
 }
 
-/* --- Warm Workshop Studio: hand-drawn details + tactile animation --- */
+/* --- Warm Workshop Studio: hand-drawn details + safe load animation --- */
 /* Text on the dark teal system nodes must stay light. */
 .system-node small { color: #c9d8cf; }
 .system-node-top, .system-node .system-step { color: #f2c14e; }
 .system-output-node small { color: #f6ddd0; }
 .principles-section p { color: #cfe0d8; }
 
-/* Hand-drawn terracotta squiggle under section headings. It is always
-   drawn: the scroll-reveal system that used to draw it on scroll was
-   removed because it left content hidden, so the squiggle is now a
-   static underline. */
-.section-heading h2 { padding-bottom: 12px; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='8' viewBox='0 0 180 8'><path d='M2 5 Q 24 1 46 5 T 90 5 T 134 5 T 178 5' fill='none' stroke='%23c65a2e' stroke-width='2.5' stroke-linecap='round'/></svg>"); background-repeat: no-repeat; background-position: 0 100%; background-size: 180px 8px; }
+/* SAFE ANIMATION RULE — the scroll-reveal system was removed because it
+   hid content on client-side navigation. Every animation below is plain
+   CSS @keyframes that runs once on page load. Nothing starts hidden:
+   no zero-opacity starts, no hidden-visibility states, no off-screen
+   resting transform.
+   Keyframes move transform, background-size or box-shadow only, use
+   fill-mode `backwards` (so after the animation ends the element returns
+   to its normal styles, including hover lifts), and end exactly at the
+   element's resting state. With animations disabled, or if CSS fails,
+   everything is simply visible. */
+
+/* Hand-drawn terracotta squiggle under section headings: it draws itself
+   left-to-right on load by growing its background. The heading text is
+   fully visible throughout; without animation the underline is drawn. */
+.section-heading h2 { padding-bottom: 12px; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='8' viewBox='0 0 180 8'><path d='M2 5 Q 24 1 46 5 T 90 5 T 134 5 T 178 5' fill='none' stroke='%23c65a2e' stroke-width='2.5' stroke-linecap='round'/></svg>"); background-repeat: no-repeat; background-position: 0 100%; background-size: 180px 8px; animation: squiggle-draw .9s ease-out .1s backwards; }
+@keyframes squiggle-draw { from { background-size: 0 8px; } to { background-size: 180px 8px; } }
+
+/* Cards rise a few pixels on load, staggered — transform only. */
+@keyframes card-rise { from { transform: translateY(12px); } to { transform: translateY(0); } }
+.project-grid .project-card, .featured-grid .project-card { animation: card-rise .55s cubic-bezier(.2,.75,.25,1) backwards; }
+.project-grid .project-card:nth-child(2), .featured-grid .project-card:nth-child(2) { animation-delay: .07s; }
+.project-grid .project-card:nth-child(3), .featured-grid .project-card:nth-child(3) { animation-delay: .14s; }
+.project-grid .project-card:nth-child(4), .featured-grid .project-card:nth-child(4) { animation-delay: .21s; }
+.project-grid .project-card:nth-child(5), .featured-grid .project-card:nth-child(5) { animation-delay: .28s; }
+.integration-grid article, .basics-metrics article, .principle-grid .principle-control { animation: card-rise .55s cubic-bezier(.2,.75,.25,1) backwards; }
+.integration-grid article:nth-child(2), .basics-metrics article:nth-child(2), .principle-grid .principle-control:nth-child(2) { animation-delay: .07s; }
+.integration-grid article:nth-child(3), .basics-metrics article:nth-child(3), .principle-grid .principle-control:nth-child(3) { animation-delay: .14s; }
+.integration-grid article:nth-child(4), .principle-grid .principle-control:nth-child(4) { animation-delay: .21s; }
+.contact-link { animation: card-rise .55s cubic-bezier(.2,.75,.25,1) backwards; }
+.contact-link:nth-child(2) { animation-delay: .07s; }
+.contact-link:nth-child(3) { animation-delay: .14s; }
 
 /* Sticky-note exploring / experience cards: slight tilt and tape.
-   Tilt lives in --tilt. No scroll-reveal: cards are always visible. */
-.exploring-grid article { position: relative; transform: rotate(var(--tilt, 0deg)); }
+   Tilt lives in --tilt. The settle animation ends at the resting tilt,
+   so cards are never hidden and keep their tilt after it ends. */
+.exploring-grid article { position: relative; transform: rotate(var(--tilt, 0deg)); animation: note-settle .6s cubic-bezier(.2,.75,.25,1) backwards; }
 .exploring-grid article:nth-child(odd) { --tilt: -.7deg; }
 .exploring-grid article:nth-child(even) { --tilt: .6deg; }
+.exploring-grid article:nth-child(2) { animation-delay: .06s; }
+.exploring-grid article:nth-child(3) { animation-delay: .12s; }
+.exploring-grid article:nth-child(4) { animation-delay: .18s; }
 .exploring-grid article:nth-child(3n) { background: var(--note); }
 .exploring-grid article::before { content: ""; position: absolute; top: -9px; left: 50%; width: 64px; height: 18px; transform: translateX(-50%) rotate(-2deg); background: rgba(233,161,59,.45); border: 1px solid rgba(233,161,59,.35); }
+@keyframes note-settle { from { transform: translateY(10px) rotate(calc(var(--tilt, 0deg) + 2deg)); } to { transform: translateY(0) rotate(var(--tilt, 0deg)); } }
 
 /* Workbench steps: terracotta top edge, teal tape, slight tilt.
-   Tilt lives in --node-tilt and applies directly; no scroll-reveal. */
-.work-node { border-top: 4px solid var(--terra); transform: rotate(var(--node-tilt, 0deg)); }
+   Tilt lives in --node-tilt. Steps settle in sequence on load, and the
+   little connector line between them draws from 0 to full width. */
+.work-node { border-top: 4px solid var(--terra); transform: rotate(var(--node-tilt, 0deg)); animation: step-settle .55s cubic-bezier(.2,.75,.25,1) backwards; }
 .work-node::before { content: ""; position: absolute; top: -10px; left: 18px; width: 56px; height: 18px; transform: rotate(-3deg); background: rgba(15,95,92,.28); border: 1px solid rgba(15,95,92,.2); }
 .work-node:nth-child(odd) { --node-tilt: -.5deg; }
 .work-node:nth-child(even) { --node-tilt: .5deg; }
+.work-node:nth-child(2) { animation-delay: .08s; }
+.work-node:nth-child(3) { animation-delay: .16s; }
+.work-node:nth-child(4) { animation-delay: .24s; }
+.work-node:nth-child(5) { animation-delay: .32s; }
+.work-node:not(:last-child)::after { animation: connector-draw .45s ease-out .3s backwards; }
+@keyframes step-settle { from { transform: translateY(10px) rotate(var(--node-tilt, 0deg)); } to { transform: translateY(0) rotate(var(--node-tilt, 0deg)); } }
+@keyframes connector-draw { from { width: 0; } to { width: 11px; } }
+
+/* SystemMap nodes rise in sequence on load — transform only. */
+.system-map .system-node { animation: node-rise .5s cubic-bezier(.2,.75,.25,1) backwards; }
+.system-middle-item:nth-child(1) .system-node { animation-delay: .12s; }
+.system-middle-item:nth-child(2) .system-node { animation-delay: .24s; }
+.system-middle-item:nth-child(3) .system-node { animation-delay: .36s; }
+.system-map > .system-output-node { animation-delay: .48s; }
+@keyframes node-rise { from { transform: translateY(10px); } to { transform: translateY(0); } }
 
 /* Project cards tilt a touch on hover, like a card picked up off the bench. */
 .project-card:hover { transform: translateY(-3px) rotate(-.4deg); }
-
-/* Scroll-reveal removed: the IntersectionObserver system hid the first
-   content section after each hero on client-side navigation, and two
-   fixes did not cure it. Content is always visible now; the animation
-   that remains (orbit hero, hover lifts, button press, pulsing dot)
-   never hides anything. */
 
 /* Tactile touches: buttons press in, nav CTA lifts, availability dot breathes. */
 .button:active { transform: translateY(0) scale(.98); }
@@ -537,7 +578,12 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .availability i { animation: pulse-dot 2.6s ease-in-out infinite; }
 @keyframes pulse-dot { 0%, 100% { box-shadow: 0 0 0 4px rgba(15,95,92,.14); } 50% { box-shadow: 0 0 0 7px rgba(15,95,92,.07); } }
 
-/* Reduced motion: squiggle already drawn, no pulsing. */
+/* The homepage CTA button breathes with a soft glow — box-shadow only,
+   so the button and its label never move or fade. */
+.cta-card .button { animation: cta-breathe 3.4s ease-in-out 1s infinite; }
+@keyframes cta-breathe { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); } 50% { box-shadow: 0 0 0 6px rgba(255,255,255,.16); } }
+
+/* Reduced motion: squiggle already drawn, no pulsing, no load motion. */
 @media (prefers-reduced-motion: reduce) {
   .section-heading h2 { background-size: 180px 8px; animation: none; }
   .availability i { animation: none; }
