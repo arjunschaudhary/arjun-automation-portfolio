@@ -499,66 +499,35 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .system-output-node small { color: #f6ddd0; }
 .principles-section p { color: #cfe0d8; }
 
-/* Hand-drawn terracotta squiggle under section headings. It used to draw
-   on page load, so headings below the fold were already drawn when scrolled
-   to. Now it draws only when its heading scrolls into view: ScrollReveal
-   adds .is-visible to the [data-reveal] heading wrapper. */
-.section-heading h2 { padding-bottom: 12px; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='8' viewBox='0 0 180 8'><path d='M2 5 Q 24 1 46 5 T 90 5 T 134 5 T 178 5' fill='none' stroke='%23c65a2e' stroke-width='2.5' stroke-linecap='round'/></svg>"); background-repeat: no-repeat; background-position: 0 100%; background-size: 0 8px; }
-.section-heading.is-visible h2 { animation: draw-underline 1s ease .15s forwards; }
-@keyframes draw-underline { to { background-size: 180px 8px; } }
+/* Hand-drawn terracotta squiggle under section headings. It is always
+   drawn: the scroll-reveal system that used to draw it on scroll was
+   removed because it left content hidden, so the squiggle is now a
+   static underline. */
+.section-heading h2 { padding-bottom: 12px; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='8' viewBox='0 0 180 8'><path d='M2 5 Q 24 1 46 5 T 90 5 T 134 5 T 178 5' fill='none' stroke='%23c65a2e' stroke-width='2.5' stroke-linecap='round'/></svg>"); background-repeat: no-repeat; background-position: 0 100%; background-size: 180px 8px; }
 
-/* Sticky-note exploring / experience cards: slight tilt, tape, settle in.
-   The settle animation is gated on .is-visible (added by ScrollReveal when
-   the card scrolls into view); before that the card waits, hidden, instead
-   of animating on page load below the fold. Tilt lives in --tilt so the
-   scroll-reveal transform can keep it. */
+/* Sticky-note exploring / experience cards: slight tilt and tape.
+   Tilt lives in --tilt. No scroll-reveal: cards are always visible. */
 .exploring-grid article { position: relative; transform: rotate(var(--tilt, 0deg)); }
-html.js-reveal .exploring-grid article[data-reveal] { opacity: 0; transform: none; transition: none; }
-.exploring-grid article[data-reveal].is-visible { opacity: 1; animation: settle-in .55s cubic-bezier(.2,.75,.25,1) both; }
 .exploring-grid article:nth-child(odd) { --tilt: -.7deg; }
 .exploring-grid article:nth-child(even) { --tilt: .6deg; }
 .exploring-grid article:nth-child(3n) { background: var(--note); }
-.exploring-grid article:nth-child(2) { animation-delay: .06s; }
-.exploring-grid article:nth-child(3) { animation-delay: .12s; }
-.exploring-grid article:nth-child(4) { animation-delay: .18s; }
 .exploring-grid article::before { content: ""; position: absolute; top: -9px; left: 50%; width: 64px; height: 18px; transform: translateX(-50%) rotate(-2deg); background: rgba(233,161,59,.45); border: 1px solid rgba(233,161,59,.35); }
-@keyframes settle-in { from { opacity: 0; transform: translateY(10px) rotate(1.5deg); } to { opacity: 1; transform: translateY(0) rotate(var(--tilt, 0deg)); } }
 
-/* Workbench steps: terracotta top edge, teal tape, slight tilt. Tilt lives
-   in --node-tilt so the scroll-reveal transform can keep it while rising. */
-.work-node { border-top: 4px solid var(--terra); }
+/* Workbench steps: terracotta top edge, teal tape, slight tilt.
+   Tilt lives in --node-tilt and applies directly; no scroll-reveal. */
+.work-node { border-top: 4px solid var(--terra); transform: rotate(var(--node-tilt, 0deg)); }
 .work-node::before { content: ""; position: absolute; top: -10px; left: 18px; width: 56px; height: 18px; transform: rotate(-3deg); background: rgba(15,95,92,.28); border: 1px solid rgba(15,95,92,.2); }
 .work-node:nth-child(odd) { --node-tilt: -.5deg; }
 .work-node:nth-child(even) { --node-tilt: .5deg; }
-html.js-reveal .work-node[data-reveal] { transform: translateY(12px) rotate(var(--node-tilt, 0deg)); }
-.work-node[data-reveal].is-visible { transform: rotate(var(--node-tilt, 0deg)); }
 
 /* Project cards tilt a touch on hover, like a card picked up off the bench. */
 .project-card:hover { transform: translateY(-3px) rotate(-.4deg); }
 
-/* --- Scroll-triggered motion (ScrollReveal adds .is-visible) --- */
-/* Generic reveal: subtle rise + settle, staggered with --reveal-delay.
-   One small IntersectionObserver (src/components/scroll-reveal.tsx) adds
-   .is-visible once an element scrolls into view; nothing animates on page
-   load below the fold. Keep delays short so reading is never blocked. */
-/* Hidden only when JS has run: ScrollReveal adds .js-reveal to <html> before
-   observing. Without JS, or if JS fails, content is visible by default. */
-html.js-reveal [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity .6s ease var(--reveal-delay, 0s), transform .6s cubic-bezier(.2,.75,.25,1) var(--reveal-delay, 0s); }
-[data-reveal].is-visible { opacity: 1; transform: translateY(0); }
-
-/* Project cards rise in sequence within a grid; hover lift still works
-   because this rule restates it after the reveal has finished. */
-.project-grid .project-card:nth-child(2) { --reveal-delay: .06s; }
-.project-grid .project-card:nth-child(3) { --reveal-delay: .12s; }
-.project-grid .project-card:nth-child(4) { --reveal-delay: .18s; }
-.project-card[data-reveal].is-visible:hover { transform: translateY(-3px) rotate(-.4deg); }
-
-/* Integration and principle cards rise in sequence too. */
-.integration-grid article:nth-child(2) { --reveal-delay: .06s; }
-.integration-grid article:nth-child(3) { --reveal-delay: .12s; }
-.principle-grid .principle-control:nth-child(2) { --reveal-delay: .06s; }
-.principle-grid .principle-control:nth-child(3) { --reveal-delay: .12s; }
-.principle-grid .principle-control:nth-child(4) { --reveal-delay: .18s; }
+/* Scroll-reveal removed: the IntersectionObserver system hid the first
+   content section after each hero on client-side navigation, and two
+   fixes did not cure it. Content is always visible now; the animation
+   that remains (orbit hero, hover lifts, button press, pulsing dot)
+   never hides anything. */
 
 /* Tactile touches: buttons press in, nav CTA lifts, availability dot breathes. */
 .button:active { transform: translateY(0) scale(.98); }
@@ -568,12 +537,8 @@ html.js-reveal [data-reveal] { opacity: 0; transform: translateY(14px); transiti
 .availability i { animation: pulse-dot 2.6s ease-in-out infinite; }
 @keyframes pulse-dot { 0%, 100% { box-shadow: 0 0 0 4px rgba(15,95,92,.14); } 50% { box-shadow: 0 0 0 7px rgba(15,95,92,.07); } }
 
-/* Reduced motion: everything is visible at once, squiggle already drawn,
-   no pulsing. This block sits after the site's earlier reduced-motion
-   block so it wins for the reveal states. */
+/* Reduced motion: squiggle already drawn, no pulsing. */
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
-  .exploring-grid article[data-reveal] { opacity: 1; animation: none !important; }
   .section-heading h2 { background-size: 180px 8px; animation: none; }
   .availability i { animation: none; }
 }

@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, Clock, CopyCheck, Database, GitBranch, Mail, MapPin, Network, Route, ScanSearch, ShieldCheck, UserCheck } from "lucide-react";
@@ -37,18 +36,18 @@ export default function AboutPage() {
       <section className="section-pad">
         <div className="shell">
           <section className="employer-basics" aria-labelledby="background">
-            <div className="section-heading" data-reveal>
+            <div className="section-heading">
               <div><span className="eyebrow">Background</span><h2 id="background">The short version for hiring.</h2></div>
               <p>Location, availability and measured results — the things a first screen needs.</p>
             </div>
             <dl className="basics-facts">
-              <div data-reveal><dt><MapPin size={14} /> Location</dt><dd>{site.location}</dd></div>
-              <div data-reveal style={{ "--reveal-delay": "70ms" } as CSSProperties}><dt><Clock size={14} /> Availability</dt><dd>Open to remote full-time, part-time, freelance and junior roles</dd></div>
-              <div data-reveal style={{ "--reveal-delay": "140ms" } as CSSProperties}><dt><Mail size={14} /> Contact</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+              <div><dt><MapPin size={14} /> Location</dt><dd>{site.location}</dd></div>
+              <div><dt><Clock size={14} /> Availability</dt><dd>Open to remote full-time, part-time, freelance and junior roles</dd></div>
+              <div><dt><Mail size={14} /> Contact</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
             </dl>
             <h3>Measured results</h3>
             <div className="basics-metrics">
-              {measuredOutcomes.map((outcome, index) => <article key={outcome.label} data-reveal style={{ "--reveal-delay": `${index * 70}ms` } as CSSProperties}>
+              {measuredOutcomes.map((outcome) => <article key={outcome.label}>
                 <strong>{outcome.value}</strong><span>{outcome.label}</span><small>{outcome.note}</small>
               </article>)}
             </div>
@@ -61,12 +60,12 @@ export default function AboutPage() {
             </div>
           </section>
           <section className="how-work-section" aria-labelledby="how-i-work">
-            <div className="how-work-heading" data-reveal>
+            <div className="how-work-heading">
               <div><span className="eyebrow">Working method</span><h2 className="how-work-title" id="how-i-work" aria-label="How I work"><span aria-hidden="true">How</span><span aria-hidden="true">I</span><span aria-hidden="true">work</span></h2></div>
               <p>I turn the operating process into a visible, testable system—from first input to final handoff.</p>
             </div>
             <div className="work-flow" aria-label="Five-step system building process">
-              {workSteps.map((step, index) => <article className="work-node" key={step.number} data-reveal style={{ "--reveal-delay": `${index * 80}ms` } as CSSProperties}>
+              {workSteps.map((step) => <article className="work-node" key={step.number}>
                 <div className="work-node-top"><span>{step.number}</span><step.icon size={19} /></div>
                 <h3>{step.title}</h3>
                 <p>{step.text}</p>
@@ -74,8 +73,8 @@ export default function AboutPage() {
             </div>
           </section>
           <section className="principles-section" aria-labelledby="build-principles">
-            <div className="principles-heading" data-reveal><span className="eyebrow">Build principles</span><h2 id="build-principles">Controls designed in from the start.</h2></div>
-            <div className="principle-grid">{principles.map((principle) => <article className="principle-control" key={principle.title} data-reveal>
+            <div className="principles-heading"><span className="eyebrow">Build principles</span><h2 id="build-principles">Controls designed in from the start.</h2></div>
+            <div className="principle-grid">{principles.map((principle) => <article className="principle-control" key={principle.title}>
               <principle.icon size={20} />
               <h3>{principle.title}</h3>
               <p>{principle.text}</p>
