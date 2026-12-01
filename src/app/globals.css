@@ -316,9 +316,9 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .quick-view-flow span { min-height: 80px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: #f2e7cd; font-size: 12px; line-height: 1.35; }
 .quick-view-flow small { display: block; margin-bottom: 7px; color: var(--terra); font-family: "SFMono-Regular", Consolas, monospace; font-size: 9px; }
 .quick-view-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
-.hero-copy, .hero-panel { animation: rise-in .65s cubic-bezier(.2,.75,.25,1) backwards; }
+.hero-copy, .hero-panel { animation: rise-in .8s cubic-bezier(.2,.75,.25,1) backwards; }
 .hero-panel { animation-delay: .08s; }
-@keyframes rise-in { from { transform: translateY(14px); } to { transform: translateY(0); } }
+@keyframes rise-in { from { transform: translateY(20px); } to { transform: translateY(0); } }
 
 @media (max-width: 980px) {
   .hero-grid { grid-template-columns: 1fr; gap: 50px; }
@@ -516,56 +516,57 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .section-heading h2 { padding-bottom: 12px; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='8' viewBox='0 0 180 8'><path d='M2 5 Q 24 1 46 5 T 90 5 T 134 5 T 178 5' fill='none' stroke='%23c65a2e' stroke-width='2.5' stroke-linecap='round'/></svg>"); background-repeat: no-repeat; background-position: 0 100%; background-size: 180px 8px; animation: squiggle-draw .9s ease-out .1s backwards; }
 @keyframes squiggle-draw { from { background-size: 0 8px; } to { background-size: 180px 8px; } }
 
-/* Cards rise a few pixels on load, staggered — transform only. */
-@keyframes card-rise { from { transform: translateY(12px); } to { transform: translateY(0); } }
-.project-grid .project-card, .featured-grid .project-card { animation: card-rise .55s cubic-bezier(.2,.75,.25,1) backwards; }
-.project-grid .project-card:nth-child(2), .featured-grid .project-card:nth-child(2) { animation-delay: .07s; }
-.project-grid .project-card:nth-child(3), .featured-grid .project-card:nth-child(3) { animation-delay: .14s; }
-.project-grid .project-card:nth-child(4), .featured-grid .project-card:nth-child(4) { animation-delay: .21s; }
-.project-grid .project-card:nth-child(5), .featured-grid .project-card:nth-child(5) { animation-delay: .28s; }
-.integration-grid article, .basics-metrics article, .principle-grid .principle-control { animation: card-rise .55s cubic-bezier(.2,.75,.25,1) backwards; }
-.integration-grid article:nth-child(2), .basics-metrics article:nth-child(2), .principle-grid .principle-control:nth-child(2) { animation-delay: .07s; }
-.integration-grid article:nth-child(3), .basics-metrics article:nth-child(3), .principle-grid .principle-control:nth-child(3) { animation-delay: .14s; }
-.integration-grid article:nth-child(4), .principle-grid .principle-control:nth-child(4) { animation-delay: .21s; }
-.contact-link { animation: card-rise .55s cubic-bezier(.2,.75,.25,1) backwards; }
-.contact-link:nth-child(2) { animation-delay: .07s; }
-.contact-link:nth-child(3) { animation-delay: .14s; }
+/* Cards rise clearly on load, staggered ~120ms apart — transform only.
+   Travel is 24px over 0.8s, so the rise is catchable in a screenshot. */
+@keyframes card-rise { from { transform: translateY(24px); } to { transform: translateY(0); } }
+.project-grid .project-card, .featured-grid .project-card { animation: card-rise .8s cubic-bezier(.2,.75,.25,1) backwards; }
+.project-grid .project-card:nth-child(2), .featured-grid .project-card:nth-child(2) { animation-delay: .12s; }
+.project-grid .project-card:nth-child(3), .featured-grid .project-card:nth-child(3) { animation-delay: .24s; }
+.project-grid .project-card:nth-child(4), .featured-grid .project-card:nth-child(4) { animation-delay: .36s; }
+.project-grid .project-card:nth-child(5), .featured-grid .project-card:nth-child(5) { animation-delay: .48s; }
+.integration-grid article, .basics-metrics article, .principle-grid .principle-control { animation: card-rise .8s cubic-bezier(.2,.75,.25,1) backwards; }
+.integration-grid article:nth-child(2), .basics-metrics article:nth-child(2), .principle-grid .principle-control:nth-child(2) { animation-delay: .12s; }
+.integration-grid article:nth-child(3), .basics-metrics article:nth-child(3), .principle-grid .principle-control:nth-child(3) { animation-delay: .24s; }
+.integration-grid article:nth-child(4), .principle-grid .principle-control:nth-child(4) { animation-delay: .36s; }
+.contact-link { animation: card-rise .8s cubic-bezier(.2,.75,.25,1) backwards; }
+.contact-link:nth-child(2) { animation-delay: .12s; }
+.contact-link:nth-child(3) { animation-delay: .24s; }
 
 /* Sticky-note exploring / experience cards: slight tilt and tape.
    Tilt lives in --tilt. The settle animation ends at the resting tilt,
    so cards are never hidden and keep their tilt after it ends. */
-.exploring-grid article { position: relative; transform: rotate(var(--tilt, 0deg)); animation: note-settle .6s cubic-bezier(.2,.75,.25,1) backwards; }
+.exploring-grid article { position: relative; transform: rotate(var(--tilt, 0deg)); animation: note-settle .8s cubic-bezier(.2,.75,.25,1) backwards; }
 .exploring-grid article:nth-child(odd) { --tilt: -.7deg; }
 .exploring-grid article:nth-child(even) { --tilt: .6deg; }
-.exploring-grid article:nth-child(2) { animation-delay: .06s; }
-.exploring-grid article:nth-child(3) { animation-delay: .12s; }
-.exploring-grid article:nth-child(4) { animation-delay: .18s; }
+.exploring-grid article:nth-child(2) { animation-delay: .12s; }
+.exploring-grid article:nth-child(3) { animation-delay: .24s; }
+.exploring-grid article:nth-child(4) { animation-delay: .36s; }
 .exploring-grid article:nth-child(3n) { background: var(--note); }
 .exploring-grid article::before { content: ""; position: absolute; top: -9px; left: 50%; width: 64px; height: 18px; transform: translateX(-50%) rotate(-2deg); background: rgba(233,161,59,.45); border: 1px solid rgba(233,161,59,.35); }
-@keyframes note-settle { from { transform: translateY(10px) rotate(calc(var(--tilt, 0deg) + 2deg)); } to { transform: translateY(0) rotate(var(--tilt, 0deg)); } }
+@keyframes note-settle { from { transform: translateY(18px) rotate(calc(var(--tilt, 0deg) + 4deg)); } to { transform: translateY(0) rotate(var(--tilt, 0deg)); } }
 
 /* Workbench steps: terracotta top edge, teal tape, slight tilt.
    Tilt lives in --node-tilt. Steps settle in sequence on load, and the
    little connector line between them draws from 0 to full width. */
-.work-node { border-top: 4px solid var(--terra); transform: rotate(var(--node-tilt, 0deg)); animation: step-settle .55s cubic-bezier(.2,.75,.25,1) backwards; }
+.work-node { border-top: 4px solid var(--terra); transform: rotate(var(--node-tilt, 0deg)); animation: step-settle .8s cubic-bezier(.2,.75,.25,1) backwards; }
 .work-node::before { content: ""; position: absolute; top: -10px; left: 18px; width: 56px; height: 18px; transform: rotate(-3deg); background: rgba(15,95,92,.28); border: 1px solid rgba(15,95,92,.2); }
 .work-node:nth-child(odd) { --node-tilt: -.5deg; }
 .work-node:nth-child(even) { --node-tilt: .5deg; }
-.work-node:nth-child(2) { animation-delay: .08s; }
-.work-node:nth-child(3) { animation-delay: .16s; }
-.work-node:nth-child(4) { animation-delay: .24s; }
-.work-node:nth-child(5) { animation-delay: .32s; }
-.work-node:not(:last-child)::after { animation: connector-draw .45s ease-out .3s backwards; }
-@keyframes step-settle { from { transform: translateY(10px) rotate(var(--node-tilt, 0deg)); } to { transform: translateY(0) rotate(var(--node-tilt, 0deg)); } }
+.work-node:nth-child(2) { animation-delay: .12s; }
+.work-node:nth-child(3) { animation-delay: .24s; }
+.work-node:nth-child(4) { animation-delay: .36s; }
+.work-node:nth-child(5) { animation-delay: .48s; }
+.work-node:not(:last-child)::after { animation: connector-draw .6s ease-out .3s backwards; }
+@keyframes step-settle { from { transform: translateY(18px) rotate(var(--node-tilt, 0deg)); } to { transform: translateY(0) rotate(var(--node-tilt, 0deg)); } }
 @keyframes connector-draw { from { width: 0; } to { width: 11px; } }
 
 /* SystemMap nodes rise in sequence on load — transform only. */
-.system-map .system-node { animation: node-rise .5s cubic-bezier(.2,.75,.25,1) backwards; }
+.system-map .system-node { animation: node-rise .8s cubic-bezier(.2,.75,.25,1) backwards; }
 .system-middle-item:nth-child(1) .system-node { animation-delay: .12s; }
 .system-middle-item:nth-child(2) .system-node { animation-delay: .24s; }
 .system-middle-item:nth-child(3) .system-node { animation-delay: .36s; }
 .system-map > .system-output-node { animation-delay: .48s; }
-@keyframes node-rise { from { transform: translateY(10px); } to { transform: translateY(0); } }
+@keyframes node-rise { from { transform: translateY(24px); } to { transform: translateY(0); } }
 
 /* Project cards tilt a touch on hover, like a card picked up off the bench. */
 .project-card:hover { transform: translateY(-3px) rotate(-.4deg); }
@@ -578,13 +579,18 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .availability i { animation: pulse-dot 2.6s ease-in-out infinite; }
 @keyframes pulse-dot { 0%, 100% { box-shadow: 0 0 0 4px rgba(15,95,92,.14); } 50% { box-shadow: 0 0 0 7px rgba(15,95,92,.07); } }
 
-/* The homepage CTA button breathes with a soft glow — box-shadow only,
-   so the button and its label never move or fade. */
-.cta-card .button { animation: cta-breathe 3.4s ease-in-out 1s infinite; }
-@keyframes cta-breathe { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); } 50% { box-shadow: 0 0 0 6px rgba(255,255,255,.16); } }
+/* The homepage CTA breathes visibly: the whole terracotta card lifts
+   gently on a 2.8s cycle (transform only, no scale), and the button glows
+   much stronger — both are box-shadow / transform only, so the button
+   and its label never fade or move out of place. */
+.cta-card { animation: cta-lift 2.8s ease-in-out infinite; }
+@keyframes cta-lift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+.cta-card .button { animation: cta-breathe 2.8s ease-in-out 1s infinite; }
+@keyframes cta-breathe { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0), 0 10px 24px rgba(0,0,0,.18); } 50% { box-shadow: 0 0 0 9px rgba(255,255,255,.30), 0 14px 32px rgba(0,0,0,.24); } }
 
 /* Reduced motion: squiggle already drawn, no pulsing, no load motion. */
 @media (prefers-reduced-motion: reduce) {
   .section-heading h2 { background-size: 180px 8px; animation: none; }
   .availability i { animation: none; }
+  .cta-card, .cta-card .button { animation: none; }
 }
