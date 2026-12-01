@@ -469,7 +469,7 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .at-a-glance-row a { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; color: var(--terra); font-weight: 700; }
 .employer-basics { padding-bottom: 56px; margin-bottom: 56px; border-bottom: 1px solid var(--line); }
 .employer-basics h3 { margin: 36px 0 16px; font-size: 22px; }
-.basics-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 8px; }
+.basics-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 8px; }
 .basics-facts > div { padding: 18px; border: 1px solid var(--line); border-radius: 15px; background: var(--card); }
 .basics-facts dt { display: flex; align-items: center; gap: 7px; color: var(--terra); font-size: 11px; font-weight: 750; text-transform: uppercase; letter-spacing: .08em; }
 .basics-facts dd { margin: 10px 0 0; font-size: 15px; line-height: 1.5; }
@@ -487,7 +487,7 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .basics-metrics strong { display: block; font-size: 30px; line-height: 1.1; letter-spacing: -.03em; color: var(--terra); }
 .basics-metrics span { display: block; margin-top: 8px; font-weight: 700; font-size: 15px; }
 .basics-metrics small { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; line-height: 1.45; }
-.basics-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.basics-two-col { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
 .basics-two-col > div { padding: 22px; border: 1px solid var(--line); border-radius: 17px; background: var(--card); }
 .basics-two-col h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; }
 .basics-two-col h3 svg { color: var(--terra); }
@@ -615,4 +615,64 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .experience-grid article:last-child { grid-column: span 2; }
 @media (max-width: 500px) {
   .experience-grid article:last-child { grid-column: auto; }
+}
+
+/* Empty-grid-cells pass 2 — every grid on the site was audited for an
+   odd item count that leaves a blank cell. No item is added or removed
+   and no wording, numbers, links or images change; the last item in each
+   affected grid spans so its final row is full (or the grid is re-columned
+   to match its item count). Same safe-animation rule as before: no
+   opacity:0 resting states, no scroll-reveal, transform/box-shadow only. */
+
+/* /projects: 5 project cards in 2 columns — the 5th (YouTube) sat alone
+   with an empty cell beside it. It now spans both columns. The featured
+   grid (3 cards, 3 columns) is excluded. */
+.project-grid:not(.featured-grid) .project-card:last-child { grid-column: span 2; }
+
+/* Homepage "Currently exploring": 3 items in a 4-column grid — the 3rd
+   sat with an empty 4th cell (and at tablet width, 2+1 with an empty
+   cell). It now spans 2 columns, so every row is full. The experience
+   grid keeps its own last-child span rule from the previous fix. */
+.exploring-grid:not(.experience-grid) article:last-child { grid-column: span 2; }
+
+/* Homepage "Tools & integrations": 7 groups in a 3-column grid — the
+   last row held 1 card (Backend & APIs) and 2 empty cells. It now spans
+   all 3 columns, with its 4 items laid out across the wide card. */
+.integration-grid article:last-child { grid-column: span 3; }
+.integration-grid article:last-child ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px 18px; }
+
+/* Case-study architecture flow: flow steps per project are 8, 5, 5, 8, 7
+   in a 4-column grid, so the 5-step and 7-step projects left empty cells.
+   The final (output) step now spans to fill the last row: full width for
+   a 5-step flow, 2 columns for a 7-step flow, 3 for a 6-step flow.
+   8-step flows are already full and untouched. */
+.flow-grid:has(> .flow-node-wrap:nth-child(5):last-child) > .flow-node-wrap:last-child { grid-column: span 4; }
+.flow-grid:has(> .flow-node-wrap:nth-child(6):last-child) > .flow-node-wrap:last-child { grid-column: span 3; }
+.flow-grid:has(> .flow-node-wrap:nth-child(7):last-child) > .flow-node-wrap:last-child { grid-column: span 2; }
+
+@media (max-width: 980px) {
+  /* /about "The short version for hiring": 3 facts in 2 columns — the
+     3rd (Contact) sat alone. It now spans both columns. */
+  .basics-facts > div:last-child { grid-column: span 2; }
+  /* /about "How I work": 5 steps in 3 columns — the last row held 2
+     cards and 1 empty cell. The 5th step spans 2 columns. */
+  .work-flow .work-node:last-child { grid-column: span 2; }
+  /* Case-study flow at 2 columns: odd step counts (5, 7) leave a lone
+     last step; it spans both columns. Even counts are already full. */
+  .flow-grid:has(> .flow-node-wrap:nth-child(odd):last-child) > .flow-node-wrap:last-child { grid-column: span 2; }
+}
+
+@media (max-width: 760px) {
+  /* Grids collapse to 1 column here, so the spanning rules above must
+     not carry over (a span in a 1-column grid creates an implicit cell). */
+  .project-grid:not(.featured-grid) .project-card:last-child { grid-column: auto; }
+  .integration-grid article:last-child { grid-column: auto; }
+  .integration-grid article:last-child ul { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 500px) {
+  .basics-facts > div:last-child { grid-column: auto; }
+  .work-flow .work-node:last-child { grid-column: auto; }
+  .flow-grid .flow-node-wrap:last-child { grid-column: auto; }
+  .exploring-grid:not(.experience-grid) article:last-child { grid-column: auto; }
 }
