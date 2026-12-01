@@ -147,7 +147,7 @@ export const projects: Project[] = [
   {
     slug: "youtube-automation-studio", priority: 5,
     title: "YouTube Automation Studio", eyebrow: "Personal project · video workflows",
-    summary: "Two independently developed pipelines for short-form video production, quality checks and YouTube delivery—covering Pokémon battle analysis and cricket scenarios.",
+    summary: "Two independently developed pipelines for short-form video production, quality checks and YouTube delivery—powering the PokéMotion Tales channel (Pokémon “What If…?” versus-battle Shorts) and cricket scenarios.",
     status: "Personal builds · publishing automation being validated", statusTone: "progress", featured: false,
     githubUrl: "https://github.com/a7arjun/auto-shorts-studio",
     externalLinks: [
@@ -155,18 +155,19 @@ export const projects: Project[] = [
       { label: "PokéMotion Tales channel", url: "https://www.youtube.com/channel/UCPNKs86kz0A8b9CH75-EY0w" },
       { label: "Cricket Ka Muqabla channel", url: "https://www.youtube.com/@cricket-y1j" },
     ],
-    stack: ["Python", "FFmpeg", "GitHub Actions", "YouTube API", "AI narration", "Automated tests"],
+    stack: ["Python", "FFmpeg", "GitHub Actions", "YouTube API", "Google Flow", "ChatGPT", "Claude", "AI narration", "Automated tests"],
     sources: ["Original content rules", "Public game and sports references"],
     flow: ["Select content", "Prepare assets", "Build scenes", "Render video", "Run checks", "Review output", "Prepare upload"],
-    overview: "A personal portfolio project exploring repeatable short-form video production. The Pokémon and cricket systems use separate repositories and distinct content formats. Rendering, validation and delivery controls are documented; publishing is not represented as a fully unattended production service.",
+    overview: "A personal portfolio project exploring repeatable short-form video production. The Pokémon pipeline powers the PokéMotion Tales channel (@pokemotiontales), a Pokémon “What If…?” versus-battle Shorts channel. The Pokémon and cricket systems use separate repositories and distinct content formats. Rendering, validation and delivery controls are documented; publishing is not represented as a fully unattended production service.",
     problem: "Creating video episodes consistently involves repeatable scripting, asset preparation, narration, rendering, review and publication. The goal was to reduce repetitive work while maintaining creative and operational control.",
     role: "I planned the content rules, developed the workflow automation, connected rendering and validation components, created test assets, and worked on YouTube upload and scheduling integration.",
     logic: ["Keep content selection and rendering separate from publication.", "Generate scenes and narration from structured inputs.", "Run validation before allowing a delivery job to proceed.", "Check prior video IDs and queue state to avoid duplicate uploads.", "Require review or an explicit publish gate rather than assuming a successful upload."],
-    integrations: ["Python", "FFmpeg", "GitHub Actions", "YouTube Data API", "Speech synthesis", "Google Sheets / Drive"],
+    integrations: ["Python", "FFmpeg", "GitHub Actions", "YouTube Data API", "Google Flow", "ChatGPT", "Claude", "Speech synthesis", "Google Sheets / Drive"],
     challenges: ["Balancing consistent visual templates with diverse episodes.", "Separating prepared content from confirmed uploaded or published videos.", "Handling expiring OAuth authorization and incomplete upload outcomes without duplicates."],
     testing: ["The Pokémon repository documents local renders and automated mechanics tests.", "The cricket repository documents scheduling and deduplication tests.", "Public upload scheduling remains dependent on verified authorization and an available runner."],
-    result: "Built two personal content pipelines and published sample content separately. Rendering and test workflows are documented in the public repositories; always-on unattended YouTube publishing is not yet claimed as operational.",
+    result: "Built two personal content pipelines and published sample content separately. On PokéMotion Tales the experiment runs at a real publishing cadence—54 uploads, with the top video in the last 28 days, Metagross vs Swampert, at 1.2K views. Rendering and test workflows are documented in the public repositories; always-on unattended YouTube publishing is not yet claimed as operational.",
     decisions: ["Use separate repositories and publishing ledgers for the two channels.", "Describe published samples separately from the status of automated uploading.", "Make review, safety checks and publication opt-in explicit."],
+    metric: { value: "8,412", label: "total channel views", note: "PokéMotion Tales — 21 subscribers, 54 uploads, 5.3K views in the last 28 days, as of 1 Dec 2026" },
   },
 ];
 
