@@ -6,7 +6,7 @@ import type { Project } from "@/data/portfolio";
 export function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="project-card">
-      {project.preview && (
+      {project.preview ? (
         <Image
           className="project-preview"
           src={project.preview.src}
@@ -15,6 +15,15 @@ export function ProjectCard({ project }: { project: Project }) {
           height={540}
           sizes="(max-width: 760px) 100vw, (max-width: 980px) 50vw, 380px"
         />
+      ) : (
+        <div className="project-card-visual">
+          <span>{project.eyebrow}</span>
+          <ol>
+            {project.flow.map((step, index) => (
+              <li key={step}><b>{String(index + 1).padStart(2, "0")}</b>{step}</li>
+            ))}
+          </ol>
+        </div>
       )}
       <div className="project-card-copy">
         <span className={`status status-${project.statusTone}`}>{project.status}</span>
