@@ -680,3 +680,35 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
   .flow-grid .flow-node-wrap:last-child { grid-column: auto; }
   .exploring-grid:not(.experience-grid) article:last-child { grid-column: auto; }
 }
+
+/* Animated flow popup — Case Intake only (prototype). The button only
+   renders for projects with a `diagram` (today: Case Intake). The popup
+   reuses the site's existing .quick-view-dialog / .dialog-close styles.
+   Upcoming steps are dimmed, never hidden, so the flow stays readable
+   with animation off or reduced motion; the JS timer only advances
+   which step is highlighted. */
+.flow-popup-button { margin-top: 20px; }
+.flow-popup-dialog { width: min(760px, calc(100% - 28px)); }
+.flow-popup-panel h2 { margin-top: 10px; }
+.flow-popup-steps { margin: 26px 0 8px; }
+.flow-popup-step { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; padding: 13px 15px; border: 1px solid var(--line); border-radius: 13px; background: var(--card); transition: border-color .3s ease, background .3s ease, opacity .3s ease; }
+.flow-popup-step strong { font-size: 15px; line-height: 1.35; }
+.flow-popup-number { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: var(--muted); background: var(--soft); font-family: "SFMono-Regular", Consolas, monospace; font-size: 11px; font-weight: 750; }
+.flow-popup-step.is-upcoming { opacity: .55; }
+.flow-popup-step.is-active { border-color: var(--terra); background: var(--terra-soft); }
+.flow-popup-step.is-active .flow-popup-number { color: white; background: var(--terra); }
+.flow-popup-step.is-done { border-color: var(--green); }
+.flow-popup-step.is-done .flow-popup-number { color: var(--green); background: var(--mint); }
+.flow-popup-connector { display: flex; justify-content: center; padding: 3px 0; color: #d8c3a0; }
+.flow-popup-connector.is-lit { color: var(--terra); }
+.flow-popup-branches { margin-top: 22px; }
+.flow-popup-branches .branch-divider { margin-top: 0; padding-top: 22px; }
+.flow-popup-diagram { margin: 22px 0 0; }
+.flow-popup-diagram img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; }
+.flow-popup-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.flow-popup-controls .button:disabled { opacity: .5; cursor: default; transform: none; }
+.flow-popup-progress { margin-left: auto; color: var(--muted); font-size: 13px; font-weight: 650; }
+@media (max-width: 760px) {
+  .flow-popup-branches .branch-grid { grid-template-columns: 1fr; }
+  .flow-popup-progress { margin-left: 0; }
+}
