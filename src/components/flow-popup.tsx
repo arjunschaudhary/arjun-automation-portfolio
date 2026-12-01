@@ -1,0 +1,161 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { ArrowDown, CheckCircle2, Pause, Play, RotateCcw, X } from "lucide-react";
+import type { Project } from "@/data/portfolio";
+
+/**
+ * Animated flow popup — Case Intake only (prototype).
+ *
+ * It is rendered only for projects with a `diagram` (today: Case Intake
+ * to Handoff, the only project with one). The popup plays the project's
+ * own flow steps in order, then its readiness branches, then the flow
+ * diagram image. Nothing is invented: steps, branches and the image all
+ * come from the project's entry in src/data/portfolio.ts.
+ *
+ * Uses the native <dialog> element, like the site's existing quick-view
+ * dialog, so Esc and backdrop click close it. With reduced motion, the
+ * whole flow is shown at once instead of stepping through it.
+ */
+export function FlowPopup({ project }: { project: Project }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [stage, setStage] = useState(0);
+
+  const branchStage = project.flow.length;
+  const diagramStage = branchStage + (project.branches ? 1 : 0);
+  const totalStages = diagramStage + (project.diagram ? 1 : 0);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (open) {
+      if (!dialog.open) dialog.showModal();
+    } else if (dialog.open) {
+      dialog.close();
+    }
+  }, [open ]);
+
+  useEffect(() => {
+    if (!open || !playing) return;
+    if (stage >= totalStages) {
+      setPlaying(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setStage((s) => s + 1), 800);
+    return () => window.clearTimeout(timer);
+  }, [open, playing, stage, totalStages]);
+
+  const startPlayback = () => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setStage(reduced ? totalStages : 0);
+    setPlaying(!reduced);
+  };
+
+  const handleOpen = () => {
+    setOpen(true);
+    startPlayback();
+  };
+
+  const handleReplay = () => {
+    startPlayback();
+  };
+
+  const progress =
+    stage === 0
+      ? "Ready to play"
+      : stage <= branchStage
+      ? `Step ${Math.min(stage, project.flow.length)} of ${project.flow.length}`
+      : stage <= diagramStage
+        ? "Branching paths"
+        : "Flow diagram";
+
+  return (
+    <>
+      <button type="button" className="button button-secondary flow-popup-button" onClick={handleOpen}>
+        <Play size={16} /> View animated flow
+      </button>
+      <dialog
+        ref={dialogRef}
+        className="quick-view-dialog flow-popup-dialog"
+        aria-label={`${project.title} — animated flow`}
+        onClose={() => {
+          setOpen(false);
+          setPlaying(false);
+        }}
+        onClick={(event) => {
+          if (event.target === dialogRef.current) setOpen(false);
+        }}
+      >
+        <div className="quick-view-panel flow-popup-panel">
+          <button type="button" className="dialog-close" aria-label="Close animated flow" onClick={() => setOpen(false)}>
+            <X size={18} />
+          </button>
+          <span className="eyebrow">Animated flow</span>
+          <h2>{project.title}</h2>
+          <p>{project.summary}</p>
+
+          <div className="flow-popup-steps" aria-live="polite">
+            {project.flow.map((step, index) => {
+              const revealed = stage > index;
+              const isActive = stage === index + 1;
+              const isDone = stage > index + 1;
+              return (
+                <div key={step}>
+                  <div
+                    className={`flow-popup-step${isActive ? " is-active" : ""}${isDone ? " is-done" : ""}${!revealed ? " is-upcoming" : ""}`}
+                  >
+                    <span className="flow-popup-number">{isDone ? <CheckCircle2 size={18} /> : String(index + 1).padStart(2, "0")}</span>
+                    <strong>{step}</strong>
+                  </div>
+                  {index < project.flow.length - 1 && (
+                    <div className={`flow-popup-connector${stage > index + 1 ? " is-lit" : ""}`} aria-hidden="true">
+                      <ArrowDown size={16} />
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          {project.branches && stage > branchStage && (
+            <div className="flow-popup-branches">
+              <div className="branch-divider"><span>Branching paths</span></div>
+              <div className="branch-grid">
+                {project.branches.map((branch) => (
+                  <div className="branch" key={branch.label}>
+                    <strong>{branch.label}</strong>
+                    {branch.steps.map((step, index) => (
+                      <span key={step}>
+                        {step}
+                        {index < branch.steps.length - 1 && <i>→</i>}
+                      </span>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {project.diagram && stage > diagramStage && (
+            <figure className="flow-popup-diagram">
+              <Image src={project.diagram.src} alt={project.diagram.alt} width={1672} height={941} />
+            </figure>
+          )}
+
+          <div className="flow-popup-controls">
+            <button type="button" className="button button-primary" onClick={() => setPlaying((p) => !p)} disabled={stage >= totalStages && !playing}>
+              {playing ? <><Pause size={16} /> Pause</> : <><Play size={16} /> Play</>}
+            </button>
+            <button type="button" className="button button-secondary" onClick={handleReplay}>
+              <RotateCcw size={16} /> Replay
+            </button>
+            <span className="flow-popup-progress">{progress}</span>
+          </div>
+        </div>
+      </dialog>
+    </>
+  );
+}
