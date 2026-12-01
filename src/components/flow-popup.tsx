@@ -20,6 +20,7 @@ import type { Project } from "@/data/portfolio";
  */
 export function FlowPopup({ project }: { project: Project }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const autoOpenedRef = useRef(false);
   const [open, setOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [stage, setStage] = useState(0);
@@ -62,6 +63,18 @@ export function FlowPopup({ project }: { project: Project }) {
   const handleReplay = () => {
     startPlayback();
   };
+
+  // Auto-open on page load: when someone opens this case-study page
+  // (from the project link or directly), the popup is the first thing
+  // they see. Runs once per mount; closing it does not reopen it, and
+  // the "View animated flow" button reopens it on demand.
+  useEffect(() => {
+    if (autoOpenedRef.current) return;
+    autoOpenedRef.current = true;
+    const timer = window.setTimeout(() => handleOpen(), 350);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const progress =
     stage === 0

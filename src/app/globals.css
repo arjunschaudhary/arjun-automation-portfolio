@@ -688,7 +688,10 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
    with animation off or reduced motion; the JS timer only advances
    which step is highlighted. */
 .flow-popup-button { margin-top: 20px; }
-.flow-popup-dialog { width: min(760px, calc(100% - 28px)); }
+/* Centred popup: Tailwind's preflight resets <dialog> margin to 0, which
+   pins the dialog to the top of the viewport. margin:auto restores the
+   native centred position on desktop and mobile. */
+.flow-popup-dialog { width: min(760px, calc(100% - 28px)); max-height: min(88dvh, 760px); margin: auto; }
 .flow-popup-panel h2 { margin-top: 10px; }
 .flow-popup-steps { margin: 26px 0 8px; }
 .flow-popup-step { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; padding: 13px 15px; border: 1px solid var(--line); border-radius: 13px; background: var(--card); transition: border-color .3s ease, background .3s ease, opacity .3s ease; }
@@ -705,10 +708,22 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .flow-popup-branches .branch-divider { margin-top: 0; padding-top: 22px; }
 .flow-popup-diagram { margin: 22px 0 0; }
 .flow-popup-diagram img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; }
-.flow-popup-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.flow-popup-controls { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; padding-top: 20px; padding-bottom: 4px; border-top: 1px solid var(--line); background: var(--card); }
 .flow-popup-controls .button:disabled { opacity: .5; cursor: default; transform: none; }
 .flow-popup-progress { margin-left: auto; color: var(--muted); font-size: 13px; font-weight: 650; }
 @media (max-width: 760px) {
   .flow-popup-branches .branch-grid { grid-template-columns: 1fr; }
   .flow-popup-progress { margin-left: 0; }
+  .flow-popup-panel { padding: 28px 20px; }
+  /* Architecture section on phones: one flow step per row (no more
+     cramped 2- and 3-column rows with a lone wide last step), and the
+     wide flow diagram scrolls sideways at a readable size instead of
+     shrinking to unreadable text. */
+  .flow-grid { grid-template-columns: 1fr; }
+  .flow-node-wrap .flow-arrow { display: none; }
+  .flow-node { min-height: 0; }
+  .case-diagram { overflow-x: auto; }
+  .case-diagram img { min-width: 860px; }
+  .flow-popup-diagram { overflow-x: auto; }
+  .flow-popup-diagram img { min-width: 860px; }
 }
