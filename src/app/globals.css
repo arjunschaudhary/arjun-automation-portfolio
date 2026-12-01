@@ -160,6 +160,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .detail-list li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; color: var(--muted); }
 .detail-list svg { color: var(--terra); margin-top: 4px; }
 .architecture { padding: 30px; border: 1px solid #e8d9b8; border-radius: 22px; background: var(--card); box-shadow: 0 18px 45px rgba(120,70,20,.08); }
+.case-diagram { margin-top: 20px; }
+.case-diagram img { width: 100%; height: auto; border: 1px solid #e8d9b8; border-radius: 16px; }
 .architecture-label { display: flex; align-items: center; gap: 8px; margin-bottom: 13px; color: var(--terra); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: .08em; }
 .source-row { display: flex; flex-wrap: wrap; gap: 9px; }
 .source-row span { display: inline-flex; align-items: center; gap: 7px; padding: 9px 12px; border: 1px solid #e0d0b4; border-radius: 10px; background: var(--soft); font-size: 13px; font-weight: 650; }
@@ -537,6 +539,7 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .project-grid .project-card:nth-child(3), .featured-grid .project-card:nth-child(3) { animation-delay: .24s; }
 .project-grid .project-card:nth-child(4), .featured-grid .project-card:nth-child(4) { animation-delay: .36s; }
 .project-grid .project-card:nth-child(5), .featured-grid .project-card:nth-child(5) { animation-delay: .48s; }
+.project-grid .project-card:nth-child(6), .featured-grid .project-card:nth-child(6) { animation-delay: .60s; }
 .integration-grid article, .basics-metrics article, .principle-grid .principle-control { animation: card-rise .8s cubic-bezier(.2,.75,.25,1) backwards; }
 .integration-grid article:nth-child(2), .basics-metrics article:nth-child(2), .principle-grid .principle-control:nth-child(2) { animation-delay: .12s; }
 .integration-grid article:nth-child(3), .basics-metrics article:nth-child(3), .principle-grid .principle-control:nth-child(3) { animation-delay: .24s; }
@@ -624,10 +627,11 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
    to match its item count). Same safe-animation rule as before: no
    opacity:0 resting states, no scroll-reveal, transform/box-shadow only. */
 
-/* /projects: 5 project cards in 2 columns — the 5th (YouTube) sat alone
-   with an empty cell beside it. It now spans both columns. The featured
-   grid (3 cards, 3 columns) is excluded. */
-.project-grid:not(.featured-grid) .project-card:last-child { grid-column: span 2; }
+/* /projects: project cards in 2 columns — with an odd count the last
+   card sat alone with an empty cell beside it. Only an odd last card
+   spans both columns, so a 6-card grid (3 full rows) is untouched.
+   The featured grid (3 cards, 3 columns) is excluded. */
+.project-grid:not(.featured-grid) .project-card:last-child:nth-child(odd) { grid-column: span 2; }
 
 /* Homepage "Currently exploring": 3 items in a 4-column grid — the 3rd
    sat with an empty 4th cell (and at tablet width, 2+1 with an empty
@@ -641,7 +645,7 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .integration-grid article:last-child { grid-column: span 3; }
 .integration-grid article:last-child ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px 18px; }
 
-/* Case-study architecture flow: flow steps per project are 8, 5, 5, 8, 7
+/* Case-study architecture flow: flow steps per project are 8, 5, 5, 8, 7, 6
    in a 4-column grid, so the 5-step and 7-step projects left empty cells.
    The final (output) step now spans to fill the last row: full width for
    a 5-step flow, 2 columns for a 7-step flow, 3 for a 6-step flow.

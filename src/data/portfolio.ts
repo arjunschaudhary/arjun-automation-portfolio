@@ -2,6 +2,7 @@ export type Project = {
   slug: string; priority: number; title: string; eyebrow: string; summary: string;
   status: string; statusTone: "live" | "built" | "progress"; featured: boolean;
   preview?: { src: string; alt: string };
+  diagram?: { src: string; alt: string };
   liveUrl?: string; demoLabel?: string; githubUrl?: string; stack: string[];
   sources: string[]; flow: string[]; overview: string; problem: string; role: string;
   logic: string[]; integrations: string[]; challenges: string[]; testing: string[];
@@ -168,6 +169,55 @@ export const projects: Project[] = [
     result: "Built two personal content pipelines and published sample content separately. On PokéMotion Tales the experiment runs at a real publishing cadence—54 uploads, with the top video in the last 28 days, Metagross vs Swampert, at 1.2K views. Rendering and test workflows are documented in the public repositories; always-on unattended YouTube publishing is not yet claimed as operational.",
     decisions: ["Use separate repositories and publishing ledgers for the two channels.", "Describe published samples separately from the status of automated uploading.", "Make review, safety checks and publication opt-in explicit."],
     metric: { value: "8,412", label: "total channel views", note: "PokéMotion Tales — 21 subscribers, 54 uploads, 5.3K views in the last 28 days, as of 1 Dec 2026" },
+  },
+
+  {
+    slug: "case-intake-handoff-automation-system", priority: 6,
+    title: "Case Intake to Handoff Automation System", eyebrow: "Personal project · n8n workflows",
+    summary: "An n8n workflow that turns unstructured incoming cases into owned, dated handoff tasks, using Google Sheets as the intake and handoff record.",
+    status: "Verified with fictional data · live import test to do", statusTone: "built", featured: false,
+    preview: { src: "/projects/case-intake-handoff.webp", alt: "Case Intake to Handoff flow diagram: schedule, read, check, route by readiness, save handoff, mark processed" },
+    diagram: { src: "/projects/case-intake-handoff.webp", alt: "Case Intake to Handoff flow diagram: schedule, read, check, route by readiness, save handoff, mark processed" },
+    githubUrl: "https://github.com/arjunschaudhary/case-intake-handoff-automation-system",
+    externalLinks: [
+      { label: "Fixed workflow JSON", url: "https://github.com/arjunschaudhary/case-intake-handoff-automation-system/blob/main/workflow-export/Case%20Intake%20to%20Handoff%20Automation%20System%20-%20FIXED.json" },
+    ],
+    stack: ["n8n", "Google Sheets"],
+    sources: ["Google Sheets — Incoming_Cases", "Fictional test records"],
+    flow: ["Schedule trigger", "Read new cases", "Check New status", "Validate readiness", "Route and assign", "Save handoff and mark Processed"],
+    overview: "The workflow reads new rows from an intake sheet every 15 minutes, stamps today's date, and only processes rows marked New. Each case is routed by readiness, given an owner and a due date, saved as a structured handoff record, and then marked Processed so it is never processed twice.",
+    problem: "Incoming cases arrived unstructured, were assigned by hand, and could be processed more than once. The team needed one traceable path from intake to handoff, with clear ownership and due dates.",
+    role: "I audited the 17-node n8n export, found three bugs by simulating it against fictional data, fixed them, and verified the result before merging it to main.",
+    logic: [
+      "Only process rows with processing_status = New; already-Processed rows are skipped.",
+      "Route by readiness: Ready assigns an owner by service type, Review Needed goes to the Ops Manager, anything else goes to the Onboarding Team as Waiting on Clarification.",
+      "Set due dates by priority: Urgent +1 day, High +2 days, other +3 days.",
+      "Append one handoff row per case, then flip the intake row from New to Processed by case_id.",
+      "Unknown service types fall back to the Ops Manager instead of a blank owner.",
+    ],
+    integrations: ["n8n", "Google Sheets"],
+    challenges: [
+      "The Review branch created a field named =due_date, so its due date was empty.",
+      "The Incomplete branch had no due-date step at all.",
+      "A one-minute schedule risked overlapping runs and duplicate handoffs.",
+    ],
+    testing: [
+      "Simulated the exported workflow against 6 fictional cases: 5 handoffs created, 1 already-Processed case correctly skipped.",
+      "Verified the three fixes in the merged workflow: review due date, incomplete due date, and the Ops Manager fallback.",
+      "Live import test in a real n8n instance with a test Google Sheet is still to do.",
+    ],
+    result: "The fixed workflow, fictional test data and a test report are merged to main. It is verified with fictional data only — not live production, and no real clients or records are involved.",
+    decisions: [
+      "Keep the spreadsheet as the auditable record and the workflow as the only writer.",
+      "Use the processing_status flip as the idempotency guard, and slow the schedule to 15 minutes to reduce overlap risk.",
+      "Verify with fictional data first; do the live import test before claiming the workflow runs in production.",
+    ],
+    metric: { value: "17", label: "n8n workflow nodes", note: "3 readiness branches; SLA Urgent +1 day, High +2, other +3. Verified 1 Dec 2026 with fictional data — 6 cases in, 5 handoffs out." },
+    branches: [
+      { label: "Ready", steps: ["Assign owner by service type", "Set due date by priority", "Save Ready handoff"] },
+      { label: "Review Needed", steps: ["Assign Ops Manager", "Set review due date", "Save Review handoff"] },
+      { label: "Incomplete / other", steps: ["Onboarding Team", "Waiting on Clarification", "Save Incomplete handoff — due +3 days"] },
+    ],
   },
 ];
 
