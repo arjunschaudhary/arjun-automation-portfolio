@@ -409,6 +409,17 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .project-cta { margin-top: auto; min-height: 44px; display: inline-flex; align-items: center; gap: 7px; color: var(--terra); font-weight: 700; }
 .project-cta:hover { text-decoration: underline; }
 .project-preview { border-bottom: 1px solid var(--line); }
+
+/* Cards without a preview image (HR Lifecycle, YouTube Automation Studio)
+   used to stretch to their row-mate's height with the link pinned to the
+   bottom, leaving a large empty cream interior. They now get a flow band
+   in the same 16:9 footprint as a preview image, showing the project's
+   own flow steps in the deep-teal workbench style, so the card is full. */
+.project-card-visual { aspect-ratio: 16 / 9; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 22px 24px; border-bottom: 1px solid var(--line); background: linear-gradient(150deg, var(--green), var(--green-dark)); color: #f7efdc; }
+.project-card-visual > span { font-size: 11px; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; color: var(--amber); }
+.project-card-visual ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
+.project-card-visual li { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid rgba(247,239,220,.4); border-radius: 999px; background: rgba(247,239,220,.08); font-size: 12.5px; font-weight: 650; line-height: 1.35; }
+.project-card-visual li b { color: var(--amber); font-weight: 800; }
 .operating-section .system-map { max-width: 740px; margin-inline: auto; }
 #professional-experience, #tools-and-integrations { scroll-margin-top: 78px; }
 
@@ -437,7 +448,9 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .job-details button:disabled { opacity: .75; cursor: default; transform: none; }
 
 @media (max-width: 980px) {
-  .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* 3 featured cards in 2 columns leaves the 3rd alone with an empty
+     cell, so stack them instead of leaving a blank space. */
+  .featured-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
   .featured-grid, .job-workspace { grid-template-columns: 1fr; }
@@ -593,4 +606,13 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
   .section-heading h2 { background-size: 180px 8px; animation: none; }
   .availability i { animation: none; }
   .cta-card, .cta-card .button { animation: none; }
+}
+
+/* Professional experience has 7 items, so a plain grid always leaves an
+   empty cell (4 columns: 4+3, 2 columns: 2+2+2+1). The last note spans
+   two columns so the final row is always full; on a single column it
+   spans normally. No item is added or removed. */
+.experience-grid article:last-child { grid-column: span 2; }
+@media (max-width: 500px) {
+  .experience-grid article:last-child { grid-column: auto; }
 }

@@ -29,7 +29,7 @@ export default function HomePage() {
       <section className="section-pad section-tint" id="professional-experience">
         <div className="shell">
           <div className="section-heading"><h2>Professional experience</h2></div>
-          <div className="exploring-grid">
+          <div className="exploring-grid experience-grid">
             {professionalExperience.map((item) => <article key={item.title}><h3>{item.title}</h3><p>{item.summary}</p></article>)}
           </div>
         </div>
