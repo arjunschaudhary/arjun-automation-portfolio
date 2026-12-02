@@ -5,21 +5,28 @@ import { ArrowRight, ArrowUpRight, BriefcaseBusiness, ContactRound, Pause, Play,
 import { projects, site } from "@/data/portfolio";
 import styles from "./project-orbit.module.css";
 
-/* Two-ring orbit (wide desktop only — see project-orbit.module.css),
-   plus a compact mobile orbit (<= 740px): the same 12 tool chips on a
-   small ellipse around the name. The 3 project cards do NOT orbit on
-   mobile — they stay stacked in a column below the hero. On desktop, the
-   3 project cards travel a rounded-rectangle "stadium" path around the
-   name, and the 12 tool chips travel an inner ellipse. Both rings share
-   one 48s duration and direction, so they keep their spacing.
-   Card phases are 0 / 33.3 / 66.7% of the stadium path: Solar sits east,
-   Job Outreach sits along the bottom, CRM sits along the top at rest.
-   Desktop chips are LOGO-ONLY (no names — names differ in length and
-   make the chips uneven): one uniform white tile per tool, soft shadow,
-   the logo in its full-strength brand colour, and the name on hover via
-   title. The icon files in public/orbit-icons use the true brand hexes
-   (Simple Icons defaults), NOT the pale tints the old design used — the
-   pale fills are what made the logos vanish into the cream palette. */
+/* Four-tier hero orbit (see project-orbit.module.css). Tier A
+   (viewport >= 1750px): the 3 project cards travel a rounded-rectangle
+   "stadium" path around the name, and the 12 tool chips travel an
+   inner ellipse; both rings share one 48s duration and direction, so
+   they keep their spacing. Card phases are 0 / 33.3 / 66.7% of the
+   stadium path: Solar sits east, Job Outreach sits along the bottom,
+   CRM sits along the top at rest. Tier B (1280-1749px): the same
+   two-ring orbit scaled to a 1232x960 stage (flatter inner ellipse,
+   smaller stadium, smaller cards). Tier C (741-1279px, incl. phone
+   desktop-mode ~980px): a compact logo-only tool orbit around the
+   centred name with the cards in their static west/east/south
+   positions — the tools must be visible and moving here, that is the
+   whole point. Tier D (<= 740px): the same compact orbit with bare
+   logos (drop-shadow only) and names underneath; the 3 project cards
+   do NOT orbit on mobile — they stay stacked in a column below the
+   hero. Desktop chips are LOGO-ONLY (no names — names differ in length
+   and make the chips uneven): one uniform white tile per tool, soft
+   shadow, the logo in its full-strength brand colour, and the name on
+   hover via title. The icon files in public/orbit-icons use the true
+   brand hexes (Simple Icons defaults), NOT the pale tints the old
+   design used — the pale fills are what made the logos vanish into
+   the cream palette. */
 const orbitCards = [
   {
     slug: "crm-enrichment-engine",
@@ -93,7 +100,7 @@ export function ProjectOrbit() {
               {orbitTools.map(({ name, icon }, index) => {
                 const position = (index + 0.5) * orbitSpacing;
                 return (
-                  <span key={name} className={styles.tool} style={motionStyle(position)}>
+                  <span key={name} className={styles.tool} style={motionStyle(position)} title={name}>
                     <Image src={`/orbit-icons/${icon}.svg`} alt="" width={28} height={28} />
                     <span>{name}</span>
                   </span>
