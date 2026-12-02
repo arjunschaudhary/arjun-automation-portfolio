@@ -82,7 +82,7 @@ export const projects: Project[] = [
       { src: "/projects/crm-dashboard-overview.webp", alt: "Live enrichment monitor dashboard", caption: "The deployed monitor on Render: 8 events received, 4 completed, 10 contacts enriched and 4 duplicates prevented.", width: 1224, height: 645 },
       { src: "/projects/crm-dashboard-audit.webp", alt: "Event audit trail for EV-101", caption: "The audit trail for a completed event: receipt saved, identity checked, enrichment completed with fill-only updates.", width: 1224, height: 688 },
       { src: "/projects/crm-hubspot-contacts.webp", alt: "HubSpot contacts list showing the two enriched contacts at the top", caption: "The two enriched contacts at the top of the HubSpot list, created 2 December 2026. Email addresses are hidden to protect their privacy.", width: 924, height: 510 },
-      { src: "/projects/crm-hubspot-record.webp", alt: "HubSpot contact record showing Software Engineer at OpenAI", caption: "One enriched record: Software Engineer at OpenAI, Lifecycle Stage Lead. The company was inferred from the work-email domain, not verified against the provider.", width: 305, height: 760 },
+      { src: "/projects/crm-hubspot-record.webp", alt: "HubSpot contact record showing Software Engineer at OpenAI", caption: "One enriched record: Software Engineer at OpenAI, Lifecycle Stage Lead. The company was inferred from the work-email domain, not verified against the provider.", width: 705, height: 575 },
     ],
     stack: ["Python", "FastAPI", "PostgreSQL", "SQLite", "Webhooks", "Docker"],
     sources: ["Signed CRM creation webhooks", "Synthetic demo fixtures"],
