@@ -78,6 +78,7 @@ export const projects: Project[] = [
     liveUrl: "/demos/crm-enrichment.html", demoLabel: "Explore the synthetic demo",
     externalLinks: [{ label: "Live deployment", url: "https://onegtm-forager-hubspot.onrender.com/dashboard" }],
     preview: { src: "/projects/crm-dashboard-overview.webp", alt: "Live enrichment monitor dashboard showing 8 events received, 4 completed and 10 contacts enriched" },
+    diagram: { src: "/projects/crm-enrichment-flow.svg", alt: "CRM Enrichment Engine flow diagram: validate receipt, queue event, resolve identity, enrich missing fields, record outcome, then Enriched, Duplicate or Needs review branches" },
     screenshots: [
       { src: "/projects/crm-dashboard-overview.webp", alt: "Live enrichment monitor dashboard", caption: "The deployed monitor on Render: 8 events received, 4 completed, 10 contacts enriched and 4 duplicates prevented.", width: 1224, height: 645 },
       { src: "/projects/crm-dashboard-audit.webp", alt: "Event audit trail for EV-101", caption: "The audit trail for a completed event: receipt saved, identity checked, enrichment completed with fill-only updates.", width: 1224, height: 688 },
@@ -87,6 +88,11 @@ export const projects: Project[] = [
     stack: ["Python", "FastAPI", "PostgreSQL", "SQLite", "Webhooks", "Docker"],
     sources: ["Signed CRM creation webhooks", "Synthetic demo fixtures"],
     flow: ["Validate receipt", "Queue event", "Resolve identity", "Enrich missing fields", "Record outcome"],
+    branches: [
+      { label: "Enriched", steps: ["Work email found", "Fill-only write", "Contact created"] },
+      { label: "Duplicate", steps: ["Already in HubSpot", "Write skipped", "Counted as prevented"] },
+      { label: "Needs review", steps: ["Ambiguous identity", "Held for review", "Nothing written"] },
+    ],
     overview: "I built an event-driven backend for company and contact enrichment, with a durable event ledger and an isolated public dashboard. The dashboard lets you search and filter synthetic events, then inspect the audit trail for a completed run, a pending lookup, or a stopped update. I validated the system live in December 2026: a quoted role search returned 78 matches, work emails were found for two of five candidates through Forager, and both were written to HubSpot as fill-only contacts and verified by read-back.",
     problem: "CRM webhooks can arrive more than once, and an enrichment lookup can finish after the original request. The system needs to track work across retries and avoid overwriting trusted CRM values.",
     role: "I built the FastAPI endpoints, provider adapters, background worker, persistence and monitoring demo. I also tested duplicate delivery, worker handoff and provider failure paths.",
