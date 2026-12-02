@@ -18,7 +18,7 @@ import type { Project } from "@/data/portfolio";
  * the offer process; the candidate becomes active after the offer email is
  * sent. The organisation name is Demo Care.
  */
-export const hrLifecycleFlowOverlay: Pick<Project, "branches" | "diagram"> = {
+export const hrLifecycleFlowOverlay: Pick<Project, "branches" | "diagram" | "diagramMobile"> = {
   branches: [
     {
       label: "Probation passed",
@@ -36,5 +36,9 @@ export const hrLifecycleFlowOverlay: Pick<Project, "branches" | "diagram"> = {
   diagram: {
     src: "/projects/hr-lifecycle-flow.svg",
     alt: "HR Lifecycle flow diagram: candidate intake, lead review, probation, offer approval, active intern, leave and performance, exit evaluation, certificate / LOR — probation branches Passed, Rejected and Extended",
+  },
+  diagramMobile: {
+    src: "/projects/hr-lifecycle-flow-mobile.svg",
+    alt: "HR Lifecycle flow diagram, vertical layout: candidate intake, lead review, probation, offer approval, active intern, leave and performance, exit evaluation, certificate / LOR, then probation outcomes Passed, Rejected and Extended",
   },
 };
