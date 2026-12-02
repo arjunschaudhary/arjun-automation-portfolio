@@ -3,6 +3,7 @@ export type Project = {
   status: string; statusTone: "live" | "built" | "progress"; featured: boolean;
   preview?: { src: string; alt: string };
   diagram?: { src: string; alt: string };
+  diagramMobile?: { src: string; alt: string };
   screenshots?: { src: string; alt: string; caption: string; width: number; height: number }[];
   liveUrl?: string; demoLabel?: string; githubUrl?: string; stack: string[];
   sources: string[]; flow: string[]; overview: string; problem: string; role: string;
@@ -79,6 +80,7 @@ export const projects: Project[] = [
     externalLinks: [{ label: "Live deployment", url: "https://onegtm-forager-hubspot.onrender.com/dashboard" }],
     preview: { src: "/projects/crm-dashboard-overview.webp", alt: "Live enrichment monitor dashboard showing 8 events received, 4 completed and 10 contacts enriched" },
     diagram: { src: "/projects/crm-enrichment-flow.svg", alt: "CRM Enrichment Engine flow diagram: validate receipt, queue event, resolve identity, enrich missing fields, record outcome, then Enriched, Duplicate or Needs review branches" },
+    diagramMobile: { src: "/projects/crm-enrichment-flow-mobile.svg", alt: "CRM Enrichment Engine flow diagram, vertical layout: validate receipt, queue event, resolve identity, enrich missing fields, record outcome, then Enriched, Duplicate or Needs review branches" },
     screenshots: [
       { src: "/projects/crm-dashboard-overview.webp", alt: "Live enrichment monitor dashboard", caption: "The deployed monitor on Render: 8 events received, 4 completed, 10 contacts enriched and 4 duplicates prevented.", width: 1224, height: 645 },
       { src: "/projects/crm-dashboard-audit.webp", alt: "Event audit trail for EV-101", caption: "The audit trail for a completed event: receipt saved, identity checked, enrichment completed with fill-only updates.", width: 1224, height: 688 },
