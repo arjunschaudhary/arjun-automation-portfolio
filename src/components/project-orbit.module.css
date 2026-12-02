@@ -1,6 +1,26 @@
 /* Warm Workshop Studio: the Project Orbit hero on a cream workbench.
-   Same structure and animation as before — cream background, terracotta
-   and deep teal accents, ink text, paper-white cards. */
+   Cream background, terracotta and deep teal accents, ink text,
+   paper-white cards.
+   Two-ring orbit (wide desktop only, viewport >= 1750px): the 12 tool
+   chips travel an inner ellipse and the 3 project cards travel a
+   rounded-rectangle "stadium" path around the same centre. Both rings
+   share one 48s duration and direction, so they keep their spacing and
+   never cover each other, the name, or one another — the geometry was
+   checked numerically over a full rotation (stage 1700x1200, inner
+   ellipse 450x300, stadium 693x470 r260, chips up to 132px wide,
+   cards 300x245, intro 500x320): zero overlaps at any sampled time,
+   including the rest positions. A plain ellipse cannot do this: its
+   diagonals dip inward toward the name and toward the other ring.
+   Below 1750px the orbit cannot fit 300px cards + 12 chips around the
+   name without overlap, so the hero falls back to the static grid
+   (cards in place, orbit hidden); below 740px the cards still stack,
+   but the 12 tool chips get their own compact orbit: a small ellipse
+   (rx 40% of the intro width, ry 160px) around the centred name, 60s
+   per revolution. That geometry was checked numerically over a full
+   rotation at 390px width: zero chip/chip, chip/name or chip/role
+   overlaps at any sampled time. */
+
+
 .orbit {
   isolation: isolate;
   overflow: clip;
@@ -11,19 +31,17 @@
     #faf3e2;
 }
 
+/* Orbit stage: fixed 1700x1200 geometry — the two rings are drawn in
+   absolute pixels/percentages of this box, so it must not rescale. */
 .stage {
   position: relative;
   isolation: isolate;
   display: grid;
-  width: min(1180px, 100% - 64px);
+  place-items: center;
+  width: min(1700px, 100% - 48px);
+  height: 1200px;
   margin-inline: auto;
-  padding-block: clamp(44px, 7vh, 76px) clamp(36px, 5vh, 54px);
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 1.65fr) minmax(0, 1fr);
-  grid-template-areas: "west intro east" ". south .";
-  --orbit-duration: 38s;
-  gap: 8px clamp(14px, 2vw, 30px);
-  align-items: center;
-  justify-items: center;
+  --orbit-duration: 48s;
 }
 
 .paths {
@@ -36,29 +54,53 @@
   mask-image: radial-gradient(ellipse, black 37%, transparent 80%);
 }
 
+/* The intro (z-index 3) paints above the orbit layer (z-index 2), so
+   the name always stays on top if anything strays. Inside the layer,
+   the tool track (z-index 2) sits above the card track (z-index 1).
+   pointer-events stays none, so the cards underneath remain clickable;
+   only the pause button and the cards re-enable pointer events. */
 .motion {
   position: absolute;
   inset: 0;
+  z-index: 2;
   pointer-events: none;
 }
 
 .track {
   position: absolute;
-  inset: 8px 0;
+  inset: 0;
+  z-index: 2;
 }
 
+.cardTrack {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Path lines for both rings, drawn on the tool track.
+   ::before is the outer stadium ring: the stadium rect is x 157..1543
+   (9.24% in from each side) and y 130..1070 (10.83% top/bottom),
+   corner radius 260px. ::after is the inner ellipse ring: rx 450px
+   (26.5% of 1700) and ry 300px (25% of 1200). */
 .track::before,
 .track::after {
   content: "";
   position: absolute;
-  inset: 8% 4%;
+  pointer-events: none;
+}
+
+.track::before {
+  inset: 10.83% 9.24%;
   border: 1px solid #d8a37e;
-  border-radius: 50%;
+  border-radius: 260px;
 }
 
 .track::after {
-  inset: 12% 6%;
+  inset: 25% 23.5%;
   border: 1px dashed #0f5f5c44;
+  border-radius: 50%;
 }
 
 .tool,
@@ -66,37 +108,41 @@
   position: absolute;
   top: 0;
   left: 0;
-  offset-path: ellipse(46% 42% at 50% 50%);
+  offset-path: ellipse(26.5% 25% at 50% 50%);
   offset-rotate: 0deg;
   offset-distance: var(--position);
 }
 
 .tool {
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 7px;
-  padding: 5px 8px;
+  gap: 6px;
+  min-width: 84px;
+  padding: 12px 14px 10px;
   border: 1px solid color-mix(in srgb, var(--tool-color) 43%, #fffdf6);
-  border-radius: 999px;
+  border-radius: 16px;
   background: #fffdf6;
   color: #221a12;
-  font: 650 .76rem/1.1 "Cabinet", sans-serif;
+  font: 800 1rem/1.15 "Cabinet", sans-serif;
+  text-align: center;
   white-space: nowrap;
   box-shadow: 0 3px 12px rgba(120, 70, 20, .14);
 }
 
-/* The tool's brand colour is a dot, not the text — several brand colours
-   are too pale to read on cream. */
-.tool::before {
-  content: "";
+/* The logo is the sign now — no coloured dot. The name sits directly
+   below it, in dark ink so every brand colour stays readable. The logo
+   sits on a warm sand tile so pale marks (e.g. Next.js, #dfe9e5) read
+   against the paper-white chip instead of vanishing into it. */
+.tool img {
   flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--tool-color);
+  width: 32px;
+  height: 32px;
+  padding: 3px;
+  border: 1px solid #d8c9a8;
+  border-radius: 8px;
+  background: #e6d5ae;
 }
-
-.tool img { flex: none; }
 
 .dot {
   width: 5px;
@@ -118,7 +164,7 @@
 
 .pause {
   position: absolute;
-  z-index: 1;
+  z-index: 3;
   right: 0;
   bottom: 14px;
   display: grid;
@@ -139,6 +185,22 @@
 .pause .playIcon, .pauseInput:checked + .pause .pauseIcon { display: none; }
 .pauseInput:checked + .pause .playIcon { display: block; }
 
+/* Compact mobile orbit (<= 740px only): .mobileOrbit wraps the role +
+   name inside the intro header; on desktop it is display:contents so
+   the header flows exactly as before, and the mobile track + pause
+   control stay hidden. */
+.mobileOrbit { display: contents; }
+.mobileTrack { display: none; }
+.pauseMobile { display: none; }
+.pauseMobileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .tool, .dot {
     animation: circulate var(--orbit-duration) linear infinite;
@@ -146,7 +208,15 @@
     will-change: offset-distance;
   }
   .pauseInput:checked ~ .track :is(.tool, .dot) { animation-play-state: paused; }
+  .pauseInput:checked ~ .cardTrack .card { animation-play-state: paused; }
   .tool { animation: circulate var(--orbit-duration) linear infinite, tool-breathe 4.5s ease-in-out infinite; animation-delay: calc(-1 * var(--phase) * var(--orbit-duration)), 0s; }
+  /* Cards circulate on the stadium path and arrive once on load.
+     circulate animates offset-distance; arrive animates transform, so
+     they can run together. */
+  .card {
+    animation: circulate var(--orbit-duration) linear infinite, arrive .85s cubic-bezier(.16, 1, .3, 1) var(--delay) backwards;
+    animation-delay: calc(-1 * var(--phase) * var(--orbit-duration)), var(--delay);
+  }
   /* Hero intro rises gently on load — it is the first viewport, so a load
      animation is correct here, unlike below-the-fold sections. */
   .intro { animation: rise-in .7s cubic-bezier(.2,.75,.25,1) backwards; }
@@ -164,8 +234,8 @@
 @keyframes tool-breathe { 0%, 100% { box-shadow: 0 3px 12px rgba(120, 70, 20, .14); } 50% { box-shadow: 0 3px 16px rgba(198, 90, 46, .3); } }
 
 .intro {
-  grid-area: intro;
   position: relative;
+  z-index: 3;
   text-align: center;
   padding-block: 24px;
 }
@@ -205,6 +275,9 @@
 
 .stackLink { color: #6f6152; }
 
+/* --accent colours the card label/arrow; --from-x/--from-y/--tilt/
+   --delay drive the load-in arrive animation. grid-area is used by
+   the static-grid fallback below 1750px. */
 .west {
   grid-area: west;
   --accent: #0f5f5c;
@@ -233,11 +306,21 @@
 
 .card {
   display: grid;
-  position: relative;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  /* Stadium path (rounded rectangle, stage 1700x1200): rect x 157..1543,
+     y 130..1070, corner radius 260, starting east-middle and travelling
+     clockwise — the same direction as the inner ellipse. */
+  offset-path: path("M1543,600 L1543,810 A260,260 0 0 1 1283,1070 L417,1070 A260,260 0 0 1 157,810 L157,390 A260,260 0 0 1 417,130 L1283,130 A260,260 0 0 1 1543,390 Z");
+  offset-rotate: 0deg;
+  offset-distance: var(--position);
+  pointer-events: auto;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 0 8px;
-  width: min(100%, 258px);
+  width: min(100%, 300px);
   border: 1px solid #e0d0b4;
   border-radius: 15px;
   padding: 6px;
@@ -251,24 +334,19 @@
   overflow: hidden;
   border: 1px solid #e0d0b4;
   border-radius: 10px;
-  aspect-ratio: 2.45;
+  aspect-ratio: 1.9;
   background: #d8e9e2;
 }
 
 .frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.caption { min-width: 0; padding: 10px 0 8px 7px; }
-.label { display: block; color: var(--accent); font-size: .66rem; }
-.action { display: block; margin-top: 4px; font: 650 clamp(1rem, 1.5vw, 1.18rem)/1.2 "Clash", sans-serif; }
-.arrow { display: grid; place-items: center; width: 29px; height: 29px; margin-right: 6px; border: 1px solid #d8c9a8; border-radius: 50%; color: var(--accent); }
+.caption { min-width: 0; padding: 14px 4px 12px 10px; }
+.label { display: block; color: var(--accent); font-size: .78rem; font-weight: 700; }
+.action { display: block; margin-top: 4px; font: 700 clamp(1.05rem, 1.6vw, 1.3rem)/1.2 "Clash", sans-serif; }
+.arrow { display: grid; place-items: center; width: 36px; height: 36px; margin-right: 6px; border: 1px solid #d8c9a8; border-radius: 50%; color: var(--accent); }
 
 .card:is(:hover, :focus-visible) { border-color: var(--accent); box-shadow: 0 10px 32px rgba(120, 70, 20, .16); transform: translateY(-3px); }
 .card:is(:hover, :focus-visible) .arrow { color: #fffdf6; background: var(--accent); border-color: var(--accent); }
 .card:focus-visible, .links a:focus-visible { outline: 3px solid var(--terra); outline-offset: 4px; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .card { animation: arrive .85s cubic-bezier(.16, 1, .3, 1) var(--delay) backwards; }
-  .card:focus-visible { animation: none; }
-}
 
 @keyframes arrive {
   from { transform: translate(var(--from-x), var(--from-y)) rotate(var(--tilt)) scale(.96); }
@@ -276,6 +354,37 @@
 }
 
 .launchIcon, .cardStack { display: none; }
+
+/* Static-grid fallback: below 1750px the orbit stage cannot fit
+   300px cards + 12 chips around the name without overlap, so the hero
+   goes back to the static grid — name in the middle, cards in place,
+   orbit hidden. The cards are unwrapped from .motion/.cardTrack with
+   display:contents so they become grid items of .stage again. */
+@media (max-width: 1749px) {
+  .stage {
+    display: grid;
+    width: min(1280px, 100% - 64px);
+    height: auto;
+    padding-block: clamp(44px, 7vh, 76px) clamp(36px, 5vh, 54px);
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 1.65fr) minmax(0, 1fr);
+    grid-template-areas: "west intro east" ". south .";
+    gap: 8px clamp(14px, 2vw, 30px);
+    align-items: center;
+    justify-items: center;
+  }
+
+  .intro { grid-area: intro; }
+
+  .motion, .cardTrack { display: contents; }
+  .track, .pause, .pauseInput { display: none; }
+
+  .card {
+    position: static;
+    offset-path: none;
+    offset-distance: 0;
+    animation: none;
+  }
+}
 
 @media (max-width: 740px) {
   :global(body):has(.orbit) :global(.contact-float) { display: none; }
@@ -288,13 +397,12 @@
     padding-block: 24px 28px;
   }
 
-  .intro { width: 100%; padding: 0 0 6px; text-align: left; }
+  .intro { width: 100%; padding: 0 0 6px; text-align: center; }
   .role { margin-bottom: 8px; }
   .intro h1 { max-width: none; font-size: clamp(2rem, 8.7vw, 3rem); letter-spacing: -.037em; }
   .invitation { margin: 8px 0 2px; font-size: .99rem; }
-  .links { justify-content: start; }
+  .links { justify-content: center; }
   .links a { font-size: .92rem; }
-  .motion { display: none; }
   .paths { mask-image: linear-gradient(transparent 24%, #0009 70%, transparent); }
 
   .card {
@@ -341,4 +449,68 @@
   }
   .arrow { width: 24px; height: 24px; margin: 0; }
   .arrow svg { width: 14px; height: 14px; }
+
+  /* Compact mobile orbit: the intro's role + name sit in .mobileOrbit,
+     a ~390px-tall band (150px padding top/bottom) that the chips circle.
+     The invitation and links stay below the band, outside the ellipse.
+     Chips are small (20px logo, .65rem name, stacked) and slow (60s),
+     and the pause button sits bottom-right of the band, clear of the
+     ellipse, so it stays tappable. */
+  .mobileOrbit {
+    display: block;
+    position: relative;
+    padding-block: 150px;
+    text-align: center;
+  }
+  .mobileOrbit .role,
+  .mobileOrbit h1 { position: relative; z-index: 1; }
+  .mobileTrack {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    --orbit-duration: 60s;
+  }
+  .mobileTrack .tool {
+    offset-path: ellipse(40% 160px at 50% 50%);
+    min-width: 0;
+    max-width: 76px;
+    padding: 6px 5px 5px;
+    gap: 3px;
+    border-radius: 12px;
+    font: 800 .65rem/1.15 "Cabinet", sans-serif;
+    white-space: normal;
+  }
+  .mobileTrack .tool img {
+    width: 20px;
+    height: 20px;
+    padding: 2px;
+    border-radius: 6px;
+  }
+  .pauseMobile {
+    display: grid;
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 14px;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid #d8c9a8;
+    border-radius: 50%;
+    color: #0f5f5c;
+    background: #fffdf6;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .pauseMobile:hover { color: var(--terra); border-color: var(--terra); }
+  .pauseMobileInput:focus-visible + .pauseMobile { outline: 3px solid var(--terra); outline-offset: 3px; }
+  .pauseMobile .playIcon, .pauseMobileInput:checked + .pauseMobile .pauseIcon { display: none; }
+  .pauseMobileInput:checked + .pauseMobile .playIcon { display: block; }
+  .pauseMobileInput:checked ~ .mobileTrack .tool { animation-play-state: paused; }
+}
+
+@media (max-width: 740px) and (prefers-reduced-motion: reduce) {
+  .pauseMobile { display: none; }
 }

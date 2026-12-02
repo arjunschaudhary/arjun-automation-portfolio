@@ -65,19 +65,20 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero-panel { padding: 22px; border: 1px solid #e8d9b8; border-radius: 24px; background: rgba(255,253,246,.92); box-shadow: 0 24px 60px rgba(120,70,20,.12); }
 .panel-kicker, .eyebrow { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; color: var(--terra-dark); }
 .panel-title { margin: 8px 0 0; font-size: 25px; line-height: 1.1; letter-spacing: -.025em; }
-.system-map { margin-top: 18px; display: grid; justify-items: center; }
-.system-node { width: 100%; min-height: 112px; padding: 14px; border: 1px solid #0a4441; border-radius: 14px; background: #0a4441; color: #f7efdc; }
-.system-node-edge { width: min(72%, 330px); min-height: 96px; }
+.system-map { margin-top: 26px; display: grid; justify-items: center; }
+.system-node { width: 100%; min-height: 132px; padding: 20px 22px; border: 1px solid #0a4441; border-radius: 14px; background: #0a4441; color: #f7efdc; }
+.system-node-edge { width: min(72%, 420px); min-height: 130px; }
 .system-node-top { display: flex; align-items: center; justify-content: space-between; color: var(--green); }
+.system-node-top svg { width: 22px; height: 22px; }
 .system-node strong, .system-node small { display: block; }
-.system-node strong { margin-top: 11px; font-size: 14px; line-height: 1.22; }
-.system-node small { margin-top: 3px; color: var(--muted); font-size: 11px; line-height: 1.35; }
-.system-step { color: var(--green); font-family: "SFMono-Regular", Consolas, monospace; font-size: 9px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
-.system-flow-arrow { margin: 7px 0; color: var(--terra); }
-.system-middle-row { position: relative; width: 100%; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+.system-node strong { margin-top: 14px; font-size: 17px; line-height: 1.22; }
+.system-node small { margin-top: 5px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.system-step { color: var(--green); font-family: "SFMono-Regular", Consolas, monospace; font-size: 11px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.system-flow-arrow { margin: 10px 0; width: 22px; height: 22px; color: var(--terra); }
+.system-middle-row { position: relative; width: 100%; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 28px; }
 .system-middle-row::before { content: ""; position: absolute; top: 50%; left: 12%; right: 12%; border-top: 1px dashed #d8a37e; }
 .system-middle-item { position: relative; z-index: 1; min-width: 0; }
-.system-middle-arrow { position: absolute; z-index: 2; top: 50%; right: -17px; padding: 2px; color: var(--terra); background: var(--paper); transform: translateY(-50%); }
+.system-middle-arrow { position: absolute; z-index: 2; top: 50%; right: -24px; padding: 2px; color: var(--terra); background: var(--paper); transform: translateY(-50%); }
 .system-output-node { border-color: var(--terra); background: linear-gradient(160deg,#c65a2e,#9e4520); }
 .capability-strip { padding: 22px 0; border-block: 1px solid var(--line); background: var(--card); }
 .capability-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
@@ -422,7 +423,9 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .project-card-visual ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
 .project-card-visual li { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid rgba(247,239,220,.4); border-radius: 999px; background: rgba(247,239,220,.08); font-size: 12.5px; font-weight: 650; line-height: 1.35; }
 .project-card-visual li b { color: var(--amber); font-weight: 800; }
-.operating-section .system-map { max-width: 740px; margin-inline: auto; }
+/* The workflow map spans the full shell width — the old 740px cap left
+   most of the section empty. */
+.operating-section .system-map { max-width: none; }
 #professional-experience, #tools-and-integrations { scroll-margin-top: 78px; }
 
 .job-demo { padding: clamp(28px, 5vw, 70px) 0 90px; }
@@ -509,7 +512,7 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 
 /* --- Warm Workshop Studio: hand-drawn details + safe load animation --- */
 /* Text on the dark teal system nodes must stay light. */
-.system-node small { color: #c9d8cf; }
+.system-node small { color: #d9eae2; }
 .system-node-top, .system-node .system-step { color: #f2c14e; }
 .system-output-node small { color: #f6ddd0; }
 .principles-section p { color: #cfe0d8; }
