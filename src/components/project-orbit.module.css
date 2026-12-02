@@ -24,10 +24,12 @@
    (cards in place, orbit hidden); below 740px the cards still stack,
    but the 12 tool chips get their own compact orbit: a small ellipse
    (rx 46% of the intro width, ry 160px) around the centred name, 60s
-   per revolution. The chips are de-framed (no chip background or
-   border — just the logo on a bright white tile with a soft glow, name
-   underneath), and the ellipse is wide enough that the side chips clear
-   the name: checked numerically at 390px (+14px) and 360px (+9px)
+   per revolution. The mobile chips are bare: no tile, no background,
+   no border — the logo floats directly on the cream with a strong
+   drop-shadow (dark edge + warm glow) so it still lifts off the page
+   and reads at a glance, name underneath in dark ink with no frame
+   either. The ellipse is wide enough that the side chips clear the
+   name: checked numerically at 390px (+14px) and 360px (+9px)
    clearance; on a 320px screen the side chips may tuck ~9px at the
    exact side point, where they paint above the name so the logo stays
    fully visible. The stray vertical hairline that used to run through
@@ -453,14 +455,18 @@
   /* Compact mobile orbit: the intro's role + name sit in .mobileOrbit,
      a ~390px-tall band (150px padding top/bottom) that the chips circle.
      The invitation and links stay below the band, outside the ellipse.
-     Chips are de-framed: no chip background or border, just the logo on
-     a bright white tile with a soft glow, name underneath in dark ink —
-     the tile is the highlight, not a frame. Logos are bigger (28px) and
-     in full brand colours. The ellipse is widened to 46% so the side
-     chips clear the name, and the track paints above the name so a chip
-     is never half-hidden behind it on very narrow screens. The pause
-     button sits bottom-right of the band, clear of the ellipse, so it
-     stays tappable. */
+     Chips are bare: no tile, no background, no border on the logo or
+     the name — the logo floats directly on the cream with a strong
+     drop-shadow (dark edge + warm amber glow) so it still lifts off
+     the page and reads at a glance, name underneath in dark ink. The
+     ellipse is widened to 46% so the side chips clear the name, and
+     the track paints above the name so a chip is never half-hidden
+     behind it on very narrow screens. The pause button sits
+     bottom-right of the band, clear of the ellipse, so it stays
+     tappable. The mobile tools run circulate only (no tool-breathe):
+     tool-breathe animates box-shadow, and a box-shadow on a
+     transparent chip would paint a rectangular haze behind the bare
+     logo — the drop-shadow on the img is the only shadow here. */
   .mobileOrbit {
     display: block;
     position: relative;
@@ -502,10 +508,17 @@
     height: 28px;
     padding: 0;
     border: 0;
-    border-radius: 9px;
-    background: #ffffff;
-    box-shadow: 0 4px 12px rgba(120, 70, 20, .28), 0 0 14px rgba(198, 90, 46, .20);
-    filter: drop-shadow(0 1px 1px rgba(34, 26, 18, .22));
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    /* Bare logo, no tile: drop-shadow follows the logo's own shape
+       (box-shadow would paint the element's square box instead), so
+       the mark lifts off the cream without any square or rectangle
+       behind it. Dark edge + warm glow keep even the palest marks
+       (React cyan, PostgreSQL line-art) readable at a glance. */
+    filter:
+      drop-shadow(0 2px 3px rgba(34, 26, 18, .55))
+      drop-shadow(0 0 7px rgba(198, 90, 46, .38));
   }
   .pauseMobile {
     display: grid;
@@ -532,4 +545,14 @@
 
 @media (max-width: 740px) and (prefers-reduced-motion: reduce) {
   .pauseMobile { display: none; }
+}
+
+@media (max-width: 740px) and (prefers-reduced-motion: no-preference) {
+  /* Circulate only on mobile: the base rule also runs tool-breathe,
+     which animates box-shadow — on a transparent chip that would
+     paint a rectangular haze behind the bare logo. */
+  .mobileTrack .tool {
+    animation: circulate var(--orbit-duration) linear infinite;
+    animation-delay: calc(-1 * var(--phase) * var(--orbit-duration));
+  }
 }
