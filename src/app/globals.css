@@ -727,3 +727,13 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
   .flow-popup-diagram { overflow-x: auto; }
   .flow-popup-diagram img { min-width: 860px; }
 }
+
+/* Live validation gallery (case-study pages with project.screenshots). */
+.validation-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 20px; margin-top: 28px; }
+.validation-gallery figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.validation-gallery .shot-frame { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.validation-gallery .shot-frame img { width: 100%; height: 100%; object-fit: contain; }
+.validation-gallery figcaption { color: var(--muted); font-size: 14px; line-height: 1.55; }
+@media (max-width: 760px) {
+  .validation-gallery { grid-template-columns: 1fr; }
+}
