@@ -5,7 +5,10 @@ import { ArrowRight, ArrowUpRight, BriefcaseBusiness, ContactRound, Pause, Play,
 import { projects, site } from "@/data/portfolio";
 import styles from "./project-orbit.module.css";
 
-/* Two-ring orbit (wide desktop only — see project-orbit.module.css):
+/* Two-ring orbit (wide desktop only — see project-orbit.module.css),
+   plus a compact mobile orbit (<= 740px): the same 12 tool chips on a
+   small ellipse around the name. The 3 project cards do NOT orbit on
+   mobile — they stay stacked in a column below the hero. On desktop,
    the 3 project cards travel a rounded-rectangle "stadium" path around
    the name, and the 12 tool chips travel an inner ellipse. Both rings
    share one 48s duration and direction, so they keep their spacing.
@@ -72,8 +75,27 @@ export function ProjectOrbit() {
       <div className={styles.stage}>
         <div className={styles.paths} aria-hidden="true" />
         <header className={styles.intro}>
-          <p className={styles.role}>AI &amp; Automation Engineer</p>
-          <h1>{site.name}</h1>
+          <div className={styles.mobileOrbit}>
+            <p className={styles.role}>AI &amp; Automation Engineer</p>
+            <h1>{site.name}</h1>
+            <input id="pause-project-orbit-mobile" className={styles.pauseMobileInput} type="checkbox" autoComplete="off" />
+            <label htmlFor="pause-project-orbit-mobile" className={styles.pauseMobile} title="Pause or resume orbit animation">
+              <span className={styles.visuallyHidden}>Pause orbit animation</span>
+              <Pause className={styles.pauseIcon} size={15} aria-hidden="true" />
+              <Play className={styles.playIcon} size={15} aria-hidden="true" />
+            </label>
+            <div className={styles.mobileTrack} aria-hidden="true">
+              {orbitTools.map(({ name, icon, color }, index) => {
+                const position = (index + 0.5) * orbitSpacing;
+                return (
+                  <span key={name} className={styles.tool} style={motionStyle(position, color)}>
+                    <Image src={`/orbit-icons/${icon}.svg`} alt="" width={20} height={20} />
+                    <span>{name}</span>
+                  </span>
+                );
+              })}
+            </div>
+          </div>
           <p className={styles.invitation}>Pick a project to try its demo.</p>
           <div className={styles.links}>
             <Link className={styles.indexLink} href="/projects">

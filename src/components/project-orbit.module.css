@@ -13,7 +13,13 @@
    diagonals dip inward toward the name and toward the other ring.
    Below 1750px the orbit cannot fit 300px cards + 12 chips around the
    name without overlap, so the hero falls back to the static grid
-   (cards in place, orbit hidden); below 740px the cards stack. */
+   (cards in place, orbit hidden); below 740px the cards still stack,
+   but the 12 tool chips get their own compact orbit: a small ellipse
+   (rx 40% of the intro width, ry 160px) around the centred name, 60s
+   per revolution. That geometry was checked numerically over a full
+   rotation at 390px width: zero chip/chip, chip/name or chip/role
+   overlaps at any sampled time. */
+
 
 .orbit {
   isolation: isolate;
@@ -178,6 +184,22 @@
 .pauseInput:focus-visible + .pause { outline: 3px solid var(--terra); outline-offset: 3px; }
 .pause .playIcon, .pauseInput:checked + .pause .pauseIcon { display: none; }
 .pauseInput:checked + .pause .playIcon { display: block; }
+
+/* Compact mobile orbit (<= 740px only): .mobileOrbit wraps the role +
+   name inside the intro header; on desktop it is display:contents so
+   the header flows exactly as before, and the mobile track + pause
+   control stay hidden. */
+.mobileOrbit { display: contents; }
+.mobileTrack { display: none; }
+.pauseMobile { display: none; }
+.pauseMobileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .tool, .dot {
@@ -375,11 +397,11 @@
     padding-block: 24px 28px;
   }
 
-  .intro { width: 100%; padding: 0 0 6px; text-align: left; }
+  .intro { width: 100%; padding: 0 0 6px; text-align: center; }
   .role { margin-bottom: 8px; }
   .intro h1 { max-width: none; font-size: clamp(2rem, 8.7vw, 3rem); letter-spacing: -.037em; }
   .invitation { margin: 8px 0 2px; font-size: .99rem; }
-  .links { justify-content: start; }
+  .links { justify-content: center; }
   .links a { font-size: .92rem; }
   .paths { mask-image: linear-gradient(transparent 24%, #0009 70%, transparent); }
 
@@ -427,4 +449,68 @@
   }
   .arrow { width: 24px; height: 24px; margin: 0; }
   .arrow svg { width: 14px; height: 14px; }
+
+  /* Compact mobile orbit: the intro's role + name sit in .mobileOrbit,
+     a ~390px-tall band (150px padding top/bottom) that the chips circle.
+     The invitation and links stay below the band, outside the ellipse.
+     Chips are small (20px logo, .65rem name, stacked) and slow (60s),
+     and the pause button sits bottom-right of the band, clear of the
+     ellipse, so it stays tappable. */
+  .mobileOrbit {
+    display: block;
+    position: relative;
+    padding-block: 150px;
+    text-align: center;
+  }
+  .mobileOrbit .role,
+  .mobileOrbit h1 { position: relative; z-index: 1; }
+  .mobileTrack {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    --orbit-duration: 60s;
+  }
+  .mobileTrack .tool {
+    offset-path: ellipse(40% 160px at 50% 50%);
+    min-width: 0;
+    max-width: 76px;
+    padding: 6px 5px 5px;
+    gap: 3px;
+    border-radius: 12px;
+    font: 800 .65rem/1.15 "Cabinet", sans-serif;
+    white-space: normal;
+  }
+  .mobileTrack .tool img {
+    width: 20px;
+    height: 20px;
+    padding: 2px;
+    border-radius: 6px;
+  }
+  .pauseMobile {
+    display: grid;
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 14px;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid #d8c9a8;
+    border-radius: 50%;
+    color: #0f5f5c;
+    background: #fffdf6;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .pauseMobile:hover { color: var(--terra); border-color: var(--terra); }
+  .pauseMobileInput:focus-visible + .pauseMobile { outline: 3px solid var(--terra); outline-offset: 3px; }
+  .pauseMobile .playIcon, .pauseMobileInput:checked + .pauseMobile .pauseIcon { display: none; }
+  .pauseMobileInput:checked + .pauseMobile .playIcon { display: block; }
+  .pauseMobileInput:checked ~ .mobileTrack .tool { animation-play-state: paused; }
+}
+
+@media (max-width: 740px) and (prefers-reduced-motion: reduce) {
+  .pauseMobile { display: none; }
 }
