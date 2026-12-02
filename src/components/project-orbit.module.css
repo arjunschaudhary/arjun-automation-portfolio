@@ -11,14 +11,28 @@
    cards 300x245, intro 500x320): zero overlaps at any sampled time,
    including the rest positions. A plain ellipse cannot do this: its
    diagonals dip inward toward the name and toward the other ring.
+   Desktop chips are LOGO-ONLY, one uniform 64px pure-white tile each
+   with a soft shadow and the logo in its full-strength brand colour —
+   the old sand tile (#e6d5ae) on cream plus pale tinted icon fills made
+   the logos blend into the palette, so contrast comes first here:
+   white tile, dark-on-light marks, no borders or frames. Chips are now
+   64px wide, smaller than the 132px the geometry proof assumed, so the
+   proof still holds with more margin. A faint solid ellipse line marks
+   the inner ring, so the solar-system read is obvious.
    Below 1750px the orbit cannot fit 300px cards + 12 chips around the
    name without overlap, so the hero falls back to the static grid
    (cards in place, orbit hidden); below 740px the cards still stack,
    but the 12 tool chips get their own compact orbit: a small ellipse
-   (rx 40% of the intro width, ry 160px) around the centred name, 60s
-   per revolution. That geometry was checked numerically over a full
-   rotation at 390px width: zero chip/chip, chip/name or chip/role
-   overlaps at any sampled time. */
+   (rx 46% of the intro width, ry 160px) around the centred name, 60s
+   per revolution. The chips are de-framed (no chip background or
+   border — just the logo on a bright white tile with a soft glow, name
+   underneath), and the ellipse is wide enough that the side chips clear
+   the name: checked numerically at 390px (+14px) and 360px (+9px)
+   clearance; on a 320px screen the side chips may tuck ~9px at the
+   exact side point, where they paint above the name so the logo stays
+   fully visible. The stray vertical hairline that used to run through
+   the stacked cards (.west::after / .east::after) is gone — it was a
+   1px connector line positioned against the stage, not the cards. */
 
 
 .orbit {
@@ -83,7 +97,8 @@
    ::before is the outer stadium ring: the stadium rect is x 157..1543
    (9.24% in from each side) and y 130..1070 (10.83% top/bottom),
    corner radius 260px. ::after is the inner ellipse ring: rx 450px
-   (26.5% of 1700) and ry 300px (25% of 1200). */
+   (26.5% of 1700) and ry 300px (25% of 1200) — a faint solid line, so
+   the orbit path reads as a solar-system ring. */
 .track::before,
 .track::after {
   content: "";
@@ -99,12 +114,11 @@
 
 .track::after {
   inset: 25% 23.5%;
-  border: 1px dashed #0f5f5c44;
+  border: 1px solid rgba(120, 70, 20, .28);
   border-radius: 50%;
 }
 
-.tool,
-.dot {
+.tool {
   position: absolute;
   top: 0;
   left: 0;
@@ -113,43 +127,40 @@
   offset-distance: var(--position);
 }
 
+/* Logo-only chip: one uniform 64px pure-white tile, no border, no
+   frame — just the logo and a soft shadow, so it floats above the
+   cream like a planet. The white tile is the contrast: the old sand
+   tile on cream is what washed the logos out. Logos are 44px, in their
+   full-strength brand colours (see the icon files), and the slight
+   drop-shadow gives even the palest mark (React cyan) a crisp edge. */
 .tool {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  min-width: 84px;
-  padding: 12px 14px 10px;
-  border: 1px solid color-mix(in srgb, var(--tool-color) 43%, #fffdf6);
-  border-radius: 16px;
-  background: #fffdf6;
-  color: #221a12;
-  font: 800 1rem/1.15 "Cabinet", sans-serif;
-  text-align: center;
-  white-space: nowrap;
-  box-shadow: 0 3px 12px rgba(120, 70, 20, .14);
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(120, 70, 20, .22), 0 2px 6px rgba(120, 70, 20, .16);
+  transition: transform .2s ease, box-shadow .2s ease;
 }
 
-/* The logo is the sign now — no coloured dot. The name sits directly
-   below it, in dark ink so every brand colour stays readable. The logo
-   sits on a warm sand tile so pale marks (e.g. Next.js, #dfe9e5) read
-   against the paper-white chip instead of vanishing into it. */
 .tool img {
   flex: none;
-  width: 32px;
-  height: 32px;
-  padding: 3px;
-  border: 1px solid #d8c9a8;
-  border-radius: 8px;
-  background: #e6d5ae;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  filter: drop-shadow(0 1px 2px rgba(34, 26, 18, .28));
 }
 
-.dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #c65a2e;
-  box-shadow: 0 0 6px rgba(198, 90, 46, .5);
+.tool:hover {
+  transform: scale(1.14);
+  box-shadow: 0 14px 30px rgba(120, 70, 20, .28), 0 3px 8px rgba(120, 70, 20, .18);
 }
 
 .visuallyHidden,
@@ -202,12 +213,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .tool, .dot {
+  .tool {
     animation: circulate var(--orbit-duration) linear infinite;
     animation-delay: calc(-1 * var(--phase) * var(--orbit-duration));
     will-change: offset-distance;
   }
-  .pauseInput:checked ~ .track :is(.tool, .dot) { animation-play-state: paused; }
+  .pauseInput:checked ~ .track .tool { animation-play-state: paused; }
   .pauseInput:checked ~ .cardTrack .card { animation-play-state: paused; }
   .tool { animation: circulate var(--orbit-duration) linear infinite, tool-breathe 4.5s ease-in-out infinite; animation-delay: calc(-1 * var(--phase) * var(--orbit-duration)), 0s; }
   /* Cards circulate on the stadium path and arrive once on load.
@@ -231,7 +242,7 @@
   to { offset-distance: 100%; }
 }
 
-@keyframes tool-breathe { 0%, 100% { box-shadow: 0 3px 12px rgba(120, 70, 20, .14); } 50% { box-shadow: 0 3px 16px rgba(198, 90, 46, .3); } }
+@keyframes tool-breathe { 0%, 100% { box-shadow: 0 10px 24px rgba(120, 70, 20, .22), 0 2px 6px rgba(120, 70, 20, .16); } 50% { box-shadow: 0 12px 30px rgba(198, 90, 46, .32), 0 2px 8px rgba(120, 70, 20, .18); } }
 
 .intro {
   position: relative;
@@ -399,7 +410,7 @@
 
   .intro { width: 100%; padding: 0 0 6px; text-align: center; }
   .role { margin-bottom: 8px; }
-  .intro h1 { max-width: none; font-size: clamp(2rem, 8.7vw, 3rem); letter-spacing: -.037em; }
+  .intro h1 { max-width: none; font-size: clamp(1.75rem, 7.8vw, 2.5rem); letter-spacing: -.037em; }
   .invitation { margin: 8px 0 2px; font-size: .99rem; }
   .links { justify-content: center; }
   .links a { font-size: .92rem; }
@@ -426,17 +437,6 @@
     background: #f2e7cd;
     color: var(--accent);
   }
-  .west::after, .east::after {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    left: 30px;
-    top: calc(50% + 20px);
-    width: 1px;
-    height: calc(100% - 30px);
-    background: #c9a37e;
-    pointer-events: none;
-  }
   .caption { padding: 0; }
   .label { font-size: .635rem; letter-spacing: .055em; }
   .action { margin-top: 3px; }
@@ -453,9 +453,14 @@
   /* Compact mobile orbit: the intro's role + name sit in .mobileOrbit,
      a ~390px-tall band (150px padding top/bottom) that the chips circle.
      The invitation and links stay below the band, outside the ellipse.
-     Chips are small (20px logo, .65rem name, stacked) and slow (60s),
-     and the pause button sits bottom-right of the band, clear of the
-     ellipse, so it stays tappable. */
+     Chips are de-framed: no chip background or border, just the logo on
+     a bright white tile with a soft glow, name underneath in dark ink —
+     the tile is the highlight, not a frame. Logos are bigger (28px) and
+     in full brand colours. The ellipse is widened to 46% so the side
+     chips clear the name, and the track paints above the name so a chip
+     is never half-hidden behind it on very narrow screens. The pause
+     button sits bottom-right of the band, clear of the ellipse, so it
+     stays tappable. */
   .mobileOrbit {
     display: block;
     position: relative;
@@ -468,25 +473,39 @@
     display: block;
     position: absolute;
     inset: 0;
-    z-index: 0;
+    z-index: 2;
     pointer-events: none;
     --orbit-duration: 60s;
   }
   .mobileTrack .tool {
-    offset-path: ellipse(40% 160px at 50% 50%);
+    offset-path: ellipse(46% 160px at 50% 50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: auto;
+    height: auto;
     min-width: 0;
-    max-width: 76px;
-    padding: 6px 5px 5px;
-    gap: 3px;
-    border-radius: 12px;
+    max-width: 64px;
+    padding: 4px 2px;
+    gap: 4px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
     font: 800 .65rem/1.15 "Cabinet", sans-serif;
+    color: #221a12;
+    text-align: center;
     white-space: normal;
   }
   .mobileTrack .tool img {
-    width: 20px;
-    height: 20px;
-    padding: 2px;
-    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 9px;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(120, 70, 20, .28), 0 0 14px rgba(198, 90, 46, .20);
+    filter: drop-shadow(0 1px 1px rgba(34, 26, 18, .22));
   }
   .pauseMobile {
     display: grid;

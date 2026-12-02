@@ -8,12 +8,18 @@ import styles from "./project-orbit.module.css";
 /* Two-ring orbit (wide desktop only — see project-orbit.module.css),
    plus a compact mobile orbit (<= 740px): the same 12 tool chips on a
    small ellipse around the name. The 3 project cards do NOT orbit on
-   mobile — they stay stacked in a column below the hero. On desktop,
-   the 3 project cards travel a rounded-rectangle "stadium" path around
-   the name, and the 12 tool chips travel an inner ellipse. Both rings
-   share one 48s duration and direction, so they keep their spacing.
+   mobile — they stay stacked in a column below the hero. On desktop, the
+   3 project cards travel a rounded-rectangle "stadium" path around the
+   name, and the 12 tool chips travel an inner ellipse. Both rings share
+   one 48s duration and direction, so they keep their spacing.
    Card phases are 0 / 33.3 / 66.7% of the stadium path: Solar sits east,
-   Job Outreach sits along the bottom, CRM sits along the top at rest. */
+   Job Outreach sits along the bottom, CRM sits along the top at rest.
+   Desktop chips are LOGO-ONLY (no names — names differ in length and
+   make the chips uneven): one uniform white tile per tool, soft shadow,
+   the logo in its full-strength brand colour, and the name on hover via
+   title. The icon files in public/orbit-icons use the true brand hexes
+   (Simple Icons defaults), NOT the pale tints the old design used — the
+   pale fills are what made the logos vanish into the cream palette. */
 const orbitCards = [
   {
     slug: "crm-enrichment-engine",
@@ -45,27 +51,26 @@ const orbitCards = [
 ] as const;
 
 const orbitTools = [
-  { name: "React", icon: "react", color: "#8bdcf5" },
-  { name: "Next.js", icon: "nextdotjs", color: "#dfe9e5" },
-  { name: "HubSpot", icon: "hubspot", color: "#ffab91" },
-  { name: "FastAPI", icon: "fastapi", color: "#7de5cc" },
-  { name: "PostgreSQL", icon: "postgresql", color: "#9dc7f5" },
-  { name: "Python", icon: "python", color: "#ebce83" },
-  { name: "Docker", icon: "docker", color: "#8ecdee" },
-  { name: "n8n", icon: "n8n", color: "#f3a6b1" },
-  { name: "Apps Script", icon: "googleappsscript", color: "#a9e7b5" },
-  { name: "Google Sheets", icon: "googlesheets", color: "#90ddb4" },
-  { name: "Gemini", icon: "googlegemini", color: "#aebdff" },
-  { name: "Vercel", icon: "vercel", color: "#dfe9e5" },
+  { name: "React", icon: "react" },
+  { name: "Next.js", icon: "nextdotjs" },
+  { name: "HubSpot", icon: "hubspot" },
+  { name: "FastAPI", icon: "fastapi" },
+  { name: "PostgreSQL", icon: "postgresql" },
+  { name: "Python", icon: "python" },
+  { name: "Docker", icon: "docker" },
+  { name: "n8n", icon: "n8n" },
+  { name: "Apps Script", icon: "googleappsscript" },
+  { name: "Google Sheets", icon: "googlesheets" },
+  { name: "Gemini", icon: "googlegemini" },
+  { name: "Vercel", icon: "vercel" },
 ];
 
 const orbitSpacing = 100 / orbitTools.length;
 
-function motionStyle(position: number, color?: string): CSSProperties {
+function motionStyle(position: number): CSSProperties {
   return {
     "--position": `${position}%`,
     "--phase": position / 100,
-    "--tool-color": color,
   } as CSSProperties;
 }
 
@@ -85,11 +90,11 @@ export function ProjectOrbit() {
               <Play className={styles.playIcon} size={15} aria-hidden="true" />
             </label>
             <div className={styles.mobileTrack} aria-hidden="true">
-              {orbitTools.map(({ name, icon, color }, index) => {
+              {orbitTools.map(({ name, icon }, index) => {
                 const position = (index + 0.5) * orbitSpacing;
                 return (
-                  <span key={name} className={styles.tool} style={motionStyle(position, color)}>
-                    <Image src={`/orbit-icons/${icon}.svg`} alt="" width={20} height={20} />
+                  <span key={name} className={styles.tool} style={motionStyle(position)}>
+                    <Image src={`/orbit-icons/${icon}.svg`} alt="" width={28} height={28} />
                     <span>{name}</span>
                   </span>
                 );
@@ -112,17 +117,13 @@ export function ProjectOrbit() {
             <Play className={styles.playIcon} size={15} aria-hidden="true" />
           </label>
           <div className={styles.track} aria-hidden="true">
-            {orbitTools.map(({ name, icon, color }, index) => {
+            {orbitTools.map(({ name, icon }, index) => {
               /* Half a spacing offset from the cards (cards sit at 0 /
                  33.3 / 66.7%), so no chip ever lines up with a card. */
               const position = (index + 0.5) * orbitSpacing;
               return (
-                <span key={name}>
-                  <span className={styles.dot} style={motionStyle(position + orbitSpacing / 2)} />
-                  <span className={styles.tool} style={motionStyle(position, color)}>
-                    <Image src={`/orbit-icons/${icon}.svg`} alt="" width={32} height={32} />
-                    <span>{name}</span>
-                  </span>
+                <span key={name} className={styles.tool} style={motionStyle(position)} title={name}>
+                  <Image src={`/orbit-icons/${icon}.svg`} alt="" width={44} height={44} />
                 </span>
               );
             })}
