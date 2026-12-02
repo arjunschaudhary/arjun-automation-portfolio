@@ -36,9 +36,14 @@
   mask-image: radial-gradient(ellipse, black 37%, transparent 80%);
 }
 
+/* Orbit layer sits above the project cards (z-index 2 vs the cards' 1),
+   so the tool chips travel in front of the cards instead of being hidden
+   behind them. pointer-events stays none, so the cards underneath remain
+   clickable; only the pause button re-enables pointer events. */
 .motion {
   position: absolute;
   inset: 0;
+  z-index: 2;
   pointer-events: none;
 }
 
@@ -89,8 +94,18 @@
 }
 
 /* The logo is the sign now — no coloured dot. The name sits directly
-   below it, in dark ink so every brand colour stays readable. */
-.tool img { flex: none; width: 27px; height: 27px; }
+   below it, in dark ink so every brand colour stays readable. The logo
+   sits on a warm sand tile so pale marks (e.g. Next.js, #dfe9e5) read
+   against the paper-white chip instead of vanishing into it. */
+.tool img {
+  flex: none;
+  width: 27px;
+  height: 27px;
+  padding: 3px;
+  border: 1px solid #d8c9a8;
+  border-radius: 8px;
+  background: #e6d5ae;
+}
 
 .dot {
   width: 5px;
@@ -228,6 +243,7 @@
 .card {
   display: grid;
   position: relative;
+  z-index: 1;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 0 8px;
