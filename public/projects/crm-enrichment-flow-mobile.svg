@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1620" role="img" aria-label="CRM Enrichment Engine flow diagram, vertical layout: validate receipt, queue event, resolve identity, enrich missing fields, record outcome, then Enriched, Duplicate or Needs review branches">
+  <rect width="800" height="1620" fill="#faf3e2"/>
+  <text x="400" y="70" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="700" fill="#221a12" text-anchor="middle">How an enrichment event flows</text>
+  <text x="400" y="112" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#6f6152" text-anchor="middle">Signed webhook in, fill-only CRM write out —</text>
+  <text x="400" y="142" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#6f6152" text-anchor="middle">every step logged.</text>
+
+  <!-- Steps, stacked -->
+  <g font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+    <g>
+      <rect x="64" y="180" width="672" height="88" rx="16" fill="#0f5f5c"/>
+      <text x="400" y="220" font-size="22" font-weight="700" fill="#d9eae2">01</text>
+      <text x="400" y="254" font-size="28" fill="#fffdf6">Validate receipt</text>
+    </g>
+    <g>
+      <rect x="64" y="294" width="672" height="88" rx="16" fill="#0f5f5c"/>
+      <text x="400" y="334" font-size="22" font-weight="700" fill="#d9eae2">02</text>
+      <text x="400" y="368" font-size="28" fill="#fffdf6">Queue event</text>
+    </g>
+    <g>
+      <rect x="64" y="408" width="672" height="88" rx="16" fill="#0f5f5c"/>
+      <text x="400" y="448" font-size="22" font-weight="700" fill="#d9eae2">03</text>
+      <text x="400" y="482" font-size="28" fill="#fffdf6">Resolve identity</text>
+    </g>
+    <g>
+      <rect x="64" y="522" width="672" height="88" rx="16" fill="#0f5f5c"/>
+      <text x="400" y="562" font-size="22" font-weight="700" fill="#d9eae2">04</text>
+      <text x="400" y="596" font-size="28" fill="#fffdf6">Enrich missing fields</text>
+    </g>
+    <g>
+      <rect x="64" y="636" width="672" height="88" rx="16" fill="#0f5f5c"/>
+      <text x="400" y="676" font-size="22" font-weight="700" fill="#d9eae2">05</text>
+      <text x="400" y="710" font-size="28" fill="#fffdf6">Record outcome</text>
+    </g>
+    <!-- Down arrows between steps -->
+    <g fill="#c65a2e">
+      <polygon points="391,272 409,272 400,290"/>
+      <polygon points="391,386 409,386 400,404"/>
+      <polygon points="391,500 409,500 400,518"/>
+      <polygon points="391,614 409,614 400,632"/>
+    </g>
+  </g>
+
+  <!-- Divider -->
+  <line x1="64" y1="790" x2="736" y2="790" stroke="#e0d0b4" stroke-width="2"/>
+  <rect x="250" y="766" width="300" height="48" rx="24" fill="#faf3e2" stroke="#e0d0b4" stroke-width="2"/>
+  <text x="400" y="798" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#6f6152" text-anchor="middle">Branching paths</text>
+
+  <!-- Branches, stacked -->
+  <g font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+    <g>
+      <rect x="64" y="830" width="672" height="230" rx="16" fill="#fffdf6" stroke="#e0d0b4" stroke-width="2"/>
+      <text x="400" y="878" font-size="30" font-weight="700" fill="#0f5f5c">Enriched</text>
+      <line x1="124" y1="896" x2="676" y2="896" stroke="#d9eae2" stroke-width="2"/>
+      <text x="400" y="936" font-size="25" fill="#221a12">Work email found</text>
+      <polygon points="391,950 409,950 400,966" fill="#c65a2e"/>
+      <text x="400" y="990" font-size="25" fill="#221a12">Fill-only write</text>
+      <polygon points="391,1004 409,1004 400,1020" fill="#c65a2e"/>
+      <text x="400" y="1044" font-size="25" fill="#221a12">Contact created</text>
+    </g>
+    <g>
+      <rect x="64" y="1080" width="672" height="230" rx="16" fill="#fffdf6" stroke="#e0d0b4" stroke-width="2"/>
+      <text x="400" y="1128" font-size="30" font-weight="700" fill="#9e4520">Duplicate — skipped</text>
+      <line x1="124" y1="1146" x2="676" y2="1146" stroke="#f6ddd0" stroke-width="2"/>
+      <text x="400" y="1186" font-size="25" fill="#221a12">Already in HubSpot</text>
+      <polygon points="391,1200 409,1200 400,1216" fill="#c65a2e"/>
+      <text x="400" y="1240" font-size="25" fill="#221a12">Write skipped</text>
+      <polygon points="391,1254 409,1254 400,1270" fill="#c65a2e"/>
+      <text x="400" y="1294" font-size="25" fill="#221a12">Counted as prevented</text>
+    </g>
+    <g>
+      <rect x="64" y="1330" width="672" height="230" rx="16" fill="#fffdf6" stroke="#e0d0b4" stroke-width="2"/>
+      <text x="400" y="1378" font-size="30" font-weight="700" fill="#c65a2e">Needs review</text>
+      <line x1="124" y1="1396" x2="676" y2="1396" stroke="#f6ddd0" stroke-width="2"/>
+      <text x="400" y="1436" font-size="25" fill="#221a12">Ambiguous identity</text>
+      <polygon points="391,1450 409,1450 400,1466" fill="#c65a2e"/>
+      <text x="400" y="1490" font-size="25" fill="#221a12">Held for review</text>
+      <polygon points="391,1504 409,1504 400,1520" fill="#c65a2e"/>
+      <text x="400" y="1544" font-size="25" fill="#221a12">Nothing written</text>
+    </g>
+  </g>
+
+  <text x="400" y="1600" font-family="Georgia, 'Times New Roman', serif" font-size="22" fill="#6f6152" text-anchor="middle">Every outcome lands in the persistent audit trail.</text>
+</svg>

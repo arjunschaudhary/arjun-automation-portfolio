@@ -312,7 +312,7 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .quick-view-panel h2 { max-width: 560px; margin: 10px 42px 12px 0; font-size: clamp(28px, 5vw, 42px); line-height: 1.08; letter-spacing: -.04em; }
 .quick-view-panel > p { margin: 0 0 18px; color: var(--muted); font-size: 17px; }
 .quick-view-panel > .status { display: block; max-width: none; text-align: left; }
-.dialog-close { position: absolute; top: 22px; right: 22px; width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: #f2e7cd; cursor: pointer; }
+.dialog-close { position: absolute; top: 22px; right: 22px; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: #f2e7cd; cursor: pointer; }
 .dialog-close:hover { border-color: #d8a37e; color: var(--terra); }
 .quick-view-flow { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; margin: 26px 0 20px; }
 .quick-view-flow span { min-height: 80px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: #f2e7cd; font-size: 12px; line-height: 1.35; }
@@ -681,8 +681,8 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
   .exploring-grid:not(.experience-grid) article:last-child { grid-column: auto; }
 }
 
-/* Animated flow popup — Case Intake only (prototype). The button only
-   renders for projects with a `diagram` (today: Case Intake). The popup
+/* Animated flow popup. The button only renders for projects with a
+   `diagram` (Case Intake to Handoff, CRM Enrichment Engine). The popup
    reuses the site's existing .quick-view-dialog / .dialog-close styles.
    Upcoming steps are dimmed, never hidden, so the flow stays readable
    with animation off or reduced motion; the JS timer only advances
@@ -691,10 +691,11 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 /* Centred popup: Tailwind's preflight resets <dialog> margin to 0, which
    pins the dialog to the top of the viewport. margin:auto restores the
    native centred position on desktop and mobile. */
-.flow-popup-dialog { width: min(760px, calc(100% - 28px)); max-height: min(88dvh, 760px); margin: auto; }
+.flow-popup-dialog { width: min(980px, calc(100% - 28px)); max-height: min(94dvh, 1020px); margin: auto; }
+.flow-popup-panel { padding: 28px 32px; }
 .flow-popup-panel h2 { margin-top: 10px; }
-.flow-popup-steps { margin: 26px 0 8px; }
-.flow-popup-step { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; padding: 13px 15px; border: 1px solid var(--line); border-radius: 13px; background: var(--card); transition: border-color .3s ease, background .3s ease, opacity .3s ease; }
+.flow-popup-steps { margin: 18px 0 6px; }
+.flow-popup-step { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; padding: 10px 14px; border: 1px solid var(--line); border-radius: 13px; background: var(--card); transition: border-color .3s ease, background .3s ease, opacity .3s ease; }
 .flow-popup-step strong { font-size: 15px; line-height: 1.35; }
 .flow-popup-number { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: var(--muted); background: var(--soft); font-family: "SFMono-Regular", Consolas, monospace; font-size: 11px; font-weight: 750; }
 .flow-popup-step.is-upcoming { opacity: .55; }
@@ -702,13 +703,18 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .flow-popup-step.is-active .flow-popup-number { color: white; background: var(--terra); }
 .flow-popup-step.is-done { border-color: var(--green); }
 .flow-popup-step.is-done .flow-popup-number { color: var(--green); background: var(--mint); }
-.flow-popup-connector { display: flex; justify-content: center; padding: 3px 0; color: #d8c3a0; }
+.flow-popup-connector { display: flex; justify-content: center; padding: 2px 0; color: #d8c3a0; }
 .flow-popup-connector.is-lit { color: var(--terra); }
-.flow-popup-branches { margin-top: 22px; }
-.flow-popup-branches .branch-divider { margin-top: 0; padding-top: 22px; }
-.flow-popup-diagram { margin: 22px 0 0; }
-.flow-popup-diagram img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; }
-.flow-popup-controls { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 24px; padding-top: 20px; padding-bottom: 4px; border-top: 1px solid var(--line); background: var(--card); }
+.flow-popup-branches { margin-top: 16px; }
+.flow-popup-branches .branch-divider { margin-top: 0; padding-top: 14px; }
+.flow-popup-diagram { margin: 16px 0 0; text-align: center; }
+/* The diagram is capped in the popup so the steps and branches fit
+   without scrolling on desktop; the full-size diagram is inline in
+   section 03. A portrait version exists for phones (see below). */
+.flow-popup-diagram .flow-diagram-desktop { width: auto; max-width: 100%; max-height: 320px; margin: 0 auto; display: block; border: 1px solid var(--line); border-radius: 14px; }
+.flow-popup-diagram .flow-diagram-mobile { display: none; }
+.case-diagram .flow-diagram-mobile { display: none; }
+.flow-popup-controls { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; padding-top: 14px; padding-bottom: 4px; border-top: 1px solid var(--line); background: var(--card); }
 .flow-popup-controls .button:disabled { opacity: .5; cursor: default; transform: none; }
 .flow-popup-progress { margin-left: auto; color: var(--muted); font-size: 13px; font-weight: 650; }
 @media (max-width: 760px) {
@@ -716,16 +722,25 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
   .flow-popup-progress { margin-left: 0; }
   .flow-popup-panel { padding: 28px 20px; }
   /* Architecture section on phones: one flow step per row (no more
-     cramped 2- and 3-column rows with a lone wide last step), and the
-     wide flow diagram scrolls sideways at a readable size instead of
-     shrinking to unreadable text. */
+     cramped 2- and 3-column rows with a lone wide last step). */
   .flow-grid { grid-template-columns: 1fr; }
   .flow-node-wrap .flow-arrow { display: none; }
   .flow-node { min-height: 0; }
-  .case-diagram { overflow-x: auto; }
-  .case-diagram img { min-width: 860px; }
-  .flow-popup-diagram { overflow-x: auto; }
-  .flow-popup-diagram img { min-width: 860px; }
+  /* Flow diagrams on phones: projects with a portrait diagram show it
+     full-width (no sideways scroll); projects without one keep the
+     sideways-scrolling landscape diagram at a readable size. */
+  .case-diagram.has-mobile-diagram { overflow-x: visible; }
+  .case-diagram.has-mobile-diagram .flow-diagram-desktop { display: none; }
+  .case-diagram.has-mobile-diagram .flow-diagram-mobile { display: block; width: 100%; height: auto; min-width: 0; }
+  .case-diagram:not(.has-mobile-diagram) { overflow-x: auto; }
+  .case-diagram:not(.has-mobile-diagram) .flow-diagram-desktop { min-width: 860px; }
+  .flow-popup-diagram.has-mobile-diagram { overflow-x: visible; }
+  .flow-popup-diagram.has-mobile-diagram .flow-diagram-desktop { display: none; }
+  .flow-popup-diagram.has-mobile-diagram .flow-diagram-mobile { display: block; width: 100%; height: auto; min-width: 0; border: 1px solid var(--line); border-radius: 14px; }
+  .flow-popup-diagram:not(.has-mobile-diagram) { overflow-x: auto; }
+  .flow-popup-diagram:not(.has-mobile-diagram) .flow-diagram-desktop { min-width: 860px; }
+  /* Thumb-friendly popup controls on phones. */
+  .flow-popup-controls .button { flex: 1 1 auto; justify-content: center; }
 }
 
 /* Live validation gallery (case-study pages with project.screenshots). */

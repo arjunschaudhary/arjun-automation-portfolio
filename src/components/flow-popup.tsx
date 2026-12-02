@@ -6,13 +6,13 @@ import { ArrowDown, CheckCircle2, Pause, Play, RotateCcw, X } from "lucide-react
 import type { Project } from "@/data/portfolio";
 
 /**
- * Animated flow popup — Case Intake only (prototype).
+ * Animated flow popup — renders for projects with a `diagram`
+ * (Case Intake to Handoff, CRM Enrichment Engine).
  *
- * It is rendered only for projects with a `diagram` (today: Case Intake
- * to Handoff, the only project with one). The popup plays the project's
- * own flow steps in order, then its readiness branches, then the flow
- * diagram image. Nothing is invented: steps, branches and the image all
- * come from the project's entry in src/data/portfolio.ts.
+ * The popup plays the project's own flow steps in order, then its
+ * readiness branches, then the flow diagram image. Nothing is invented:
+ * steps, branches and the image all come from the project's entry in
+ * src/data/portfolio.ts.
  *
  * Uses the native <dialog> element, like the site's existing quick-view
  * dialog, so Esc and backdrop click close it. With reduced motion, the
@@ -20,6 +20,7 @@ import type { Project } from "@/data/portfolio";
  */
 export function FlowPopup({ project }: { project: Project }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const autoOpenedRef = useRef(false);
   const [open, setOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -99,10 +100,13 @@ export function FlowPopup({ project }: { project: Project }) {
           setPlaying(false);
         }}
         onClick={(event) => {
-          if (event.target === dialogRef.current) setOpen(false);
+          // Clicking/tapping outside the panel (on the backdrop) closes
+          // the popup. Checking against the panel, not the dialog, so it
+          // works no matter how the dialog is sized.
+          if (panelRef.current && !panelRef.current.contains(event.target as Node)) setOpen(false);
         }}
       >
-        <div className="quick-view-panel flow-popup-panel">
+        <div ref={panelRef} className="quick-view-panel flow-popup-panel">
           <button type="button" className="dialog-close" aria-label="Close animated flow" onClick={() => setOpen(false)}>
             <X size={18} />
           </button>
@@ -153,8 +157,11 @@ export function FlowPopup({ project }: { project: Project }) {
           )}
 
           {project.diagram && stage > diagramStage && (
-            <figure className="flow-popup-diagram">
-              <Image src={project.diagram.src} alt={project.diagram.alt} width={1672} height={941} />
+            <figure className={`flow-popup-diagram${project.diagramMobile ? " has-mobile-diagram" : ""}`}>
+              <Image className="flow-diagram-desktop" src={project.diagram.src} alt={project.diagram.alt} width={1672} height={941} />
+              {project.diagramMobile && (
+                <Image className="flow-diagram-mobile" src={project.diagramMobile.src} alt={project.diagramMobile.alt} width={800} height={1600} />
+              )}
             </figure>
           )}
 
