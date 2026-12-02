@@ -15,12 +15,12 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  width: min(1180px, 100% - 64px);
+  width: min(1280px, 100% - 64px);
   margin-inline: auto;
   padding-block: clamp(44px, 7vh, 76px) clamp(36px, 5vh, 54px);
   grid-template-columns: minmax(0, 1fr) minmax(280px, 1.65fr) minmax(0, 1fr);
   grid-template-areas: "west intro east" ". south .";
-  --orbit-duration: 38s;
+  --orbit-duration: 48s;
   gap: 8px clamp(14px, 2vw, 30px);
   align-items: center;
   justify-items: center;
@@ -66,37 +66,31 @@
   position: absolute;
   top: 0;
   left: 0;
-  offset-path: ellipse(46% 42% at 50% 50%);
+  offset-path: ellipse(47% 43% at 50% 50%);
   offset-rotate: 0deg;
   offset-distance: var(--position);
 }
 
 .tool {
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 7px;
-  padding: 5px 8px;
+  gap: 5px;
+  min-width: 74px;
+  padding: 10px 12px 9px;
   border: 1px solid color-mix(in srgb, var(--tool-color) 43%, #fffdf6);
-  border-radius: 999px;
+  border-radius: 16px;
   background: #fffdf6;
   color: #221a12;
-  font: 650 .76rem/1.1 "Cabinet", sans-serif;
+  font: 800 .9rem/1.15 "Cabinet", sans-serif;
+  text-align: center;
   white-space: nowrap;
   box-shadow: 0 3px 12px rgba(120, 70, 20, .14);
 }
 
-/* The tool's brand colour is a dot, not the text — several brand colours
-   are too pale to read on cream. */
-.tool::before {
-  content: "";
-  flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--tool-color);
-}
-
-.tool img { flex: none; }
+/* The logo is the sign now — no coloured dot. The name sits directly
+   below it, in dark ink so every brand colour stays readable. */
+.tool img { flex: none; width: 27px; height: 27px; }
 
 .dot {
   width: 5px;
@@ -237,7 +231,7 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 0 8px;
-  width: min(100%, 258px);
+  width: min(100%, 300px);
   border: 1px solid #e0d0b4;
   border-radius: 15px;
   padding: 6px;
@@ -251,15 +245,15 @@
   overflow: hidden;
   border: 1px solid #e0d0b4;
   border-radius: 10px;
-  aspect-ratio: 2.45;
+  aspect-ratio: 1.9;
   background: #d8e9e2;
 }
 
 .frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.caption { min-width: 0; padding: 10px 0 8px 7px; }
-.label { display: block; color: var(--accent); font-size: .66rem; }
-.action { display: block; margin-top: 4px; font: 650 clamp(1rem, 1.5vw, 1.18rem)/1.2 "Clash", sans-serif; }
-.arrow { display: grid; place-items: center; width: 29px; height: 29px; margin-right: 6px; border: 1px solid #d8c9a8; border-radius: 50%; color: var(--accent); }
+.caption { min-width: 0; padding: 14px 4px 12px 10px; }
+.label { display: block; color: var(--accent); font-size: .78rem; font-weight: 700; }
+.action { display: block; margin-top: 4px; font: 700 clamp(1.05rem, 1.6vw, 1.3rem)/1.2 "Clash", sans-serif; }
+.arrow { display: grid; place-items: center; width: 36px; height: 36px; margin-right: 6px; border: 1px solid #d8c9a8; border-radius: 50%; color: var(--accent); }
 
 .card:is(:hover, :focus-visible) { border-color: var(--accent); box-shadow: 0 10px 32px rgba(120, 70, 20, .16); transform: translateY(-3px); }
 .card:is(:hover, :focus-visible) .arrow { color: #fffdf6; background: var(--accent); border-color: var(--accent); }

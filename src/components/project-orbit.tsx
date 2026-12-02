@@ -87,7 +87,7 @@ export function ProjectOrbit() {
                 <span key={name}>
                   <span className={styles.dot} style={motionStyle(position + orbitSpacing / 2)} />
                   <span className={styles.tool} style={motionStyle(position, color)}>
-                    <Image src={`/orbit-icons/${icon}.svg`} alt="" width={16} height={16} />
+                    <Image src={`/orbit-icons/${icon}.svg`} alt="" width={27} height={27} />
                     <span>{name}</span>
                   </span>
                 </span>
@@ -103,7 +103,7 @@ export function ProjectOrbit() {
             <a key={slug} className={`${styles.card} ${styles[position]}`} href={project.liveUrl}>
               <div className={styles.frame}>
                 <Image src={project.preview.src} alt="" width={960} height={540}
-                  sizes="260px" />
+                  sizes="300px" />
               </div>
               <span className={styles.launchIcon} aria-hidden="true"><Icon size={20} /></span>
               <div className={styles.caption}>
@@ -111,7 +111,7 @@ export function ProjectOrbit() {
                 <span className={styles.action}>{action}</span>
                 <span className={styles.cardStack}>{tools.join(" · ")}</span>
               </div>
-              <span className={styles.arrow} aria-hidden="true"><ArrowUpRight size={17} /></span>
+              <span className={styles.arrow} aria-hidden="true"><ArrowUpRight size={20} /></span>
             </a>
           );
         })}
