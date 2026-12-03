@@ -497,7 +497,7 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .project-preview { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .featured-section { padding-block: clamp(36px, 5.6vw, 72px); }
 .featured-section .section-heading { margin-bottom: 22px; }
-.featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.featured-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .project-grid .project-card { padding: 0; min-height: 0; gap: 0; overflow: hidden; }
 .project-card-copy { flex: 1; padding: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .project-card-copy .status { margin: 0; padding-left: 8px; text-align: left; }
@@ -558,7 +558,7 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .job-details button:disabled { opacity: .75; cursor: default; transform: none; }
 
 @media (max-width: 980px) {
-  /* 4 featured cards in 2 columns stack to one column here, so no row
+  /* 3 featured cards in 3 columns stack to one column here, so no row
      is left with a lone card and an empty cell. */
   .featured-grid { grid-template-columns: 1fr; }
 }
