@@ -1,11 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Contact, FileText, Inbox, MessageCircle, Play, Sun } from "lucide-react";
 import type { Project } from "@/data/portfolio";
 
+/* Hybrid card themes: one shared card + hover language, one accent +
+   small motif per project, keyed by project.accent (colours live in
+   globals.css). No brand logos or copied marks — colours and generic
+   motifs only. The motif tile sits in the copy header next to the
+   status line, so it shows on image cards and flow-band cards alike. */
+const accentMotifs = { solar: Sun, crm: Contact, hr: FileText, job: MessageCircle, youtube: Play, "case-intake": Inbox } as const;
+
 export function ProjectCard({ project }: { project: Project }) {
+  const Motif = accentMotifs[project.accent];
   return (
-    <article className="project-card">
+    <article className="project-card" data-accent={project.accent}>
       {project.preview ? (
         <Image
           className="project-preview"
@@ -26,7 +34,10 @@ export function ProjectCard({ project }: { project: Project }) {
         </div>
       )}
       <div className="project-card-copy">
-        <span className={`status status-${project.statusTone}`}>{project.status}</span>
+        <div className="project-card-head">
+          <span className="project-motif" aria-hidden="true"><Motif size={15} /></span>
+          <span className={`status status-${project.statusTone}`}>{project.status}</span>
+        </div>
         <h3>{project.title}</h3>
         <p>{project.summary}</p>
         <Link className="project-cta" href={`/projects/${project.slug}`} aria-label={`View case study for ${project.title}`}>

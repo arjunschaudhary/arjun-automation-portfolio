@@ -44,7 +44,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .brand-mark { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: white; background: var(--terra); box-shadow: 0 7px 20px rgba(198,90,46,.28); }
 .nav-links { display: flex; gap: 30px; margin-left: auto; color: #5d4f3f; font-size: 15px; }
 .nav-links a, .footer-links a { transition: color .2s ease; }
-.nav-links a:hover, .footer-links a:hover { color: var(--terra); }
+.nav-links a:hover, .footer-links a:hover { color: var(--terra); text-decoration: underline; text-underline-offset: 4px; }
+.footer-links a { display: inline-flex; align-items: center; gap: 6px; }
 /* Header GitHub link uses the same treatment as the orbit logo tiles:
    one pure-white tile, no border, soft shadow — so it reads as part of
    the header instead of a stray cream button on cream. Sized for the
@@ -96,7 +97,21 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .project-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
 .compact-projects { margin-top: 20px; }
 .project-card { min-height: 440px; padding: 28px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); display: flex; flex-direction: column; gap: 25px; transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
-.project-card:hover { transform: translateY(-3px); border-color: #d8a37e; box-shadow: 0 18px 38px rgba(120,70,20,.12); }
+/* Hybrid project-card themes: one shared card + hover language, one
+   accent + motif per project (data-accent, from project.accent).
+   The accent shows as the motif tile, the flow-band tint, the hover
+   top line and the hover glow. Colours and generic motifs only — no
+   brand logos or copied marks. The page stays Warm Workshop cream /
+   terracotta; accents live on the cards. */
+.project-card { --accent: var(--terra); --accent-soft: var(--terra-soft); }
+.project-card[data-accent="solar"] { --accent: #e9a13b; --accent-soft: #fdf0d3; }
+.project-card[data-accent="crm"] { --accent: #ff7a59; --accent-soft: #ffe7de; }
+.project-card[data-accent="hr"] { --accent: #33565e; --accent-soft: #e2edeb; }
+.project-card[data-accent="job"] { --accent: #d97757; --accent-soft: #fbe7df; }
+.project-card[data-accent="youtube"] { --accent: #d92b20; --accent-soft: #fbe3e1; }
+.project-card[data-accent="case-intake"] { --accent: #5560a0; --accent-soft: #e7e9f6; }
+.project-card:hover, .project-card:focus-within { transform: translateY(-4px) rotate(-.4deg); border-color: var(--accent); box-shadow: inset 0 3px 0 var(--accent), 0 22px 44px rgba(120,70,20,.16); box-shadow: inset 0 3px 0 var(--accent), 0 22px 44px color-mix(in srgb, var(--accent) 30%, rgba(120,70,20,.12)); }
+.project-card:hover .project-cta, .project-card:focus-within .project-cta { color: var(--accent); }
 .project-card-large { min-height: 495px; }
 .project-card-top { display: flex; justify-content: space-between; gap: 20px; align-items: start; }
 .status { max-width: 230px; padding-left: 12px; border-left: 2px solid; color: var(--muted); font-size: 12px; line-height: 1.45; text-align: right; }
@@ -132,7 +147,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
    icon tile; the spotlight card (AI Automation Architect) gets a
    terracotta border, a pale terracotta tint and a "Signature direction"
    label. Motion is one small CSS-only strip per card (agent nodes,
-   retrieval path, generation bars, infra stack), 3-4s cycles,
+   retrieval line, generation bars, guardrail pulse), 3.6-4.8s cycles,
    transform/opacity only — no glow, no gradients. Reduced motion is
    already handled by the global rule that disables all animations. */
 .beyond-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
@@ -149,18 +164,39 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .beyond-motion-nodes span:nth-child(2) { animation-delay: .5s; }
 .beyond-motion-nodes span:nth-child(3) { animation-delay: 1s; }
 @keyframes beyond-dot { 0%, 100% { opacity: .35; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.15); } }
-.beyond-motion-path { position: relative; height: 2px; background: var(--line); }
-.beyond-motion-path i { position: absolute; top: -3px; left: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--terra); animation: beyond-travel 4s ease-in-out infinite; }
-@keyframes beyond-travel { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 8px); opacity: 0; } }
+/* RAG & AI Memory — "retrieval": a line draws left-to-right across
+   three knowledge nodes; each node fills as the line reaches it, and
+   the final node fills solid teal and grows as the retrieved answer.
+   One calm 4.8s cycle, transform/opacity only. Resting state (motion
+   off): the full line with three hollow nodes. */
+.beyond-motion-retrieve { display: block; position: relative; }
+.beyond-motion-retrieve .retrieve-track, .beyond-motion-retrieve .retrieve-draw { position: absolute; left: 0; right: 0; top: 8px; height: 2px; border-radius: 1px; }
+.beyond-motion-retrieve .retrieve-track { background: var(--line); }
+.beyond-motion-retrieve .retrieve-draw { background: var(--green); transform-origin: left center; animation: retrieve-draw 4.8s ease-in-out infinite; }
+@keyframes retrieve-draw { 0% { transform: scaleX(0); opacity: 0; } 8% { opacity: 1; } 55% { transform: scaleX(1); opacity: 1; } 85% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+.beyond-motion-retrieve .retrieve-node { position: absolute; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; border: 1.5px solid var(--green); background: transparent; }
+.beyond-motion-retrieve .retrieve-node:nth-child(3) { left: 18%; animation: retrieve-fill-1 4.8s ease-in-out infinite; }
+.beyond-motion-retrieve .retrieve-node:nth-child(4) { left: 48%; animation: retrieve-fill-2 4.8s ease-in-out infinite; }
+.beyond-motion-retrieve .retrieve-node:nth-child(5) { left: 78%; animation: retrieve-fill-3 4.8s ease-in-out infinite; }
+@keyframes retrieve-fill-1 { 0%, 12% { background: transparent; } 20%, 80% { background: rgba(15,95,92,.55); } 90%, 100% { background: transparent; } }
+@keyframes retrieve-fill-2 { 0%, 32% { background: transparent; } 40%, 80% { background: rgba(15,95,92,.55); } 90%, 100% { background: transparent; } }
+@keyframes retrieve-fill-3 { 0%, 52% { background: transparent; transform: scale(1); } 60%, 80% { background: var(--green); transform: scale(1.35); } 90%, 100% { background: transparent; transform: scale(1); } }
 .beyond-motion-bars i { width: 26px; height: 8px; border-radius: 4px; background: var(--green); opacity: .35; animation: beyond-fill 3s ease-in-out infinite; }
 .beyond-motion-bars i:nth-child(2) { animation-delay: .6s; }
 .beyond-motion-bars i:nth-child(3) { animation-delay: 1.2s; }
 @keyframes beyond-fill { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
-.beyond-motion-stack { flex-direction: column; align-items: flex-start; gap: 3px; }
-.beyond-motion-stack i { display: block; height: 4px; border-radius: 2px; background: var(--green); animation: beyond-fill 3.6s ease-in-out infinite; }
-.beyond-motion-stack i:nth-child(1) { width: 34px; }
-.beyond-motion-stack i:nth-child(2) { width: 26px; animation-delay: .4s; }
-.beyond-motion-stack i:nth-child(3) { width: 18px; animation-delay: .8s; }
+/* Reliable & Private AI — "guardrails": a solid core dot with a soft
+   ring that expands outward and fades (a protection pulse, two rings
+   offset by half a cycle so the pulse feels continuous), and a tiny
+   check that appears at the core. One calm 3.6s cycle. Resting state
+   (motion off): the core with its check and one still ring. */
+.beyond-motion-guard { display: block; position: relative; }
+.beyond-motion-guard .guard-core { position: absolute; left: 0; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; background: var(--green); color: white; display: grid; place-items: center; }
+.beyond-motion-guard .guard-core svg { display: block; animation: guard-check 3.6s ease-in-out infinite; }
+.beyond-motion-guard .guard-ring { position: absolute; left: 0; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; border: 2.5px solid var(--green); animation: guard-pulse 3.6s ease-out infinite; }
+.beyond-motion-guard .guard-ring:nth-child(3) { animation-delay: -1.8s; }
+@keyframes guard-pulse { 0% { transform: scale(1.15); opacity: .8; } 70% { transform: scale(2.2); opacity: 0; } 100% { transform: scale(2.2); opacity: 0; } }
+@keyframes guard-check { 0%, 20% { opacity: 0; transform: scale(.5); } 30%, 85% { opacity: 1; transform: scale(1); } 95%, 100% { opacity: 0; transform: scale(1); } }
 .beyond-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .beyond-tags span { padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--soft); color: #5a4632; font-size: 12px; font-weight: 650; }
 .beyond-footer { margin: 18px 0 0; text-align: center; color: var(--muted); font-size: 13px; }
@@ -455,6 +491,9 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .project-card-copy .status { margin: 0; padding-left: 8px; text-align: left; }
 .project-card-copy h3 { margin: 0; font-size: clamp(1.3rem, 2vw, 1.65rem); line-height: 1.15; letter-spacing: -.025em; }
 .project-card-copy p { margin-bottom: 6px; }
+.project-card-head { display: flex; align-items: center; gap: 10px; }
+.project-motif { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); transition: transform .2s ease, background .2s ease, color .2s ease; }
+.project-card:hover .project-motif, .project-card:focus-within .project-motif { transform: translateY(-1px); background: var(--accent); color: white; }
 .project-cta { margin-top: auto; min-height: 44px; display: inline-flex; align-items: center; gap: 7px; color: var(--terra); font-weight: 700; }
 .project-cta:hover { text-decoration: underline; }
 .project-preview { border-bottom: 1px solid var(--line); }
@@ -469,6 +508,14 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .project-card-visual ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
 .project-card-visual li { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid rgba(247,239,220,.4); border-radius: 999px; background: rgba(247,239,220,.08); font-size: 12.5px; font-weight: 650; line-height: 1.35; }
 .project-card-visual li b { color: var(--amber); font-weight: 800; }
+/* Flow-band tints per accent (the two cards without a preview image):
+   HR gets a calm deep slate-teal band, YouTube a dark band with a
+   restrained red eyebrow. The other four cards show a preview image,
+   so their bands never render. */
+.project-card[data-accent="hr"] .project-card-visual { background: linear-gradient(150deg, #33565e, #223f45); }
+.project-card[data-accent="hr"] .project-card-visual > span, .project-card[data-accent="hr"] .project-card-visual li b { color: #b9d2cd; }
+.project-card[data-accent="youtube"] .project-card-visual { background: linear-gradient(150deg, #2b2622, #171412); }
+.project-card[data-accent="youtube"] .project-card-visual > span, .project-card[data-accent="youtube"] .project-card-visual li b { color: #ff6b61; }
 /* The workflow map spans the full shell width — the old 740px cap left
    most of the section empty. */
 .operating-section .system-map { max-width: none; }
@@ -637,8 +684,21 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .system-map > .system-output-node { animation-delay: .48s; }
 @keyframes node-rise { from { transform: translateY(24px); } to { transform: translateY(0); } }
 
-/* Project cards tilt a touch on hover, like a card picked up off the bench. */
-.project-card:hover { transform: translateY(-3px) rotate(-.4deg); }
+/* One hover language across the site: every card lifts and its shadow
+   deepens; project cards add their accent line + glow (see the
+   .project-card hover rule above). Experience cards keep their tilt —
+   the hover transform re-states it. Links underline as well as
+   changing colour, so every hover gives feedback. Reduced motion
+   disables the transitions (global rule), so hovers become instant
+   state changes rather than motion. */
+.exploring-grid article { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.exploring-grid article:hover { transform: translateY(-3px) rotate(var(--tilt, 0deg)); border-color: #d8a37e; box-shadow: 0 16px 34px rgba(120,70,20,.14); }
+.beyond-card { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.beyond-card:hover { transform: translateY(-3px); border-color: #d8a37e; box-shadow: 0 26px 60px rgba(120,70,20,.16); }
+.beyond-card-spotlight:hover { border-color: var(--terra); }
+.integration-grid article { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.integration-grid article:hover { transform: translateY(-3px); border-color: #d8a37e; box-shadow: 0 16px 34px rgba(120,70,20,.14); }
+.at-a-glance-row a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Tactile touches: buttons press in, nav CTA lifts, availability dot breathes. */
 .button:active { transform: translateY(0) scale(.98); }
