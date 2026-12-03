@@ -6,7 +6,11 @@ import { ProjectCard } from "@/components/project-card";
 import { SystemMap } from "@/components/system-map";
 
 const beyondIcons = { network: Network, database: Database, workflow: Workflow, shield: ShieldCheck } as const;
-const beyondMotion = { network: "nodes", database: "path", workflow: "bars", shield: "stack" } as const;
+const beyondMotion = { network: "nodes", database: "retrieve", workflow: "bars", shield: "guard" } as const;
+
+// Check is imported separately (not in the lucide-react line above) so this
+// file merges cleanly: main also touches the adjacent import line.
+import { Check } from "lucide-react";
 
 export default function HomePage() {
   const featured = homepageFeaturedSlugs.flatMap((slug) => {
@@ -69,9 +73,9 @@ export default function HomePage() {
                   <p>{item.text}</p>
                   <div className={`beyond-motion beyond-motion-${motion}`} aria-hidden="true">
                     {motion === "nodes" && <><span /><span /><span /></>}
-                    {motion === "path" && <i />}
+                    {motion === "retrieve" && <><i className="retrieve-track" /><i className="retrieve-draw" /><span className="retrieve-node" /><span className="retrieve-node" /><span className="retrieve-node retrieve-answer" /></>}
                     {motion === "bars" && <><i /><i /><i /></>}
-                    {motion === "stack" && <><i /><i /><i /></>}
+                    {motion === "guard" && <><span className="guard-core"><Check size={10} /></span><span className="guard-ring" /><span className="guard-ring" /></>}
                   </div>
                   <div className="beyond-tags">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
                 </article>

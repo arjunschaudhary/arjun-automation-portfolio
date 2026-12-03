@@ -1,5 +1,6 @@
 export type Project = {
-  slug: string; priority: number; title: string; eyebrow: string; summary: string;
+  slug: string; accent: "solar" | "crm" | "hr" | "job" | "youtube" | "case-intake";
+  priority: number; title: string; eyebrow: string; summary: string;
   status: string; statusTone: "live" | "built" | "progress"; featured: boolean;
   preview?: { src: string; alt: string };
   diagram?: { src: string; alt: string };
@@ -52,7 +53,7 @@ export const availability =
 
 export const projects: Project[] = [
   {
-    slug: "solar-epc-operations-command-center", priority: 1,
+    slug: "solar-epc-operations-command-center", accent: "solar", priority: 1,
     title: "Solar EPC Operations Command Center", eyebrow: "Flagship operations system",
     summary: "A public portfolio operations system connecting enquiry intake, validation, ownership, site visits, versioned proposals, approvals, delivery queues and management visibility.",
     status: "Public portfolio application · synthetic data", statusTone: "live", featured: false,
@@ -73,7 +74,7 @@ export const projects: Project[] = [
     metric: { value: "32", label: "automated checks", note: "Verified in the project documentation." },
   },
   {
-    slug: "crm-enrichment-engine", priority: 2,
+    slug: "crm-enrichment-engine", accent: "crm", priority: 2,
     title: "CRM Enrichment Engine", eyebrow: "Personal project · event-driven systems",
     summary: "A FastAPI prototype that validates CRM webhooks, processes enrichment in the background, resolves identities, and records outcomes in an audit trail. Validated live in December 2026: two real contacts enriched through Forager and written to HubSpot.",
     status: "Live validated · 2 contacts enriched", statusTone: "live", featured: true,
@@ -126,7 +127,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "personal-ai-job-outreach", priority: 3,
+    slug: "personal-ai-job-outreach", accent: "job", priority: 3,
     title: "Personal AI Job Outreach", eyebrow: "Personal project · review queue",
     summary: "An Apps Script workflow that discovers and ranks job opportunities and prepares application drafts for human review.",
     status: "Personal prototype · synthetic demo", statusTone: "built", featured: true,
@@ -146,7 +147,7 @@ export const projects: Project[] = [
     decisions: ["Keep job discovery separate from sending.", "Require a human decision before any outreach."],
   },
   {
-    slug: "hr-lifecycle-recruitment-operations", priority: 4,
+    slug: "hr-lifecycle-recruitment-operations", accent: "hr", priority: 4,
     title: "HR Lifecycle / Recruitment Operations System", eyebrow: "Role-based lifecycle application",
     summary: "Shaped by direct conversations with HR, technical leads, pod leads and candidates: five role-specific portals carry a candidate from intake to exit in a production app with protected operational screens.",
     status: "Production deployment · protected access", statusTone: "live", featured: true,
@@ -167,7 +168,7 @@ export const projects: Project[] = [
     decisions: ["Treat each lifecycle transition as an explicit status rather than a hidden UI action.", "Keep identity, operational records and documents behind authenticated routes.", "Show the production entry point while keeping all sample credentials out of the portfolio."],
   },
   {
-    slug: "youtube-automation-studio", priority: 5,
+    slug: "youtube-automation-studio", accent: "youtube", priority: 5,
     title: "YouTube Automation Studio", eyebrow: "Personal project · video workflows",
     summary: "Two independently developed pipelines for short-form video production, quality checks and YouTube delivery—powering the PokéMotion Tales channel (Pokémon “What If…?” versus-battle Shorts) and cricket scenarios.",
     status: "Personal builds · publishing automation being validated", statusTone: "progress", featured: false,
@@ -193,7 +194,7 @@ export const projects: Project[] = [
   },
 
   {
-    slug: "case-intake-handoff-automation-system", priority: 6,
+    slug: "case-intake-handoff-automation-system", accent: "case-intake", priority: 6,
     title: "Case Intake to Handoff Automation System", eyebrow: "Personal project · n8n workflows",
     summary: "An n8n workflow that turns unstructured incoming cases into owned, dated handoff tasks, using Google Sheets as the intake and handoff record.",
     status: "Verified with fictional data · live import test to do", statusTone: "built", featured: false,
