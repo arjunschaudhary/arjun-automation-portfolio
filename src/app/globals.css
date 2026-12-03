@@ -121,6 +121,48 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .exploring-grid article > span { color: var(--amber); font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 10px; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
 .exploring-grid h3 { margin: 13px 0 8px; font-size: 18px; line-height: 1.3; }
 .exploring-grid p { margin: 0; color: var(--muted); font-size: 14px; }
+
+/* Beyond Automation (homepage "Currently exploring" replacement): 4
+   research directions in a 2x2 grid. Cards keep the Warm Workshop card
+   language (cream card, hairline border, soft shadow) with a deep-teal
+   icon tile; the spotlight card (AI Automation Architect) gets a
+   terracotta border, a pale terracotta tint and a "Signature direction"
+   label. Motion is one small CSS-only strip per card (agent nodes,
+   retrieval path, generation bars, infra stack), 3-4s cycles,
+   transform/opacity only — no glow, no gradients. Reduced motion is
+   already handled by the global rule that disables all animations. */
+.beyond-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.beyond-card { padding: 24px; border: 1px solid var(--line); border-radius: 17px; background: var(--card); box-shadow: 0 22px 55px rgba(120, 70, 20, .1); }
+.beyond-card h3 { margin: 14px 0 8px; font-size: 19px; line-height: 1.25; }
+.beyond-card > p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+.beyond-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.beyond-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--mint); color: var(--green); }
+.beyond-spotlight-label { color: var(--terra); font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 10px; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
+.beyond-card-spotlight { border: 2px solid var(--terra); background: #fdf3ea; }
+.beyond-card-spotlight .beyond-icon { background: var(--terra-soft); color: var(--terra); }
+.beyond-motion { display: flex; align-items: center; gap: 6px; height: 18px; margin: 16px 0 14px; }
+.beyond-motion-nodes span { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: beyond-dot 3s ease-in-out infinite; }
+.beyond-motion-nodes span:nth-child(2) { animation-delay: .5s; }
+.beyond-motion-nodes span:nth-child(3) { animation-delay: 1s; }
+@keyframes beyond-dot { 0%, 100% { opacity: .35; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.15); } }
+.beyond-motion-path { position: relative; height: 2px; background: var(--line); }
+.beyond-motion-path i { position: absolute; top: -3px; left: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--terra); animation: beyond-travel 4s ease-in-out infinite; }
+@keyframes beyond-travel { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 8px); opacity: 0; } }
+.beyond-motion-bars i { width: 26px; height: 8px; border-radius: 4px; background: var(--green); opacity: .35; animation: beyond-fill 3s ease-in-out infinite; }
+.beyond-motion-bars i:nth-child(2) { animation-delay: .6s; }
+.beyond-motion-bars i:nth-child(3) { animation-delay: 1.2s; }
+@keyframes beyond-fill { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+.beyond-motion-stack { flex-direction: column; align-items: flex-start; gap: 3px; }
+.beyond-motion-stack i { display: block; height: 4px; border-radius: 2px; background: var(--green); animation: beyond-fill 3.6s ease-in-out infinite; }
+.beyond-motion-stack i:nth-child(1) { width: 34px; }
+.beyond-motion-stack i:nth-child(2) { width: 26px; animation-delay: .4s; }
+.beyond-motion-stack i:nth-child(3) { width: 18px; animation-delay: .8s; }
+.beyond-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.beyond-tags span { padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--soft); color: #5a4632; font-size: 12px; font-weight: 650; }
+.beyond-footer { margin: 18px 0 0; text-align: center; color: var(--muted); font-size: 13px; }
+@media (max-width: 760px) {
+  .beyond-grid { grid-template-columns: 1fr; }
+}
 .cta-section { padding-top: 22px; }
 .cta-card { padding: 48px; border-radius: 26px; color: white; background: linear-gradient(135deg,#c65a2e,#9e4520); display: flex; align-items: center; justify-content: space-between; gap: 30px; overflow: hidden; position: relative; }
 .cta-card::after { content: ""; position: absolute; width: 300px; height: 300px; border-radius: 50%; right: -90px; top: -180px; border: 70px solid rgba(255,255,255,.05); }
@@ -403,7 +445,7 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .project-preview { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .featured-section { padding-block: clamp(36px, 5.6vw, 72px); }
 .featured-section .section-heading { margin-bottom: 22px; }
-.featured-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .project-grid .project-card { padding: 0; min-height: 0; gap: 0; overflow: hidden; }
 .project-card-copy { flex: 1; padding: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .project-card-copy .status { margin: 0; padding-left: 8px; text-align: left; }
@@ -453,8 +495,8 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .job-details button:disabled { opacity: .75; cursor: default; transform: none; }
 
 @media (max-width: 980px) {
-  /* 3 featured cards in 2 columns leaves the 3rd alone with an empty
-     cell, so stack them instead of leaving a blank space. */
+  /* 4 featured cards in 2 columns stack to one column here, so no row
+     is left with a lone card and an empty cell. */
   .featured-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
@@ -567,14 +609,14 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 /* Workbench steps: terracotta top edge, teal tape, slight tilt.
    Tilt lives in --node-tilt. Steps settle in sequence on load, and the
    little connector line between them draws from 0 to full width. */
-.work-node { border-top: 4px solid var(--terra); transform: rotate(var(--node-tilt, 0deg)); animation: step-settle .8s cubic-bezier(.2,.75,.25,1) backwards; }
+.work-node { border-top: 4px solid var(--terra); transform: rotate(var(--node-tilt, 0deg)); animation: step-settle 1s cubic-bezier(.2,.75,.25,1) backwards; }
 .work-node::before { content: ""; position: absolute; top: -10px; left: 18px; width: 56px; height: 18px; transform: rotate(-3deg); background: rgba(15,95,92,.28); border: 1px solid rgba(15,95,92,.2); }
 .work-node:nth-child(odd) { --node-tilt: -.5deg; }
 .work-node:nth-child(even) { --node-tilt: .5deg; }
-.work-node:nth-child(2) { animation-delay: .12s; }
-.work-node:nth-child(3) { animation-delay: .24s; }
-.work-node:nth-child(4) { animation-delay: .36s; }
-.work-node:nth-child(5) { animation-delay: .48s; }
+.work-node:nth-child(2) { animation-delay: 1s; }
+.work-node:nth-child(3) { animation-delay: 2s; }
+.work-node:nth-child(4) { animation-delay: 3s; }
+.work-node:nth-child(5) { animation-delay: 4s; }
 .work-node:not(:last-child)::after { animation: connector-draw .6s ease-out .3s backwards; }
 @keyframes step-settle { from { transform: translateY(18px) rotate(var(--node-tilt, 0deg)); } to { transform: translateY(0) rotate(var(--node-tilt, 0deg)); } }
 @keyframes connector-draw { from { width: 0; } to { width: 11px; } }
@@ -614,14 +656,10 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
   .cta-card, .cta-card .button { animation: none; }
 }
 
-/* Professional experience has 7 items, so a plain grid always leaves an
-   empty cell (4 columns: 4+3, 2 columns: 2+2+2+1). The last note spans
-   two columns so the final row is always full; on a single column it
-   spans normally. No item is added or removed. */
-.experience-grid article:last-child { grid-column: span 2; }
-@media (max-width: 500px) {
-  .experience-grid article:last-child { grid-column: auto; }
-}
+/* Professional experience now has 8 items, which fill the grid exactly
+   (4+4 on desktop, 2+2+2+2 at tablet, 1 column on phones), so no item
+   needs to span. The old last-item span rule was written when there were
+   7 items and made the 8th sit alone on a third row with two empty cells. */
 
 /* Empty-grid-cells pass 2 — every grid on the site was audited for an
    odd item count that leaves a blank cell. No item is added or removed
@@ -636,11 +674,9 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
    The featured grid (3 cards, 3 columns) is excluded. */
 .project-grid:not(.featured-grid) .project-card:last-child:nth-child(odd) { grid-column: span 2; }
 
-/* Homepage "Currently exploring": 3 items in a 4-column grid — the 3rd
-   sat with an empty 4th cell (and at tablet width, 2+1 with an empty
-   cell). It now spans 2 columns, so every row is full. The experience
-   grid keeps its own last-child span rule from the previous fix. */
-.exploring-grid:not(.experience-grid) article:last-child { grid-column: span 2; }
+/* The homepage "Currently exploring" section is now "Beyond Automation"
+   with its own 2-column grid (see .beyond-grid below); the old 3-item
+   span rule for it is retired with the section. */
 
 /* Homepage "Tools & integrations": 7 groups in a 3-column grid — the
    last row held 1 card (Backend & APIs) and 2 empty cells. It now spans
@@ -681,7 +717,6 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
   .basics-facts > div:last-child { grid-column: auto; }
   .work-flow .work-node:last-child { grid-column: auto; }
   .flow-grid .flow-node-wrap:last-child { grid-column: auto; }
-  .exploring-grid:not(.experience-grid) article:last-child { grid-column: auto; }
 }
 
 /* Animated flow popup. The button only renders for projects with a
@@ -694,13 +729,21 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 /* Centred popup: Tailwind's preflight resets <dialog> margin to 0, which
    pins the dialog to the top of the viewport. margin:auto restores the
    native centred position on desktop and mobile. */
-.flow-popup-dialog { width: min(980px, calc(100% - 28px)); max-height: min(94dvh, 1020px); margin: auto; }
-.flow-popup-panel { padding: 28px 32px; }
-.flow-popup-panel h2 { margin-top: 10px; }
-.flow-popup-steps { margin: 18px 0 6px; }
-.flow-popup-step { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; padding: 10px 14px; border: 1px solid var(--line); border-radius: 13px; background: var(--card); transition: border-color .3s ease, background .3s ease, opacity .3s ease; }
-.flow-popup-step strong { font-size: 15px; line-height: 1.35; }
-.flow-popup-number { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: var(--muted); background: var(--soft); font-family: "SFMono-Regular", Consolas, monospace; font-size: 11px; font-weight: 750; }
+.flow-popup-dialog { width: min(980px, calc(100% - 28px)); max-height: min(99dvh, 1020px); margin: auto; }
+.flow-popup-panel { padding: 20px 28px 12px; }
+/* Popup title is smaller than the quick-view default so the flow fits;
+   the summary is hidden here — it duplicates the case-study page text
+   that sits right behind the dialog. */
+.flow-popup-panel h2 { margin: 6px 40px 10px 0; font-size: clamp(24px, 4vw, 30px); }
+.flow-popup-panel > p { display: none; }
+/* Steps run in two columns in the popup (numbers carry the order, so the
+   vertical connectors are hidden) — with 8 steps, a single column is too
+   tall for a laptop viewport and forces an internal scroll. */
+.flow-popup-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin: 12px 0 4px; }
+.flow-popup-steps .flow-popup-connector { display: none; }
+.flow-popup-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: center; padding: 7px 12px; border: 1px solid var(--line); border-radius: 13px; background: var(--card); transition: border-color .3s ease, background .3s ease, opacity .3s ease; }
+.flow-popup-step strong { font-size: 14px; line-height: 1.35; }
+.flow-popup-number { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: var(--muted); background: var(--soft); font-family: "SFMono-Regular", Consolas, monospace; font-size: 10px; font-weight: 750; }
 .flow-popup-step.is-upcoming { opacity: .55; }
 .flow-popup-step.is-active { border-color: var(--terra); background: var(--terra-soft); }
 .flow-popup-step.is-active .flow-popup-number { color: white; background: var(--terra); }
@@ -708,22 +751,37 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .flow-popup-step.is-done .flow-popup-number { color: var(--green); background: var(--mint); }
 .flow-popup-connector { display: flex; justify-content: center; padding: 2px 0; color: #d8c3a0; }
 .flow-popup-connector.is-lit { color: var(--terra); }
-.flow-popup-branches { margin-top: 16px; }
-.flow-popup-branches .branch-divider { margin-top: 0; padding-top: 14px; }
-.flow-popup-diagram { margin: 16px 0 0; text-align: center; }
+.flow-popup-branches { margin-top: 8px; }
+.flow-popup-branches .branch-divider { margin: 0 0 8px; padding-top: 8px; }
+.flow-popup-branches .branch { padding: 12px 14px; }
+.flow-popup-branches .branch > strong { margin-bottom: 6px; font-size: 14px; }
+.flow-popup-branches .branch span { font-size: 11.5px; }
+.flow-popup-diagram { margin: 8px 0 0; text-align: center; }
 /* The diagram is capped in the popup so the steps and branches fit
-   without scrolling on desktop; the full-size diagram is inline in
-   section 03. A portrait version exists for phones (see below). */
-.flow-popup-diagram .flow-diagram-desktop { width: auto; max-width: 100%; max-height: 320px; margin: 0 auto; display: block; border: 1px solid var(--line); border-radius: 14px; }
+   without scrolling; the full-size diagram is inline in section 03.
+   A portrait version exists for phones (see below). */
+.flow-popup-diagram .flow-diagram-desktop { width: auto; max-width: 100%; max-height: 170px; margin: 0 auto; display: block; border: 1px solid var(--line); border-radius: 14px; }
 .flow-popup-diagram .flow-diagram-mobile { display: none; }
 .case-diagram .flow-diagram-mobile { display: none; }
-.flow-popup-controls { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; padding-top: 14px; padding-bottom: 4px; border-top: 1px solid var(--line); background: var(--card); }
+.flow-popup-controls { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; padding-top: 10px; padding-bottom: 4px; border-top: 1px solid var(--line); background: var(--card); }
 .flow-popup-controls .button:disabled { opacity: .5; cursor: default; transform: none; }
 .flow-popup-progress { margin-left: auto; color: var(--muted); font-size: 13px; font-weight: 650; }
 @media (max-width: 760px) {
-  .flow-popup-branches .branch-grid { grid-template-columns: 1fr; }
+  /* Popup on phones: the three branches sit side by side as compact
+     mini-cards — stacked, they alone are taller than the viewport and
+     force an internal scroll. Steps stay in two columns with tighter
+     type so the whole animation fits without scrolling. */
+  .flow-popup-branches .branch-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .flow-popup-branches { margin-top: 8px; }
+  .flow-popup-branches .branch-divider { margin: 0 0 6px; padding-top: 6px; }
+  .flow-popup-branches .branch { padding: 8px 10px; }
+  .flow-popup-branches .branch > strong { font-size: 12px; }
+  .flow-popup-branches .branch span { font-size: 11px; }
+  .flow-popup-step { padding: 5px 10px; }
+  .flow-popup-step strong { font-size: 13px; }
+  .flow-popup-number { width: 24px; height: 24px; }
+  .flow-popup-panel { padding: 12px 16px 10px; }
   .flow-popup-progress { margin-left: 0; }
-  .flow-popup-panel { padding: 28px 20px; }
   /* Architecture section on phones: one flow step per row (no more
      cramped 2- and 3-column rows with a lone wide last step). */
   .flow-grid { grid-template-columns: 1fr; }
@@ -739,7 +797,7 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
   .case-diagram:not(.has-mobile-diagram) .flow-diagram-desktop { min-width: 860px; }
   .flow-popup-diagram.has-mobile-diagram { overflow-x: visible; }
   .flow-popup-diagram.has-mobile-diagram .flow-diagram-desktop { display: none; }
-  .flow-popup-diagram.has-mobile-diagram .flow-diagram-mobile { display: block; width: 100%; height: auto; min-width: 0; border: 1px solid var(--line); border-radius: 14px; }
+  .flow-popup-diagram.has-mobile-diagram .flow-diagram-mobile { display: block; width: auto; max-width: 100%; max-height: 150px; height: auto; min-width: 0; margin: 0 auto; border: 1px solid var(--line); border-radius: 14px; }
   .flow-popup-diagram:not(.has-mobile-diagram) { overflow-x: auto; }
   .flow-popup-diagram:not(.has-mobile-diagram) .flow-diagram-desktop { min-width: 860px; }
   /* Thumb-friendly popup controls on phones. */
