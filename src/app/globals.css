@@ -607,17 +607,21 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 @keyframes note-settle { from { transform: translateY(18px) rotate(calc(var(--tilt, 0deg) + 4deg)); } to { transform: translateY(0) rotate(var(--tilt, 0deg)); } }
 
 /* Workbench steps: terracotta top edge, teal tape, slight tilt.
-   Tilt lives in --node-tilt. Steps settle in sequence on load, and the
-   little connector line between them draws from 0 to full width. */
-.work-node { border-top: 4px solid var(--terra); transform: rotate(var(--node-tilt, 0deg)); animation: step-settle 1s cubic-bezier(.2,.75,.25,1) backwards; }
+   Tilt lives in --node-tilt. Steps settle in sequence when the section
+   first scrolls into view — data-play is set by an IntersectionObserver
+   in HowWork — and the little connector line between them draws from 0
+   to full width. Cards are fully visible by default: the animation is
+   only added on top, never a hidden resting state. */
+.work-node { border-top: 4px solid var(--terra); transform: rotate(var(--node-tilt, 0deg)); }
 .work-node::before { content: ""; position: absolute; top: -10px; left: 18px; width: 56px; height: 18px; transform: rotate(-3deg); background: rgba(15,95,92,.28); border: 1px solid rgba(15,95,92,.2); }
 .work-node:nth-child(odd) { --node-tilt: -.5deg; }
 .work-node:nth-child(even) { --node-tilt: .5deg; }
-.work-node:nth-child(2) { animation-delay: 1s; }
-.work-node:nth-child(3) { animation-delay: 2s; }
-.work-node:nth-child(4) { animation-delay: 3s; }
-.work-node:nth-child(5) { animation-delay: 4s; }
-.work-node:not(:last-child)::after { animation: connector-draw .6s ease-out .3s backwards; }
+.work-flow[data-play="true"] .work-node { animation: step-settle 1s cubic-bezier(.2,.75,.25,1) backwards; }
+.work-flow[data-play="true"] .work-node:nth-child(2) { animation-delay: 1s; }
+.work-flow[data-play="true"] .work-node:nth-child(3) { animation-delay: 2s; }
+.work-flow[data-play="true"] .work-node:nth-child(4) { animation-delay: 3s; }
+.work-flow[data-play="true"] .work-node:nth-child(5) { animation-delay: 4s; }
+.work-flow[data-play="true"] .work-node:not(:last-child)::after { animation: connector-draw .6s ease-out .3s backwards; }
 @keyframes step-settle { from { transform: translateY(18px) rotate(var(--node-tilt, 0deg)); } to { transform: translateY(0) rotate(var(--node-tilt, 0deg)); } }
 @keyframes connector-draw { from { width: 0; } to { width: 11px; } }
 
