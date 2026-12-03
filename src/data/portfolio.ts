@@ -4,6 +4,7 @@ export type Project = {
   preview?: { src: string; alt: string };
   diagram?: { src: string; alt: string };
   diagramMobile?: { src: string; alt: string };
+  video?: { src: string; caption: string; duration: string };
   screenshots?: { src: string; alt: string; caption: string; width: number; height: number }[];
   liveUrl?: string; demoLabel?: string; githubUrl?: string; stack: string[];
   sources: string[]; flow: string[]; overview: string; problem: string; role: string;
@@ -151,6 +152,7 @@ export const projects: Project[] = [
     status: "Production deployment · protected access", statusTone: "live", featured: false,
     liveUrl: "https://hr-funnel.vercel.app", demoLabel: "Open live HR app",
     githubUrl: "https://github.com/arjunschaudhary/hr-lifecycle-hosted",
+    video: { src: "/projects/hr-lifecycle-walkthrough.mp4", caption: "Narrated walkthrough of the live HR system — candidate intake to exit, recorded against the production app with demo data.", duration: "3:38" },
     stack: ["React", "Vite", "Supabase", "Vercel", "Role-based access", "Storage"],
     sources: ["Candidate form", "HR review"],
     flow: ["Candidate intake", "Lead review", "Probation", "Offer approval", "Active intern", "Leave & performance", "Exit evaluation", "Certificate / LOR"],

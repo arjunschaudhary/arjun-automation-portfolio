@@ -752,6 +752,11 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .validation-gallery .shot-frame { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
 .validation-gallery .shot-frame img { width: 100%; height: 100%; object-fit: contain; }
 .validation-gallery figcaption { color: var(--muted); font-size: 14px; line-height: 1.55; }
+
+/* Guided walkthrough video (case-study pages with project.video). */
+.walkthrough { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.walkthrough video { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.walkthrough figcaption { color: var(--muted); font-size: 14px; line-height: 1.55; }
 @media (max-width: 760px) {
   .validation-gallery { grid-template-columns: 1fr; }
 }
