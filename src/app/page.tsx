@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Clock, Database, MapPin, Network, ShieldCheck, Workflow } from "lucide-react";
-import { exploring, integrationGroups, professionalExperience, projects, site } from "@/data/portfolio";
+import { exploring, homepageFeaturedSlugs, integrationGroups, professionalExperience, projects, site } from "@/data/portfolio";
 import { ProjectOrbit } from "@/components/project-orbit";
 import { ProjectCard } from "@/components/project-card";
 import { SystemMap } from "@/components/system-map";
@@ -9,7 +9,10 @@ const beyondIcons = { network: Network, database: Database, workflow: Workflow, 
 const beyondMotion = { network: "nodes", database: "path", workflow: "bars", shield: "stack" } as const;
 
 export default function HomePage() {
-  const featured = projects.filter((project) => project.featured);
+  const featured = homepageFeaturedSlugs.flatMap((slug) => {
+    const project = projects.find((item) => item.slug === slug);
+    return project ? [project] : [];
+  });
 
   return (
     <main>
@@ -23,7 +26,7 @@ export default function HomePage() {
       </section>
       <section className="section-pad featured-section" aria-labelledby="featured-title">
         <div className="shell">
-          <div className="section-heading"><h2 id="featured-title">Featured personal projects</h2></div>
+          <div className="section-heading"><h2 id="featured-title">Featured projects</h2></div>
           <div className="project-grid featured-grid">
             {featured.map((project) => <ProjectCard key={project.slug} project={project} />)}
           </div>
