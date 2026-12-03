@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMax slice">
+ <defs>
+  <linearGradient id="left" x1="0" y1="1" x2=".91" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#ba7445" stop-opacity=".39"/><stop offset=".65" stop-color="#d9a06a" stop-opacity=".25"/><stop offset="1" stop-color="#ecd0a2" stop-opacity="0"/></linearGradient>
+  <linearGradient id="right" x1="1" y1="1" x2=".11" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#c48e57" stop-opacity=".46"/><stop offset=".65" stop-color="#e4b881" stop-opacity=".27"/><stop offset="1" stop-color="#f8e4bf" stop-opacity="0"/></linearGradient>
+  <filter id="blur" x="-.2" y="-.7" width="1.4" height="2.4"><feGaussianBlur stdDeviation="42"/></filter>
+  <filter id="veil" x="-.2" y="-.8" width="1.4" height="2.6"><feGaussianBlur stdDeviation="19"/></filter>
+ </defs>
+ <path d="M-200 640 C120 610 255 773 465 848 S820 960 1080 1055 L1080 1210H-200Z" fill="url(#left)" filter="url(#blur)"/>
+ <path d="M-120 865 C85 846 258 924 435 975 S740 1040 950 1100 L950 1210H-120Z" fill="url(#left)" filter="url(#veil)"/>
+ <path d="M2020 645 C1750 665 1702 773 1517 850 S1228 927 1010 1055 L1010 1210H2020Z" fill="url(#right)" filter="url(#blur)"/>
+ <path d="M2020 878 C1760 861 1684 963 1479 1002 S1170 1060 940 1100 L940 1210H2020Z" fill="url(#right)" filter="url(#veil)"/>
+</svg>

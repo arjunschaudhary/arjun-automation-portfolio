@@ -838,3 +838,18 @@
 @media (max-width: 740px) {
   .mobileTrack .tool img { filter: drop-shadow(0 2px 3px rgba(34, 30, 27, .24)); }
 }
+
+@media (min-width: 1100px) {
+  .orbit {
+    background: url("/hero-haze-preview.svg") center bottom / cover no-repeat,
+      radial-gradient(ellipse at 50% 40%, #fff8e9 0%, #f6e7cc 100%);
+  }
+}
+@media (max-width: 740px) {
+  .mobileTrack .tool img { filter: none; }
+  .mobileTrack .tool img[src$="/react.svg"] {
+    background: #fffaf0;
+    border-radius: 5px;
+    outline: 2px solid #fffaf0;
+  }
+}
