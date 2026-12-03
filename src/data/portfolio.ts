@@ -149,6 +149,8 @@ export const projects: Project[] = [
     title: "HR Lifecycle / Recruitment Operations System", eyebrow: "Role-based lifecycle application",
     summary: "A production HR operations application spanning candidate intake, reviews, offers, active-intern operations, leave, performance and exit documentation.",
     status: "Production deployment · protected access", statusTone: "live", featured: false,
+    liveUrl: "https://hr-funnel.vercel.app", demoLabel: "Open live HR app",
+    githubUrl: "https://github.com/arjunschaudhary/hr-lifecycle-hosted",
     stack: ["React", "Vite", "Supabase", "Vercel", "Role-based access", "Storage"],
     sources: ["Candidate form", "HR review"],
     flow: ["Candidate intake", "Lead review", "Probation", "Offer approval", "Active intern", "Leave & performance", "Exit evaluation", "Certificate / LOR"],
