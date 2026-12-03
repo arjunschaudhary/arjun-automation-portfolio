@@ -112,11 +112,17 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .project-card[data-accent="job"] { --accent: #d97757; }
 .project-card[data-accent="youtube"] { --accent: #d92b20; }
 .project-card[data-accent="case-intake"] { --accent: #5560a0; }
-/* At-rest accent top line. Specificity (0,2,0) beats the Warm Workshop
-   finish rule further down (0,1,0) so the line survives it; the hover
-   rule below (same specificity, later in the file) still wins on hover. */
-.project-card[data-accent] { box-shadow: inset 0 3px 0 var(--accent), 0 22px 55px rgba(120, 70, 20, .1); }
-.project-card:hover, .project-card:focus-within { transform: translateY(-4px) rotate(-.4deg); border-color: var(--accent); box-shadow: inset 0 3px 0 var(--accent), 0 22px 44px rgba(120,70,20,.16); box-shadow: inset 0 3px 0 var(--accent), 0 22px 44px color-mix(in srgb, var(--accent) 30%, rgba(120,70,20,.12)); }
+/* At-rest accent top line, as a real border — NOT an inset box-shadow:
+   the preview image / flow band fills the card to its top edge and
+   paints over an inset shadow, so the shadow line was invisible
+   (verified by pixel sampling: 0 accent pixels in the top band).
+   The border sits outside the content box, so no child can cover it,
+   and it follows the card's rounded top corners. Specificity (0,2,0)
+   beats the Warm Workshop finish rule further down (0,1,0) so the
+   line survives it; the hover rule below (same specificity, later in
+   the file) still wins on hover. */
+.project-card[data-accent] { border-top: 3px solid var(--accent); box-shadow: 0 22px 55px rgba(120, 70, 20, .1); }
+.project-card:hover, .project-card:focus-within { transform: translateY(-4px) rotate(-.4deg); border-color: var(--accent); box-shadow: 0 22px 44px rgba(120,70,20,.16); box-shadow: 0 22px 44px color-mix(in srgb, var(--accent) 30%, rgba(120,70,20,.12)); }
 .project-card:hover .project-cta, .project-card:focus-within .project-cta { color: var(--accent); }
 .project-card-large { min-height: 495px; }
 .project-card-top { display: flex; justify-content: space-between; gap: 20px; align-items: start; }
