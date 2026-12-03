@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Check, CheckCircle2, Clock, Database, MapPin, Network, ShieldCheck, Workflow } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock, Database, MapPin, Network, ShieldCheck, Workflow } from "lucide-react";
 import { exploring, homepageFeaturedSlugs, integrationGroups, professionalExperience, projects, site } from "@/data/portfolio";
 import { ProjectOrbit } from "@/components/project-orbit";
 import { ProjectCard } from "@/components/project-card";
@@ -7,6 +7,10 @@ import { SystemMap } from "@/components/system-map";
 
 const beyondIcons = { network: Network, database: Database, workflow: Workflow, shield: ShieldCheck } as const;
 const beyondMotion = { network: "nodes", database: "retrieve", workflow: "bars", shield: "guard" } as const;
+
+// Check is imported separately (not in the lucide-react line above) so this
+// file merges cleanly: main also touches the adjacent import line.
+import { Check } from "lucide-react";
 
 export default function HomePage() {
   const featured = homepageFeaturedSlugs.flatMap((slug) => {
