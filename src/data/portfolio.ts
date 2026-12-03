@@ -113,11 +113,11 @@ export const projects: Project[] = [
     ],
     testing: [
       "Automated mock and HTTP adapter checks for signed receipts, identity matching and duplicate handling.",
-      "Live validation on 2 December 2026: quoted role search, two work-email lookups and two HubSpot contact writes, each verified by read-back; three further lookups were still pending with the provider.",
+      "Live validation on 2 December 2026: quoted role search, two work-email lookups and two HubSpot contact writes, each verified by read-back; the three remaining lookups returned not found, confirmed by both the batch result and individual re-checks (closed 3 December 2026).",
       "PostgreSQL persistence, restart and concurrent reservation tests on a disposable local database.",
       "Desktop and mobile checks for search, status filtering, audit inspection and reset.",
     ],
-    result: "Live validation on 2 December 2026: 2 of 5 candidates resolved to work emails through Forager and written to HubSpot as fill-only contacts, verified by read-back. The deployed app runs in mock mode, so the public dashboard shows synthetic events; the live validation ran against the real providers.",
+    result: "Live validation on 2 December 2026: 2 of 5 candidates resolved to work emails through Forager and written to HubSpot as fill-only contacts, verified by read-back. The other three returned no work email, confirmed by both the batch and single lookups. The deployed app runs in mock mode, so the public dashboard shows synthetic events; the live validation ran against the real providers.",
     decisions: [
       "Acknowledge receipt after persistence so transient worker issues can be handled later.",
       "Use fill-only updates to preserve existing CRM data.",
