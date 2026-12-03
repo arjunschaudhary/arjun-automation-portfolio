@@ -14,7 +14,7 @@ export default function HomePage() {
       <section className="at-a-glance" aria-label="At a glance">
         <div className="shell at-a-glance-row">
           <span><MapPin size={15} /> {site.location}</span>
-          <span><Clock size={15} /> Open to remote full-time, freelance and junior roles</span>
+          <span><Clock size={15} /> Open to remote AI Engineer roles and freelance projects</span>
           <Link href="/about">Background &amp; results <ArrowRight size={15} /></Link>
         </div>
       </section>

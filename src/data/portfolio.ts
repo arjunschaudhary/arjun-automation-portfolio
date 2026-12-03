@@ -46,7 +46,7 @@ export const measuredOutcomes = [
 ];
 
 export const availability =
-  "Open to paid remote full-time, part-time, freelance and scoped project work, including international remote work while based in India. About 5–10 hours per week for flexible part-time or project-based engagements. Also open to internships and junior roles.";
+  "Open to paid remote AI Engineer roles and scoped freelance projects, including international remote work from India. About 5–10 hours per week for flexible part-time or project-based engagements.";
 
 
 export const projects: Project[] = [

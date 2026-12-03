@@ -42,7 +42,7 @@ export default function AboutPage() {
             </div>
             <dl className="basics-facts">
               <div><dt><MapPin size={14} /> Location</dt><dd>{site.location}</dd></div>
-              <div><dt><Clock size={14} /> Availability</dt><dd>Open to remote full-time, part-time, freelance and junior roles</dd></div>
+              <div><dt><Clock size={14} /> Availability</dt><dd>Open to remote full-time and part-time AI Engineer roles, plus freelance projects</dd></div>
               <div><dt><Mail size={14} /> Contact</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
             </dl>
             <h3>Measured results</h3>
