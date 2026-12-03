@@ -30,19 +30,19 @@ export const capabilities = ["AI Automation", "n8n & Workflow Automation", "APIs
 
 export const measuredOutcomes = [
   {
-    value: "15–20 min → 1–2 min",
-    label: "Webinar reminder batch runtime",
-    note: "Time-sensitive reminder batch at Help Study Abroad / Migrant Minds.",
-  },
-  {
-    value: "38,281",
-    label: "URLs migrated to n8n + Supabase",
-    note: "SEO monitoring inventory moved from Make / Google Sheets.",
-  },
-  {
     value: "200+",
     label: "n8n workflows built",
     note: "Built for the organisation across lead, webinar, HR and SEO operations.",
+  },
+  {
+    value: "60",
+    label: "n8n workflows currently operational",
+    note: "Production workflows running for the organisation today.",
+  },
+  {
+    value: "2",
+    label: "Contacts enriched in live validation",
+    note: "Forager + HubSpot enrichment validated live, December 2026.",
   },
 ];
 
