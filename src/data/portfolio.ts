@@ -6,6 +6,8 @@ export type Project = {
   diagram?: { src: string; alt: string };
   diagramMobile?: { src: string; alt: string };
   video?: { src: string; caption: string; duration: string };
+  deliveryStory?: { heading: string; copy: string }[];
+  validation?: string;
   screenshots?: { src: string; alt: string; caption: string; width: number; height: number }[];
   liveUrl?: string; demoLabel?: string; githubUrl?: string; stack: string[];
   sources: string[]; flow: string[]; overview: string; problem: string; role: string;
@@ -76,19 +78,13 @@ export const projects: Project[] = [
   {
     slug: "crm-enrichment-engine", accent: "crm", priority: 2,
     title: "CRM Enrichment Engine", eyebrow: "Personal project · event-driven systems",
-    summary: "A FastAPI prototype that validates CRM webhooks, processes enrichment in the background, resolves identities, and records outcomes in an audit trail. Validated live in December 2026: two real contacts enriched through Forager and written to HubSpot.",
-    status: "Live validated · 2 contacts enriched", statusTone: "live", featured: true,
+    summary: "A FastAPI prototype that validates CRM webhooks, queues enrichment, and explains why each record was updated, skipped, or held for review.",
+    status: "Prototype · scoped live validation", statusTone: "live", featured: true,
     liveUrl: "/demos/crm-enrichment.html", demoLabel: "Explore the synthetic demo",
-    externalLinks: [{ label: "Live deployment", url: "https://onegtm-forager-hubspot.onrender.com/dashboard" }],
-    preview: { src: "/projects/crm-dashboard-overview.webp", alt: "Live enrichment monitor dashboard showing 8 events received, 4 completed and 10 contacts enriched" },
-    diagram: { src: "/projects/crm-enrichment-flow.svg", alt: "CRM Enrichment Engine flow diagram: validate receipt, queue event, resolve identity, enrich missing fields, record outcome, then Enriched, Duplicate or Needs review branches" },
-    diagramMobile: { src: "/projects/crm-enrichment-flow-mobile.svg", alt: "CRM Enrichment Engine flow diagram, vertical layout: validate receipt, queue event, resolve identity, enrich missing fields, record outcome, then Enriched, Duplicate or Needs review branches" },
-    screenshots: [
-      { src: "/projects/crm-dashboard-overview.webp", alt: "Live enrichment monitor dashboard", caption: "The deployed monitor on Render: 8 events received, 4 completed, 10 contacts enriched and 4 duplicates prevented.", width: 1224, height: 645 },
-      { src: "/projects/crm-dashboard-audit.webp", alt: "Event audit trail for EV-101", caption: "The audit trail for a completed event: receipt saved, identity checked, enrichment completed with fill-only updates.", width: 1224, height: 688 },
-      { src: "/projects/crm-hubspot-contacts.webp", alt: "HubSpot contacts list showing the two enriched contacts at the top", caption: "The two enriched contacts at the top of the HubSpot list, created 2 December 2026. Email addresses are hidden to protect their privacy.", width: 924, height: 510 },
-      { src: "/projects/crm-hubspot-record.webp", alt: "HubSpot contact record showing Software Engineer at OpenAI", caption: "One enriched record: Software Engineer at OpenAI, Lifecycle Stage Lead. The company was inferred from the work-email domain, not verified against the provider.", width: 705, height: 575 },
-    ],
+    preview: { src: "/projects/crm-enrichment-flow.svg", alt: "Workflow diagram for the CRM enrichment engine, including duplicate and needs-review paths" },
+    diagram: { src: "/projects/crm-enrichment-flow.svg", alt: "CRM enrichment flow: validate receipt, queue, resolve identity, enrich missing fields, and record the outcome" },
+    diagramMobile: { src: "/projects/crm-enrichment-flow-mobile.svg", alt: "Vertical CRM enrichment flow with enriched, duplicate, and needs-review outcomes" },
+    validation: "In a December 2026 test with real providers, Forager resolved work emails for 2 of 5 candidates. HubSpot writes for those two were verified by read-back. The other three returned no work email. This was a small integration test, not a success-rate benchmark. The public demo uses fictional records and does not call either provider.",
     stack: ["Python", "FastAPI", "PostgreSQL", "SQLite", "Webhooks", "Docker"],
     sources: ["Signed CRM creation webhooks", "Synthetic demo fixtures"],
     flow: ["Validate receipt", "Queue event", "Resolve identity", "Enrich missing fields", "Record outcome"],
@@ -97,7 +93,7 @@ export const projects: Project[] = [
       { label: "Duplicate", steps: ["Already in HubSpot", "Write skipped", "Counted as prevented"] },
       { label: "Needs review", steps: ["Ambiguous identity", "Held for review", "Nothing written"] },
     ],
-    overview: "I built an event-driven backend for company and contact enrichment, with a durable event ledger and an isolated public dashboard. The dashboard lets you search and filter synthetic events, then inspect the audit trail for a completed run, a pending lookup, or a stopped update. I validated the system live in December 2026: a quoted role search returned 78 matches, work emails were found for two of five candidates through Forager, and both were written to HubSpot as fill-only contacts and verified by read-back.",
+    overview: "The public demo is a synthetic event ledger, not a connected CRM. Start with a duplicate and inspect the audit trail to see why it made no write. Then compare that outcome with a completed run or a lookup held for review.",
     problem: "CRM webhooks can arrive more than once, and an enrichment lookup can finish after the original request. The system needs to track work across retries and avoid overwriting trusted CRM values.",
     role: "I built the FastAPI endpoints, provider adapters, background worker, persistence and monitoring demo. I also tested duplicate delivery, worker handoff and provider failure paths.",
     logic: [
@@ -119,7 +115,7 @@ export const projects: Project[] = [
       "PostgreSQL persistence, restart and concurrent reservation tests on a disposable local database.",
       "Desktop and mobile checks for search, status filtering, audit inspection and reset.",
     ],
-    result: "Live validation on 2 December 2026: 2 of 5 candidates resolved to work emails through Forager and written to HubSpot as fill-only contacts, verified by read-back. The other three returned no work email, confirmed by both the batch and single lookups. The deployed app runs in mock mode, so the public dashboard shows synthetic events; the live validation ran against the real providers.",
+    result: "The prototype demonstrates that a worker can resume enrichment after a webhook is acknowledged, while keeping duplicate and uncertain events from writing to the CRM.",
     decisions: [
       "Acknowledge receipt after persistence so transient worker issues can be handled later.",
       "Use fill-only updates to preserve existing CRM data.",
@@ -129,7 +125,7 @@ export const projects: Project[] = [
   {
     slug: "personal-ai-job-outreach", accent: "job", priority: 3,
     title: "Personal AI Job Outreach", eyebrow: "Personal project · review queue",
-    summary: "An Apps Script workflow that discovers and ranks job opportunities and prepares application drafts for human review.",
+    summary: "An Apps Script and Gemini workflow that finds job opportunities, explains the match, and prepares drafts for a human decision.",
     status: "Personal prototype · synthetic demo", statusTone: "built", featured: true,
     liveUrl: "/demos/job-outreach", demoLabel: "Try the review queue",
     preview: { src: "/projects/job-outreach.webp", alt: "Synthetic review queue with fictional jobs and an application draft" },
@@ -142,8 +138,8 @@ export const projects: Project[] = [
     logic: ["Collect opportunities into one review queue.", "Show a reason with each match score.", "Prepare application text for human review.", "Keep sending disabled during testing."],
     integrations: ["Google Apps Script", "Google Sheets", "SerpAPI", "Gemini"],
     challenges: ["Make the fit score easy to review.", "Keep discovery separate from application approval."],
-    testing: ["Discovery and the provider connections were tested in the personal workspace.", "The public demo uses fictional jobs and simulates approval in browser memory."],
-    result: "The personal discovery flow populated the control center in test mode. The public demo lets you review a sample match and approve a sample draft.",
+    testing: ["Discovery and the provider connections were tested in the personal workspace.", "The public demo uses fictional jobs and simulates review locally in the browser."],
+    result: "The personal discovery flow populated the control center in test mode. The public demo lets you review a sample match, edit or skip a draft, and simulate approval without sending anything.",
     decisions: ["Keep job discovery separate from sending.", "Require a human decision before any outreach."],
   },
   {
@@ -151,7 +147,7 @@ export const projects: Project[] = [
     title: "HR Lifecycle / Recruitment Operations System", eyebrow: "Role-based lifecycle application",
     summary: "Shaped by direct conversations with HR, technical leads, pod leads and candidates: five role-specific portals carry a candidate from intake to exit in a production app with protected operational screens.",
     status: "Production deployment · protected access", statusTone: "live", featured: true,
-    liveUrl: "https://hr-funnel.vercel.app", demoLabel: "Open live HR app",
+    liveUrl: "https://hr-funnel.vercel.app", demoLabel: "Live app (login required)",
     githubUrl: "https://github.com/arjunschaudhary/hr-lifecycle-hosted",
     video: { src: "/projects/hr-lifecycle-walkthrough.mp4", caption: "Narrated walkthrough of the live HR system — candidate intake to exit, recorded against the production app with demo data.", duration: "3:38" },
     stack: ["React", "Vite", "Supabase", "Vercel", "Role-based access", "Storage"],
@@ -160,6 +156,11 @@ export const projects: Project[] = [
     overview: "This is a lifecycle system rather than a single recruitment funnel. Protected workspaces support distinct candidate, lead, pod and HR responsibilities from intake through exit.",
     problem: "Recruitment and internship operations required multiple roles to coordinate reviews, offers, signed documents, performance, leave and exit records without mixing permissions or losing stage history.",
     role: "I defined workflow stages, statuses, tables, automation and integration documentation, then collaborated on frontend implementation, integration and testing.",
+    deliveryStory: [
+      { heading: "Understand the handoffs", copy: "I spoke directly with HR, technical leads, pod leads, and candidates to understand what each group needed to see, do, and approve. We agreed on the initial requirements before building five role-specific portals." },
+      { heading: "Adapt as requirements changed", copy: "When stakeholders requested changes during development, we revised the affected parts while preserving the steps and rules they wanted to keep." },
+      { heading: "What I owned and what shipped", copy: "I defined the stages, statuses, data structure, and integration requirements. I collaborated on implementation and testing, and the team delivered the app on Vercel with operational screens behind sign-in." },
+    ],
     logic: ["Route users to workspaces based on role and allowed lifecycle actions.", "Track offer approval, issue and signed-offer verification as distinct states.", "Connect active-intern records to pod, leave and performance workflows.", "Move exits through evaluation and controlled document issuance."],
     integrations: ["React", "Supabase Auth", "Postgres", "Supabase Storage", "Vercel", "Protected routes"],
     challenges: ["Coordinating lifecycle transitions across users with different responsibilities.", "Keeping public candidate entry points separate from protected operational routes.", "Handling signed-document resubmission and verification without overwriting audit history."],

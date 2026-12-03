@@ -898,3 +898,10 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 @media (max-width: 760px) {
   .validation-gallery { grid-template-columns: 1fr; }
 }
+
+/* First-read case-study evidence. */
+.case-delivery, .case-validation { padding-block: clamp(36px, 5vw, 64px); }
+.case-delivery .case-heading { margin-bottom: 16px; }
+.case-delivery h3 { margin: 0 0 8px; font-size: 17px; line-height: 1.3; }
+.case-delivery article p { font-size: 15px; line-height: 1.65; }
+#guided-walkthrough, #system-architecture { scroll-margin-top: 90px; }
