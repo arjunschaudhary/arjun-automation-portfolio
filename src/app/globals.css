@@ -99,17 +99,23 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .project-card { min-height: 440px; padding: 28px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); display: flex; flex-direction: column; gap: 25px; transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
 /* Hybrid project-card themes: one shared card + hover language, one
    accent + motif per project (data-accent, from project.accent).
-   The accent shows as the motif tile, the flow-band tint, the hover
-   top line and the hover glow. Colours and generic motifs only — no
-   brand logos or copied marks. The page stays Warm Workshop cream /
-   terracotta; accents live on the cards. */
-.project-card { --accent: var(--terra); --accent-soft: var(--terra-soft); }
-.project-card[data-accent="solar"] { --accent: #e9a13b; --accent-soft: #fdf0d3; }
-.project-card[data-accent="crm"] { --accent: #ff7a59; --accent-soft: #ffe7de; }
-.project-card[data-accent="hr"] { --accent: #33565e; --accent-soft: #e2edeb; }
-.project-card[data-accent="job"] { --accent: #d97757; --accent-soft: #fbe7df; }
-.project-card[data-accent="youtube"] { --accent: #d92b20; --accent-soft: #fbe3e1; }
-.project-card[data-accent="case-intake"] { --accent: #5560a0; --accent-soft: #e7e9f6; }
+   The accent is visible AT REST — a permanent 3px accent top line and
+   a solid motif tile — because phones have no hover. Hover then adds
+   the lift, the deeper accent-tinted glow and the accent border.
+   Colours and generic motifs only — no brand logos or copied marks.
+   The page stays Warm Workshop cream / terracotta; accents live on
+   the cards. */
+.project-card { --accent: var(--terra); }
+.project-card[data-accent="solar"] { --accent: #e9a13b; }
+.project-card[data-accent="crm"] { --accent: #ff7a59; }
+.project-card[data-accent="hr"] { --accent: #33565e; }
+.project-card[data-accent="job"] { --accent: #d97757; }
+.project-card[data-accent="youtube"] { --accent: #d92b20; }
+.project-card[data-accent="case-intake"] { --accent: #5560a0; }
+/* At-rest accent top line. Specificity (0,2,0) beats the Warm Workshop
+   finish rule further down (0,1,0) so the line survives it; the hover
+   rule below (same specificity, later in the file) still wins on hover. */
+.project-card[data-accent] { box-shadow: inset 0 3px 0 var(--accent), 0 22px 55px rgba(120, 70, 20, .1); }
 .project-card:hover, .project-card:focus-within { transform: translateY(-4px) rotate(-.4deg); border-color: var(--accent); box-shadow: inset 0 3px 0 var(--accent), 0 22px 44px rgba(120,70,20,.16); box-shadow: inset 0 3px 0 var(--accent), 0 22px 44px color-mix(in srgb, var(--accent) 30%, rgba(120,70,20,.12)); }
 .project-card:hover .project-cta, .project-card:focus-within .project-cta { color: var(--accent); }
 .project-card-large { min-height: 495px; }
@@ -492,8 +498,8 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .project-card-copy h3 { margin: 0; font-size: clamp(1.3rem, 2vw, 1.65rem); line-height: 1.15; letter-spacing: -.025em; }
 .project-card-copy p { margin-bottom: 6px; }
 .project-card-head { display: flex; align-items: center; gap: 10px; }
-.project-motif { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); transition: transform .2s ease, background .2s ease, color .2s ease; }
-.project-card:hover .project-motif, .project-card:focus-within .project-motif { transform: translateY(-1px); background: var(--accent); color: white; }
+.project-motif { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--accent); color: white; transition: transform .2s ease, background .2s ease, color .2s ease; }
+.project-card:hover .project-motif, .project-card:focus-within .project-motif { transform: translateY(-1px); }
 .project-cta { margin-top: auto; min-height: 44px; display: inline-flex; align-items: center; gap: 7px; color: var(--terra); font-weight: 700; }
 .project-cta:hover { text-decoration: underline; }
 .project-preview { border-bottom: 1px solid var(--line); }
@@ -685,12 +691,12 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 @keyframes node-rise { from { transform: translateY(24px); } to { transform: translateY(0); } }
 
 /* One hover language across the site: every card lifts and its shadow
-   deepens; project cards add their accent line + glow (see the
-   .project-card hover rule above). Experience cards keep their tilt —
-   the hover transform re-states it. Links underline as well as
-   changing colour, so every hover gives feedback. Reduced motion
-   disables the transitions (global rule), so hovers become instant
-   state changes rather than motion. */
+   deepens; project cards already carry their accent line at rest and
+   add the accent glow on hover (see the .project-card rules above).
+   Experience cards keep their tilt — the hover transform re-states it.
+   Links underline as well as changing colour, so every hover gives
+   feedback. Reduced motion disables the transitions (global rule), so
+   hovers become instant state changes rather than motion. */
 .exploring-grid article { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
 .exploring-grid article:hover { transform: translateY(-3px) rotate(var(--tilt, 0deg)); border-color: #d8a37e; box-shadow: 0 16px 34px rgba(120,70,20,.14); }
 .beyond-card { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
