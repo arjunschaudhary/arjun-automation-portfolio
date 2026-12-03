@@ -55,7 +55,7 @@ export const projects: Project[] = [
     slug: "solar-epc-operations-command-center", priority: 1,
     title: "Solar EPC Operations Command Center", eyebrow: "Flagship operations system",
     summary: "A public portfolio operations system connecting enquiry intake, validation, ownership, site visits, versioned proposals, approvals, delivery queues and management visibility.",
-    status: "Public portfolio application · synthetic data", statusTone: "live", featured: true,
+    status: "Public portfolio application · synthetic data", statusTone: "live", featured: false,
     liveUrl: "https://solar-v2-private.vercel.app", demoLabel: "Open live Solar app",
     preview: { src: "/projects/solar-operations.webp", alt: "Solar command center with synthetic operational records" },
     stack: ["Next.js", "n8n", "Google Sheets", "Apps Script", "Gmail", "Calendar", "Drive", "Docs"],
@@ -148,7 +148,7 @@ export const projects: Project[] = [
   {
     slug: "hr-lifecycle-recruitment-operations", priority: 4,
     title: "HR Lifecycle / Recruitment Operations System", eyebrow: "Role-based lifecycle application",
-    summary: "A production HR operations application spanning candidate intake, reviews, offers, active-intern operations, leave, performance and exit documentation.",
+    summary: "Shaped by direct conversations with HR, technical leads, pod leads and candidates: five role-specific portals carry a candidate from intake to exit in a production app with protected operational screens.",
     status: "Production deployment · protected access", statusTone: "live", featured: true,
     liveUrl: "https://hr-funnel.vercel.app", demoLabel: "Open live HR app",
     githubUrl: "https://github.com/arjunschaudhary/hr-lifecycle-hosted",
@@ -240,6 +240,15 @@ export const projects: Project[] = [
       { label: "Incomplete / other", steps: ["Onboarding Team", "Waiting on Clarification", "Save Incomplete handoff — due +3 days"] },
     ],
   },
+];
+
+/* Homepage featured order, explicit so the homepage does not depend on
+   the shared project list order or the featured flag. The Projects page
+   keeps its own order (the projects array). */
+export const homepageFeaturedSlugs = [
+  "hr-lifecycle-recruitment-operations",
+  "crm-enrichment-engine",
+  "personal-ai-job-outreach",
 ];
 
 export const professionalOverviewSlugs = [
