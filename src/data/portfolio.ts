@@ -249,6 +249,7 @@ export const professionalOverviewSlugs = [
 
 export const professionalExperience = [
   { title: "Lead and Webinar Operations", summary: "Built automations to consolidate engagement signals, coordinate webinar reminders and attendance, and support follow-up." },
+  { title: "Lead 360 & Webinar Data Integration", summary: "Built workflows that brought webinar registration and attendance into a single lead history, with duplicate checks and support for ongoing follow-up." },
   { title: "CRM Follow-up Automation", summary: "Built and tested CRM follow-up workflows with controls for duplicate communication and human review." },
   { title: "Partnership Outreach Automation", summary: "Built and tested workflows to manage partnership outreach and route replies for human review." },
   { title: "Payment Recovery Automation", summary: "Developed and tested event-driven payment recovery and follow-up processes with an emphasis on reliable execution." },
