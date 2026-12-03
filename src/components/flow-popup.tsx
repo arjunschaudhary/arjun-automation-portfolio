@@ -22,6 +22,7 @@ export function FlowPopup({ project }: { project: Project }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const autoOpenedRef = useRef(false);
+  const shouldAutoOpen = !["hr-lifecycle-recruitment-operations", "crm-enrichment-engine"].includes(project.slug);
   const [open, setOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [stage, setStage] = useState(0);
@@ -65,12 +66,10 @@ export function FlowPopup({ project }: { project: Project }) {
     startPlayback();
   };
 
-  // Auto-open on page load: when someone opens this case-study page
-  // (from the project link or directly), the popup is the first thing
-  // they see. Runs once per mount; closing it does not reopen it, and
-  // the "View animated flow" button reopens it on demand.
+  // Leave the existing auto-open only on other case studies. Featured
+  // HR and CRM readers choose when to open the animation.
   useEffect(() => {
-    if (autoOpenedRef.current) return;
+    if (!shouldAutoOpen || autoOpenedRef.current) return;
     autoOpenedRef.current = true;
     const timer = window.setTimeout(() => handleOpen(), 350);
     return () => window.clearTimeout(timer);
@@ -172,6 +171,7 @@ export function FlowPopup({ project }: { project: Project }) {
             <button type="button" className="button button-secondary" onClick={handleReplay}>
               <RotateCcw size={16} /> Replay
             </button>
+            {project.slug === "hr-lifecycle-recruitment-operations" && project.diagram && <a className="button button-secondary" href={project.diagram.src} target="_blank" rel="noreferrer">View full diagram</a>}
             <span className="flow-popup-progress">{progress}</span>
           </div>
         </div>

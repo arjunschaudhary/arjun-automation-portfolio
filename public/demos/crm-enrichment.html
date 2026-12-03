@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore synthetic CRM enrichment events, outcomes and audit trails.">
-  <title>CRM Enrichment Monitor</title>
+  <title>CRM Enrichment Engine | Synthetic Demo</title>
   <style>
     :root {
       color-scheme: light;
@@ -15,6 +15,7 @@
       --line: #dce4ef;
       --accent: #2847a4;
       --completed: #08785f;
+      --duplicate: #6942a1;
       --waiting: #2559b0;
       --review: #946009;
       --failed: #ad344d;
@@ -45,6 +46,8 @@
     h2 { font-size: 1.26rem; letter-spacing: -.025em; line-height: 1.2; }
     h3 { font-size: 1.2rem; letter-spacing: -.02em; }
     .intro p { color: var(--muted); margin-top: 11px; }
+    .intro .start-demo { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin-top: 16px; padding-inline: 15px; color: #fff; background: var(--accent); border-color: var(--accent); font-weight: 700; }
+    .intro .start-demo:hover { background: #203985; border-color: #203985; }
     .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
     .metric, .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 15px; box-shadow: var(--shadow); }
     .metric { padding: 15px 17px 13px; }
@@ -60,6 +63,7 @@
     .legend .status { padding: 0; background: none; }
     .legend .status span { color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 500; }
     .completed { --tone: var(--completed); --tint: #e4f5ee; }
+    .duplicate { --tone: var(--duplicate); --tint: #f1e9ff; }
     .waiting { --tone: var(--waiting); --tint: #e8f0ff; }
     .review { --tone: var(--review); --tint: #fff1d1; }
     .failed { --tone: var(--failed); --tint: #fbe9ee; }
@@ -90,6 +94,7 @@
     .empty { padding: 18px 19px; color: var(--muted); }
     .audit { scroll-margin-top: 14px; }
     .audit .panel-heading { border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+    .audit-outcome { margin-bottom: 13px; padding: 9px 11px; border-radius: 7px; background: #f1e9ff; color: #492c73; font-size: .86rem; font-weight: 650; }
     .audit-content { padding: 15px 19px 20px; }
     .event-heading { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 10px; }
     .event-heading small { display: block; font-size: .76rem; color: var(--muted); }
@@ -148,11 +153,13 @@
   <main class="wrap">
     <section class="intro" aria-labelledby="title">
       <h1 id="title">Enrichment monitor</h1>
-      <p>Track processing outcomes and inspect the audit trail for each demo event.</p>
+      <p>Start with a duplicate event to see why the system skipped the CRM write. Then explore other outcomes in the sample ledger.</p>
+      <p><strong>Fictional records and counters only.</strong> This browser demo makes no live API calls and writes nothing to any CRM.</p>
+      <button type="button" class="start-demo" id="start-demo" aria-controls="audit-panel">Inspect a duplicate <span aria-hidden="true">↓</span></button>
     </section>
-    <dl class="metrics" aria-label="Overview of all demo events" id="metrics"></dl>
+    <dl class="metrics" aria-label="Synthetic demo totals" id="metrics"></dl>
     <section class="panel breakdown" aria-labelledby="breakdown-title">
-      <h2 id="breakdown-title">Processing breakdown</h2>
+      <h2 id="breakdown-title">Sample processing breakdown</h2>
       <div class="distribution" id="distribution" aria-hidden="true"></div>
       <div class="legend" id="legend"></div>
     </section>
@@ -182,7 +189,7 @@
         <div class="audit-content" id="audit" aria-live="polite"></div>
       </section>
     </div>
-    <footer>All records and outcomes are simulated. The demo runs locally in your browser.</footer>
+    <footer>All records and outcomes are simulated. <a href="/projects/crm-enrichment-engine">Back to the CRM Enrichment Engine case study</a></footer>
   </main>
   <script>
     const events = [
@@ -194,9 +201,11 @@
       {id: "EV-106", type: "Company", status: "failed", enriched: 0, duplicates: 0},
       {id: "EV-107", type: "Contact", status: "queued", enriched: 0, duplicates: 0},
       {id: "EV-108", type: "Company", status: "completed", enriched: 3, duplicates: 1},
+      {id: "EV-109", type: "Contact", status: "duplicate", enriched: 0, duplicates: 1},
     ];
     const outcomes = {
       completed: {label: "Completed", title: "Enrichment completed", detail: "Only missing contact fields were filled."},
+      duplicate: {label: "Duplicate", title: "No CRM write", detail: "The worker stopped before enrichment or any CRM create or update operation."},
       waiting: {label: "Waiting", title: "Provider job pending", detail: "The email lookup can resume from its saved job ID."},
       review: {label: "Needs review", title: "Identity conflict", detail: "An ambiguous match paused the update for manual review."},
       failed: {label: "Failed", title: "Processing stopped", detail: "The provider returned an error after the retry limit."},
@@ -225,10 +234,10 @@
       const sum = key => events.reduce((total, event) => total + event[key], 0);
       const count = status => events.filter(event => event.status === status).length;
       const metrics = [
-        ["Events received", events.length],
-        ["Completed", count("completed")],
-        ["Contacts enriched", sum("enriched")],
-        ["Duplicates prevented", sum("duplicates")],
+        ["Sample events received", events.length],
+        ["Sample events completed", count("completed")],
+        ["Sample contacts enriched", sum("enriched")],
+        ["Sample duplicates prevented", sum("duplicates")],
       ];
       for (const [label, value] of metrics) {
         const metric = element("div", "", "metric");
@@ -262,6 +271,9 @@
       if (event.status !== "queued") {
         steps.push(["Identity checked", "The worker evaluated matching and duplicate rules."]);
       }
+      if (event.status === "duplicate") {
+        steps.push(["Existing contact matched", "The incoming record matched a contact already present in the sample CRM."]);
+      }
       steps.push([outcome.title, outcome.detail]);
       const timeline = element("ol", "", "timeline " + event.status);
       for (const [title, detail] of steps) {
@@ -269,7 +281,16 @@
         step.append(element("strong", title), element("span", detail));
         timeline.append(step);
       }
-      audit.replaceChildren(heading, timeline);
+      if (event.status === "duplicate") {
+        audit.replaceChildren(heading, element("p", "Write skipped: this contact already existed. No new record was created and the existing record was unchanged.", "audit-outcome"), timeline);
+      } else {
+        audit.replaceChildren(heading, timeline);
+      }
+    }
+
+    function focusAudit() {
+      byId("audit-title").focus({preventScroll: true});
+      byId("audit-panel").scrollIntoView({block: "start"});
     }
 
     function inspect(event) {
@@ -281,8 +302,7 @@
       }
       renderAudit(event);
       if (matchMedia("(max-width: 1040px)").matches) {
-        byId("audit-title").focus({preventScroll: true});
-        byId("audit-panel").scrollIntoView({block: "start"});
+        focusAudit();
       }
     }
 
@@ -329,6 +349,13 @@
 
     search.addEventListener("input", renderLedger);
     statusFilter.addEventListener("change", renderLedger);
+    byId("start-demo").addEventListener("click", () => {
+      search.value = "";
+      statusFilter.value = "duplicate";
+      selectedId = events.find(event => event.status === "duplicate").id;
+      renderLedger();
+      focusAudit();
+    });
     byId("reset").addEventListener("click", () => {
       search.value = "";
       statusFilter.value = "";

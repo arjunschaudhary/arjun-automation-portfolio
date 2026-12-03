@@ -5,11 +5,13 @@ import { ProjectOrbit } from "@/components/project-orbit";
 import { ProjectCard } from "@/components/project-card";
 import { SystemMap } from "@/components/system-map";
 
+const featuredSlugs = ["hr-lifecycle-recruitment-operations", "crm-enrichment-engine", "personal-ai-job-outreach"];
+
 const beyondIcons = { network: Network, database: Database, workflow: Workflow, shield: ShieldCheck } as const;
 const beyondMotion = { network: "nodes", database: "path", workflow: "bars", shield: "stack" } as const;
 
 export default function HomePage() {
-  const featured = projects.filter((project) => project.featured);
+  const featured = featuredSlugs.flatMap((slug) => projects.filter((project) => project.slug === slug));
 
   return (
     <main>
@@ -23,7 +25,7 @@ export default function HomePage() {
       </section>
       <section className="section-pad featured-section" aria-labelledby="featured-title">
         <div className="shell">
-          <div className="section-heading"><h2 id="featured-title">Featured personal projects</h2></div>
+          <div className="section-heading"><h2 id="featured-title">Featured projects</h2></div>
           <div className="project-grid featured-grid">
             {featured.map((project) => <ProjectCard key={project.slug} project={project} />)}
           </div>
