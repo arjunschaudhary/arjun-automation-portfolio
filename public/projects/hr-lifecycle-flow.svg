@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941" role="img" aria-labelledby="hrFlowTitle hrFlowDesc">
+  <title id="hrFlowTitle">HR Lifecycle flow diagram</title>
+  <desc id="hrFlowDesc">Candidate intake, lead review, probation, offer approval, active intern, leave and performance, exit evaluation, certificate / LOR — probation branches Passed, Rejected and Extended.</desc>
+  <rect width="1672" height="941" fill="#faf3e2"/>
+  <rect x="24" y="24" width="1624" height="893" rx="20" fill="none" stroke="#e0d0b4" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="56" y="80" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="700" fill="#221a12">HR Lifecycle</text>
+  <text x="56" y="118" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#6f6152">Demo Care — from candidate intake to certificate / LOR</text>
+  <rect x="1330" y="44" width="286" height="46" rx="23" fill="#0f5f5c"/>
+  <text x="1473" y="74" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#fffdf6" text-anchor="middle">8 stages · 3 outcomes</text>
+
+  <!-- Row 1: stages 01–04 -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="56" y="160" width="352" height="120" rx="14" fill="#fffdf6" stroke="#e0d0b4" stroke-width="2"/>
+    <text x="76" y="196" font-size="17" font-weight="700" fill="#c65a2e">01</text>
+    <text x="232" y="238" font-size="26" font-weight="700" fill="#221a12" text-anchor="middle">Candidate intake</text>
+    <rect x="446" y="160" width="352" height="120" rx="14" fill="#fffdf6" stroke="#e0d0b4" stroke-width="2"/>
+    <text x="466" y="196" font-size="17" font-weight="700" fill="#c65a2e">02</text>
+    <text x="622" y="238" font-size="26" font-weight="700" fill="#221a12" text-anchor="middle">Lead review</text>
+    <rect x="836" y="160" width="352" height="120" rx="14" fill="#fffdf6" stroke="#c65a2e" stroke-width="3"/>
+    <text x="856" y="196" font-size="17" font-weight="700" fill="#c65a2e">03</text>
+    <text x="1012" y="226" font-size="26" font-weight="700" fill="#221a12" text-anchor="middle">Probation</text>
+    <text x="1012" y="256" font-size="17" fill="#c65a2e" text-anchor="middle">HR decides — pass, reject, extend</text>
+    <rect x="1226" y="160" width="352" height="120" rx="14" fill="#fffdf6" stroke="#e0d0b4" stroke-width="2"/>
+    <text x="1246" y="196" font-size="17" font-weight="700" fill="#c65a2e">04</text>
+    <text x="1402" y="238" font-size="26" font-weight="700" fill="#221a12" text-anchor="middle">Offer approval</text>
+  </g>
+  <!-- Row 1 arrows -->
+  <g font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#c65a2e" text-anchor="middle">
+    <text x="427" y="230">→</text>
+    <text x="817" y="230">→</text>
+    <text x="1207" y="230">→</text>
+  </g>
+  <!-- U-turn down to row 2 -->
+  <line x1="1402" y1="280" x2="1402" y2="352" stroke="#c65a2e" stroke-width="3"/>
+  <polygon points="1402,370 1390,350 1414,350" fill="#c65a2e"/>
+
+  <!-- Row 2: stages 05–08 (right to left) -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="1226" y="370" width="352" height="120" rx="14" fill="#fffdf6" stroke="#e0d0b4" stroke-width="2"/>
+    <text x="1246" y="406" font-size="17" font-weight="700" fill="#c65a2e">05</text>
+    <text x="1402" y="448" font-size="26" font-weight="700" fill="#221a12" text-anchor="middle">Active intern</text>
+    <rect x="836" y="370" width="352" height="120" rx="14" fill="#fffdf6" stroke="#e0d0b4" stroke-width="2"/>
+    <text x="856" y="406" font-size="17" font-weight="700" fill="#c65a2e">06</text>
+    <text x="1012" y="448" font-size="26" font-weight="700" fill="#221a12" text-anchor="middle">Leave &amp; performance</text>
+    <rect x="446" y="370" width="352" height="120" rx="14" fill="#fffdf6" stroke="#e0d0b4" stroke-width="2"/>
+    <text x="466" y="406" font-size="17" font-weight="700" fill="#c65a2e">07</text>
+    <text x="622" y="448" font-size="26" font-weight="700" fill="#221a12" text-anchor="middle">Exit evaluation</text>
+    <rect x="56" y="370" width="352" height="120" rx="14" fill="#0f5f5c" stroke="#0f5f5c" stroke-width="2"/>
+    <text x="76" y="406" font-size="17" font-weight="700" fill="#d9eae2">08</text>
+    <text x="232" y="448" font-size="26" font-weight="700" fill="#fffdf6" text-anchor="middle">Certificate / LOR</text>
+  </g>
+  <!-- Row 2 arrows (flow runs right to left) -->
+  <g font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#c65a2e" text-anchor="middle">
+    <text x="1207" y="440">←</text>
+    <text x="817" y="440">←</text>
+    <text x="427" y="440">←</text>
+  </g>
+
+  <!-- Branch panel -->
+  <rect x="56" y="548" width="1560" height="336" rx="16" fill="#fffdf6" stroke="#e0d0b4" stroke-width="2"/>
+  <text x="96" y="598" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#0f5f5c">Probation review — three outcomes</text>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <!-- Passed -->
+    <rect x="96" y="622" width="150" height="40" rx="20" fill="#0f5f5c"/>
+    <text x="171" y="649" font-size="20" font-weight="700" fill="#fffdf6" text-anchor="middle">Passed</text>
+    <rect x="96" y="684" width="472" height="40" rx="10" fill="#d9eae2"/>
+    <text x="112" y="711" font-size="20" fill="#221a12">Offer approval</text>
+    <rect x="96" y="732" width="472" height="40" rx="10" fill="#d9eae2"/>
+    <text x="112" y="759" font-size="20" fill="#221a12">MID generation</text>
+    <rect x="96" y="780" width="472" height="40" rx="10" fill="#d9eae2"/>
+    <text x="112" y="807" font-size="20" fill="#221a12">Offer letter sent</text>
+    <rect x="96" y="828" width="472" height="40" rx="10" fill="#d9eae2"/>
+    <text x="112" y="855" font-size="20" fill="#221a12">Active intern</text>
+    <!-- Rejected -->
+    <rect x="600" y="622" width="150" height="40" rx="20" fill="#c65a2e"/>
+    <text x="675" y="649" font-size="20" font-weight="700" fill="#fffdf6" text-anchor="middle">Rejected</text>
+    <rect x="600" y="684" width="472" height="40" rx="10" fill="#f6ddd0"/>
+    <text x="616" y="711" font-size="20" fill="#221a12">Reconsideration</text>
+    <rect x="600" y="732" width="472" height="40" rx="10" fill="#f6ddd0"/>
+    <text x="616" y="759" font-size="20" fill="#221a12">New probation attempt</text>
+    <rect x="600" y="780" width="472" height="40" rx="10" fill="#f6ddd0"/>
+    <text x="616" y="807" font-size="20" fill="#221a12">HR review again</text>
+    <!-- Extended -->
+    <rect x="1104" y="622" width="150" height="40" rx="20" fill="#e9a13b"/>
+    <text x="1179" y="649" font-size="20" font-weight="700" fill="#221a12" text-anchor="middle">Extended</text>
+    <rect x="1104" y="684" width="472" height="40" rx="10" fill="#fdeeb8"/>
+    <text x="1120" y="711" font-size="20" fill="#221a12">Probation continues</text>
+    <rect x="1104" y="732" width="472" height="40" rx="10" fill="#fdeeb8"/>
+    <text x="1120" y="759" font-size="20" fill="#221a12">HR review again</text>
+  </g>
+
+  <text x="836" y="910" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#6f6152" text-anchor="middle">Demo Care · HR Lifecycle Module · React + Supabase · Role-based access</text>
+</svg>
