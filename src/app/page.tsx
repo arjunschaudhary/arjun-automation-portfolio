@@ -34,15 +34,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <section className="section-pad">
-        <div className="shell operating-section">
-          <div className="section-heading">
-            <div><h2>How I build workflows</h2></div>
-            <p>I trace how data enters the system, where decisions are made, and when a person needs to review the outcome.</p>
-          </div>
-          <SystemMap />
-        </div>
-      </section>
+      <SystemMap />
       <section className="section-pad section-tint" id="tools-and-integrations">
         <div className="shell">
           <div className="section-heading"><h2>Tools &amp; integrations</h2></div>
