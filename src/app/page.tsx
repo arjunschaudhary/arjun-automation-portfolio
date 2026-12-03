@@ -1,9 +1,12 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Clock, MapPin } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock, Database, MapPin, Network, ShieldCheck, Workflow } from "lucide-react";
 import { exploring, integrationGroups, professionalExperience, projects, site } from "@/data/portfolio";
 import { ProjectOrbit } from "@/components/project-orbit";
 import { ProjectCard } from "@/components/project-card";
 import { SystemMap } from "@/components/system-map";
+
+const beyondIcons = { network: Network, database: Database, workflow: Workflow, shield: ShieldCheck } as const;
+const beyondMotion = { network: "nodes", database: "path", workflow: "bars", shield: "stack" } as const;
 
 export default function HomePage() {
   const featured = projects.filter((project) => project.featured);
@@ -43,12 +46,36 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <section className="section-pad">
+      <section className="section-pad" id="beyond-automation">
         <div className="shell">
-          <div className="section-heading"><h2>Currently exploring</h2></div>
-          <div className="exploring-grid">
-            {exploring.map((item) => <article key={item.title}><h3>{item.title}</h3><p>{item.text}</p></article>)}
+          <div className="section-heading">
+            <div><span className="eyebrow">Currently exploring</span><h2>Beyond Automation</h2></div>
+            <p>Exploring the next generation of intelligent, reliable and connected AI systems.</p>
           </div>
+          <div className="beyond-grid">
+            {exploring.map((item) => {
+              const Icon = beyondIcons[item.icon];
+              const motion = beyondMotion[item.icon];
+              return (
+                <article key={item.title} className={`beyond-card${item.spotlight ? " beyond-card-spotlight" : ""}`}>
+                  <div className="beyond-top">
+                    <span className="beyond-icon"><Icon size={22} /></span>
+                    {item.spotlight && <span className="beyond-spotlight-label">Signature direction</span>}
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                  <div className={`beyond-motion beyond-motion-${motion}`} aria-hidden="true">
+                    {motion === "nodes" && <><span /><span /><span /></>}
+                    {motion === "path" && <i />}
+                    {motion === "bars" && <><i /><i /><i /></>}
+                    {motion === "stack" && <><i /><i /><i /></>}
+                  </div>
+                  <div className="beyond-tags">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+                </article>
+              );
+            })}
+          </div>
+          <p className="beyond-footer">Active research, learning and experimentation.</p>
         </div>
       </section>
       <section className="section-pad cta-section">

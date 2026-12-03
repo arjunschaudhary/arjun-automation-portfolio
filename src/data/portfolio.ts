@@ -149,7 +149,7 @@ export const projects: Project[] = [
     slug: "hr-lifecycle-recruitment-operations", priority: 4,
     title: "HR Lifecycle / Recruitment Operations System", eyebrow: "Role-based lifecycle application",
     summary: "A production HR operations application spanning candidate intake, reviews, offers, active-intern operations, leave, performance and exit documentation.",
-    status: "Production deployment · protected access", statusTone: "live", featured: false,
+    status: "Production deployment · protected access", statusTone: "live", featured: true,
     liveUrl: "https://hr-funnel.vercel.app", demoLabel: "Open live HR app",
     githubUrl: "https://github.com/arjunschaudhary/hr-lifecycle-hosted",
     video: { src: "/projects/hr-lifecycle-walkthrough.mp4", caption: "Narrated walkthrough of the live HR system — candidate intake to exit, recorded against the production app with demo data.", duration: "3:38" },
@@ -260,10 +260,40 @@ export const professionalExperience = [
   { title: "AI Calling & Appointment Coordination", summary: "Worked on AI-assisted outreach and appointment coordination integrated with existing business processes." },
 ];
 
-export const exploring = [
-  { title: "Freshdesk Communication Consolidation", text: "A shared communication history across WhatsApp, email, webinar forms and feedback for Sales and Delivery views." },
-  { title: "Knowledge Source Aggregation & AI Retrieval", text: "Source inventory, automated ingestion and a centralized knowledge layer for future grounded AI retrieval." },
-  { title: "AI Blog Production System", text: "Research, SEO architecture, source grounding, internal linking, content generation, images and quality checks—still in development." },
+export type Exploration = {
+  title: string;
+  text: string;
+  tags: string[];
+  icon: "network" | "database" | "workflow" | "shield";
+  spotlight?: boolean;
+};
+
+export const exploring: Exploration[] = [
+  {
+    title: "Agentic AI & MCP",
+    text: "Exploring intelligent agents that coordinate tasks, interact with external tools, maintain context and operate with human oversight.",
+    tags: ["LangGraph", "LangChain", "MCP", "Tool Calling", "Multi-Agent Systems"],
+    icon: "network",
+  },
+  {
+    title: "RAG & AI Memory",
+    text: "Exploring context-aware AI systems that retrieve, validate and reason over structured and unstructured knowledge.",
+    tags: ["RAG", "Vector Databases", "Embeddings", "pgvector", "Hybrid Search"],
+    icon: "database",
+  },
+  {
+    title: "AI Automation Architect",
+    text: "Exploring an AI-powered system that translates natural-language business requirements into workflow architectures, integration specifications, database structures and testable automation plans.",
+    tags: ["LLMs", "Structured Outputs", "Workflow Generation", "API Orchestration", "Automated Testing"],
+    icon: "workflow",
+    spotlight: true,
+  },
+  {
+    title: "Reliable & Private AI",
+    text: "Exploring self-hosted language models, cost-efficient inference, AI evaluation, guardrails and production-grade reliability.",
+    tags: ["Ollama", "Hugging Face", "Docker", "LLM Evaluation", "Observability"],
+    icon: "shield",
+  },
 ];
 
 export const integrationGroups = [
