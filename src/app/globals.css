@@ -45,7 +45,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .nav-links { display: flex; gap: 30px; margin-left: auto; color: #5d4f3f; font-size: 15px; }
 .nav-links a, .footer-links a { transition: color .2s ease; }
 .nav-links a:hover, .footer-links a:hover { color: var(--terra); }
-.nav-cta { display: inline-flex; align-items: center; gap: 5px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; font-weight: 650; background: var(--card); }
+/* Header GitHub link uses the same treatment as the orbit logo tiles:
+   one pure-white tile, no border, soft shadow — so it reads as part of
+   the header instead of a stray cream button on cream. Sized for the
+   72px header: ~40px tall, same shadow recipe as .tool. */
+.nav-cta { display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border: 0; border-radius: 12px; font-size: 14px; font-weight: 650; color: var(--ink); background: #ffffff; box-shadow: 0 10px 24px rgba(120, 70, 20, .22), 0 2px 6px rgba(120, 70, 20, .16); }
 
 .hero { position: relative; overflow: hidden; padding-top: 112px; background: radial-gradient(circle at 87% 16%, rgba(198,90,46,.14), transparent 30%), linear-gradient(180deg,#fdf6e7 0%,#f6ecd2 100%); }
 .hero::before { content: ""; position: absolute; inset: 0; opacity: .36; background-image: linear-gradient(rgba(198,90,46,.09) 1px, transparent 1px), linear-gradient(90deg,rgba(198,90,46,.09) 1px,transparent 1px); background-size: 44px 44px; mask-image: linear-gradient(to bottom, black, transparent 82%); pointer-events: none; }
@@ -289,8 +293,8 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 ::selection { color: #fffdf6; background: var(--terra); }
 .site-header { border-color: var(--line); background: rgba(250, 243, 226, .92); }
 .nav-links { color: #5d4f3f; }
-.nav-cta, .button-secondary { color: var(--ink); border-color: var(--line); background: var(--card); }
-.nav-cta:hover, .button-secondary:hover { border-color: #d8a37e; background: #f6ead0; }
+.button-secondary { color: var(--ink); border-color: var(--line); background: var(--card); }
+.button-secondary:hover { border-color: #d8a37e; background: #f6ead0; }
 .button-primary { color: #fffdf6; }
 .button-primary:hover { color: #fffdf6; background: var(--terra-dark); }
 .brand-mark { color: #fffdf6; box-shadow: 0 8px 24px rgba(198, 90, 46, .28); }
@@ -638,8 +642,8 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 
 /* Tactile touches: buttons press in, nav CTA lifts, availability dot breathes. */
 .button:active { transform: translateY(0) scale(.98); }
-.nav-cta { transition: transform .2s ease, border-color .2s ease, background .2s ease; }
-.nav-cta:hover { transform: translateY(-1px); }
+.nav-cta { transition: transform .2s ease, box-shadow .2s ease; }
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(120, 70, 20, .28), 0 3px 8px rgba(120, 70, 20, .18); }
 .contact-link:active { transform: translateY(-1px) scale(.99); }
 .availability i { animation: pulse-dot 2.6s ease-in-out infinite; }
 @keyframes pulse-dot { 0%, 100% { box-shadow: 0 0 0 4px rgba(15,95,92,.14); } 50% { box-shadow: 0 0 0 7px rgba(15,95,92,.07); } }
