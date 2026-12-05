@@ -24,7 +24,7 @@ export function FlowPopup({ project }: { project: Project }) {
   const panelRef = useRef<HTMLDivElement>(null);
   const autoOpenedRef = useRef(false);
   const stepsOnly = project.slug === "hr-lifecycle-recruitment-operations";
-  const shouldAutoOpen = !stepsOnly && project.slug !== "crm-enrichment-engine";
+  const shouldAutoOpen = project.slug !== "crm-enrichment-engine";
   const [open, setOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [stage, setStage] = useState(0);
@@ -65,6 +65,7 @@ export function FlowPopup({ project }: { project: Project }) {
   };
 
   const handleOpen = () => {
+    autoOpenedRef.current = true;
     setOpen(true);
     startPlayback();
   };
@@ -73,12 +74,12 @@ export function FlowPopup({ project }: { project: Project }) {
     startPlayback();
   };
 
-  // Leave the existing auto-open only on other case studies. Featured
-  // HR and CRM readers choose when to open the animation.
+  // Open on case-study entry, except CRM which remains opt-in.
   useEffect(() => {
     if (!shouldAutoOpen || autoOpenedRef.current) return;
-    autoOpenedRef.current = true;
-    const timer = window.setTimeout(() => handleOpen(), 350);
+    const timer = window.setTimeout(() => {
+      if (!autoOpenedRef.current) handleOpen();
+    }, 350);
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

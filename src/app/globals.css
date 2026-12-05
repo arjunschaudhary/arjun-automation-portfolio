@@ -510,45 +510,44 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .project-cta:hover { text-decoration: underline; }
 .project-preview { border-bottom: 1px solid var(--line); }
 
-/* Cards without a preview image (HR Lifecycle, YouTube Automation Studio)
-   used to stretch to their row-mate's height with the link pinned to the
-   bottom, leaving a large empty cream interior. They now get a flow band
-   in the same 16:9 footprint as a preview image, showing the project's
-   own flow steps in the deep-teal workbench style, so the card is full. */
-.project-card-visual { aspect-ratio: 16 / 9; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 22px 24px; border-bottom: 1px solid var(--line); background: linear-gradient(150deg, var(--green), var(--green-dark)); color: #f7efdc; }
-.project-card-visual > span { font-size: 11px; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; color: var(--amber); }
-.project-card-visual ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
-.project-card-visual li { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid rgba(247,239,220,.4); border-radius: 999px; background: rgba(247,239,220,.08); font-size: 12.5px; font-weight: 650; line-height: 1.35; }
-.project-card-visual li b { color: var(--amber); font-weight: 800; }
-/* Flow-band tints per accent (the two cards without a preview image):
-   HR gets a calm deep slate-teal band, YouTube a dark band with a
-   restrained red eyebrow. The other four cards show a preview image,
-   so their bands never render. */
-.project-card[data-accent="hr"] .project-card-visual { background: linear-gradient(150deg, #33565e, #223f45); }
-.project-card[data-accent="hr"] .project-card-visual > span, .project-card[data-accent="hr"] .project-card-visual li b { color: #b9d2cd; }
-/* An editorial cover, not a duplicate of the eight-step animation. */
-.hr-lifecycle-cover.project-card-visual {
-  align-items: center; gap: clamp(12px, 2.6vw, 24px); min-height: 128px; padding: 14px;
-  background: radial-gradient(ellipse at 50% 0%, #406870, transparent 75%), #24464c;
+/* Shared project cover, colored from each card's existing icon accent. */
+.project-cover {
+  --cover-base: #231e1b;
+  --cover-highlight: color-mix(in srgb, var(--accent) 48%, #fff3da);
+  --cover-node: color-mix(in srgb, var(--accent) 26%, var(--cover-base));
+  aspect-ratio: 16 / 9; min-height: 128px; padding: 14px;
+  display: grid; align-content: center; justify-items: center; gap: clamp(12px, 2.6vw, 24px);
+  border-bottom: 1px solid var(--line); color: #f7efdc;
+  background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--accent) 46%, var(--cover-base)), transparent 76%), var(--cover-base);
 }
-.hr-lifecycle-cover .hr-cover-journey {
+.project-card[data-accent="solar"] .project-cover { --cover-base: #352818; }
+.project-card[data-accent="crm"] .project-cover { --cover-base: #35201d; }
+.project-card[data-accent="hr"] .project-cover { --cover-base: #24464c; --cover-highlight: #c0d9d3; }
+.project-card[data-accent="job"] .project-cover { --cover-base: #38271f; }
+.project-card[data-accent="youtube"] .project-cover { --cover-base: #251a19; }
+.project-card[data-accent="case-intake"] .project-cover { --cover-base: #252b4b; }
+.project-cover > span {
+  color: var(--cover-highlight); font-size: 11px; font-weight: 750; letter-spacing: .11em;
+  text-transform: uppercase; text-align: center;
+}
+.project-cover-journey {
   width: min(100%, 310px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0; position: relative; isolation: isolate;
+  position: relative; isolation: isolate; list-style: none; margin: 0; padding: 0;
 }
-.hr-cover-journey::before {
+.project-cover-journey::before {
   content: ""; position: absolute; top: 22px; inset-inline: calc(100% / 6); z-index: -1;
-  border-top: 1px dashed rgba(218, 235, 224, .58);
+  border-top: 1px dashed color-mix(in srgb, var(--cover-highlight) 58%, transparent);
 }
-.hr-cover-journey li {
-  display: grid; justify-items: center; gap: 7px; padding: 0; border: 0; background: none;
+.project-cover-journey li {
+  display: grid; justify-items: center; align-content: start; gap: 7px;
+  min-width: 0; padding-inline: 3px; font-size: 12.5px; text-align: center;
 }
-.hr-cover-journey li > span {
+.project-cover-journey li > span {
   display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px;
-  border: 1px solid #91b5ae; background: #2a4e54; color: #e7f0e5;
+  border: 1px solid color-mix(in srgb, var(--cover-highlight) 65%, var(--cover-base));
+  background: var(--cover-node); color: var(--cover-highlight);
 }
-.project-card[data-accent="hr"] .hr-cover-journey li b { color: #f7efdc; font-weight: 650; }
-.project-card[data-accent="youtube"] .project-card-visual { background: linear-gradient(150deg, #2b2622, #171412); }
-.project-card[data-accent="youtube"] .project-card-visual > span, .project-card[data-accent="youtube"] .project-card-visual li b { color: #ff6b61; }
+.project-cover-journey b { font-weight: 650; line-height: 1.25; overflow-wrap: anywhere; }
 /* The workflow map spans the full shell width — the old 740px cap left
    most of the section empty. */
 .operating-section .system-map { max-width: none; }
