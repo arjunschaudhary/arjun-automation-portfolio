@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Contact, FileText, Inbox, MessageCircle, Play, Sun } from "lucide-react";
+import { ArrowRight, Contact, FileCheck2, FileText, Inbox, MessageCircle, Play, Sun, UsersRound } from "lucide-react";
 import type { Project } from "@/data/portfolio";
 
 /* Hybrid card themes: one shared card + hover language, one accent +
@@ -10,11 +10,24 @@ import type { Project } from "@/data/portfolio";
    status line, so it shows on image cards and flow-band cards alike. */
 const accentMotifs = { solar: Sun, crm: Contact, hr: FileText, job: MessageCircle, youtube: Play, "case-intake": Inbox } as const;
 
+function HrLifecycleCover() {
+  return (
+    <div className="project-card-visual hr-lifecycle-cover">
+      <span>Recruitment operations</span>
+      <ol className="hr-cover-journey">
+        <li><span aria-hidden="true"><Inbox size={21} /></span><b>Intake</b></li>
+        <li><span aria-hidden="true"><UsersRound size={21} /></span><b>Internship</b></li>
+        <li><span aria-hidden="true"><FileCheck2 size={21} /></span><b>Exit</b></li>
+      </ol>
+    </div>
+  );
+}
+
 export function ProjectCard({ project }: { project: Project }) {
   const Motif = accentMotifs[project.accent];
   return (
     <article className="project-card" data-accent={project.accent}>
-      {project.preview ? (
+      {project.slug === "hr-lifecycle-recruitment-operations" ? <HrLifecycleCover /> : project.preview ? (
         <Image
           className="project-preview"
           src={project.preview.src}

@@ -526,6 +526,27 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
    so their bands never render. */
 .project-card[data-accent="hr"] .project-card-visual { background: linear-gradient(150deg, #33565e, #223f45); }
 .project-card[data-accent="hr"] .project-card-visual > span, .project-card[data-accent="hr"] .project-card-visual li b { color: #b9d2cd; }
+/* An editorial cover, not a duplicate of the eight-step animation. */
+.hr-lifecycle-cover.project-card-visual {
+  align-items: center; gap: clamp(12px, 2.6vw, 24px); min-height: 128px; padding: 14px;
+  background: radial-gradient(ellipse at 50% 0%, #406870, transparent 75%), #24464c;
+}
+.hr-lifecycle-cover .hr-cover-journey {
+  width: min(100%, 310px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0; position: relative; isolation: isolate;
+}
+.hr-cover-journey::before {
+  content: ""; position: absolute; top: 22px; inset-inline: calc(100% / 6); z-index: -1;
+  border-top: 1px dashed rgba(218, 235, 224, .58);
+}
+.hr-cover-journey li {
+  display: grid; justify-items: center; gap: 7px; padding: 0; border: 0; background: none;
+}
+.hr-cover-journey li > span {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px;
+  border: 1px solid #91b5ae; background: #2a4e54; color: #e7f0e5;
+}
+.project-card[data-accent="hr"] .hr-cover-journey li b { color: #f7efdc; font-weight: 650; }
 .project-card[data-accent="youtube"] .project-card-visual { background: linear-gradient(150deg, #2b2622, #171412); }
 .project-card[data-accent="youtube"] .project-card-visual > span, .project-card[data-accent="youtube"] .project-card-visual li b { color: #ff6b61; }
 /* The workflow map spans the full shell width — the old 740px cap left
@@ -939,4 +960,20 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
   .hr-technical-steps { gap: 18px; }
   .hr-technical-steps li:nth-child(3n):not(:last-child) .hr-technical-arrow { display: block; }
   .hr-technical-arrow { right: calc(50% - 7px); top: auto; bottom: -17px; transform: rotate(90deg); }
+}
+
+
+/* HR keeps the animation focused on the main lifecycle. */
+.flow-popup-steps-only { width: min(620px, calc(100% - 24px)); }
+.flow-popup-steps-only .flow-popup-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.flow-popup-steps-only .flow-popup-step { height: 100%; grid-template-columns: auto minmax(0, 1fr); }
+.flow-popup-steps-only .flow-popup-step strong { overflow-wrap: anywhere; }
+.flow-popup-steps-only .flow-popup-controls .button { flex: 0 0 auto; }
+.flow-popup-steps-only .flow-popup-progress { margin-left: auto; }
+@media (max-width: 360px) {
+  .flow-popup-steps-only .flow-popup-steps { gap: 6px; }
+  .flow-popup-steps-only .flow-popup-step { padding-inline: 6px; gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-popup-steps-only .flow-popup-step { transition: none; }
 }

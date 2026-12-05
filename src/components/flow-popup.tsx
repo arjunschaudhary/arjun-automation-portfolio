@@ -10,7 +10,8 @@ import type { Project } from "@/data/portfolio";
  * (Case Intake to Handoff, CRM Enrichment Engine).
  *
  * The popup plays the project's own flow steps in order, then its
- * readiness branches, then the flow diagram image. Nothing is invented:
+ * readiness branches, then the flow diagram image, except HR which
+ * shows only the main sequence. Nothing is invented:
  * steps, branches and the image all come from the project's entry in
  * src/data/portfolio.ts.
  *
@@ -22,14 +23,19 @@ export function FlowPopup({ project }: { project: Project }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const autoOpenedRef = useRef(false);
-  const shouldAutoOpen = !["hr-lifecycle-recruitment-operations", "crm-enrichment-engine"].includes(project.slug);
+  const stepsOnly = project.slug === "hr-lifecycle-recruitment-operations";
+  const shouldAutoOpen = !stepsOnly && project.slug !== "crm-enrichment-engine";
   const [open, setOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [stage, setStage] = useState(0);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  const branches = stepsOnly ? undefined : project.branches;
+  const diagram = stepsOnly ? undefined : project.diagram;
 
   const branchStage = project.flow.length;
-  const diagramStage = branchStage + (project.branches ? 1 : 0);
-  const totalStages = diagramStage + (project.diagram ? 1 : 0);
+  const diagramStage = branchStage + (branches ? 1 : 0);
+  const totalStages = diagramStage + (diagram ? 1 : 0);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -53,7 +59,8 @@ export function FlowPopup({ project }: { project: Project }) {
 
   const startPlayback = () => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setStage(reduced ? totalStages : 0);
+    setReducedMotion(reduced);
+    setStage(reduced ? totalStages : stepsOnly ? 1 : 0);
     setPlaying(!reduced);
   };
 
@@ -77,7 +84,9 @@ export function FlowPopup({ project }: { project: Project }) {
   }, []);
 
   const progress =
-    stage === 0
+    stepsOnly && stage >= totalStages && !playing
+      ? `${totalStages} stages complete`
+      : stage === 0
       ? "Ready to play"
       : stage <= branchStage
       ? `Step ${Math.min(stage, project.flow.length)} of ${project.flow.length}`
@@ -92,7 +101,7 @@ export function FlowPopup({ project }: { project: Project }) {
       </button>
       <dialog
         ref={dialogRef}
-        className="quick-view-dialog flow-popup-dialog"
+        className={`quick-view-dialog flow-popup-dialog${stepsOnly ? " flow-popup-steps-only" : ""}`}
         aria-label={`${project.title} — animated flow`}
         onClose={() => {
           setOpen(false);
@@ -110,14 +119,15 @@ export function FlowPopup({ project }: { project: Project }) {
             <X size={18} />
           </button>
           <span className="eyebrow">Animated flow</span>
-          <h2>{project.title}</h2>
+          <h2>{stepsOnly ? "HR Lifecycle" : project.title}</h2>
           <p>{project.summary}</p>
 
           <div className="flow-popup-steps" aria-live="polite">
             {project.flow.map((step, index) => {
               const revealed = stage > index;
-              const isActive = stage === index + 1;
-              const isDone = stage > index + 1;
+              const complete = stepsOnly && stage >= totalStages && !playing;
+              const isActive = stage === index + 1 && !complete;
+              const isDone = stage > index + 1 || complete;
               return (
                 <div key={step}>
                   <div
@@ -136,11 +146,11 @@ export function FlowPopup({ project }: { project: Project }) {
             })}
           </div>
 
-          {project.branches && stage > branchStage && (
+          {branches && stage > branchStage && (
             <div className="flow-popup-branches">
               <div className="branch-divider"><span>Branching paths</span></div>
               <div className="branch-grid">
-                {project.branches.map((branch) => (
+                {branches.map((branch) => (
                   <div className="branch" key={branch.label}>
                     <strong>{branch.label}</strong>
                     {branch.steps.map((step, index) => (
@@ -155,9 +165,9 @@ export function FlowPopup({ project }: { project: Project }) {
             </div>
           )}
 
-          {project.diagram && stage > diagramStage && (
+          {diagram && stage > diagramStage && (
             <figure className={`flow-popup-diagram${project.diagramMobile ? " has-mobile-diagram" : ""}`}>
-              <Image className="flow-diagram-desktop" src={project.diagram.src} alt={project.diagram.alt} width={1672} height={941} />
+              <Image className="flow-diagram-desktop" src={diagram.src} alt={diagram.alt} width={1672} height={941} />
               {project.diagramMobile && (
                 <Image className="flow-diagram-mobile" src={project.diagramMobile.src} alt={project.diagramMobile.alt} width={800} height={1600} />
               )}
@@ -165,13 +175,18 @@ export function FlowPopup({ project }: { project: Project }) {
           )}
 
           <div className="flow-popup-controls">
-            <button type="button" className="button button-primary" onClick={() => setPlaying((p) => !p)} disabled={stage >= totalStages && !playing}>
-              {playing ? <><Pause size={16} /> Pause</> : <><Play size={16} /> Play</>}
-            </button>
-            <button type="button" className="button button-secondary" onClick={handleReplay}>
-              <RotateCcw size={16} /> Replay
-            </button>
-            {project.slug === "hr-lifecycle-recruitment-operations" && project.diagram && <a className="button button-secondary" href={project.diagram.src} target="_blank" rel="noreferrer">View full diagram</a>}
+            {stepsOnly ? !reducedMotion && (
+              <button type="button" className="button button-secondary" onClick={() => stage >= totalStages ? handleReplay() : setPlaying((p) => !p)}>
+                {playing ? <><Pause size={16} /> Pause</> : stage >= totalStages ? <><RotateCcw size={16} /> Replay</> : <><Play size={16} /> Resume</>}
+              </button>
+            ) : <>
+              <button type="button" className="button button-primary" onClick={() => setPlaying((p) => !p)} disabled={stage >= totalStages && !playing}>
+                {playing ? <><Pause size={16} /> Pause</> : <><Play size={16} /> Play</>}
+              </button>
+              <button type="button" className="button button-secondary" onClick={handleReplay}>
+                <RotateCcw size={16} /> Replay
+              </button>
+            </>}
             <span className="flow-popup-progress">{progress}</span>
           </div>
         </div>
