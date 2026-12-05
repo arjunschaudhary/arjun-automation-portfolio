@@ -905,3 +905,38 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .case-delivery h3 { margin: 0 0 8px; font-size: 17px; line-height: 1.3; }
 .case-delivery article p { font-size: 15px; line-height: 1.65; }
 #guided-walkthrough, #system-architecture { scroll-margin-top: 90px; }
+
+/* HR-only technical diagram: use the portfolio's existing visual tokens. */
+.hr-technical-flow { margin-top: 24px; padding: clamp(18px, 3.2vw, 34px); border: 1px solid var(--line); border-radius: 22px; background: var(--card); }
+.hr-technical-details { margin-top: 8px; }
+.hr-technical-details summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; font-family: "Clash", sans-serif; font-size: clamp(20px, 2.5vw, 30px); font-weight: 600; line-height: 1.2; cursor: pointer; list-style: none; }
+.hr-technical-details summary::-webkit-details-marker { display: none; }
+.hr-technical-details summary:focus-visible { outline: 2px solid var(--terra-dark); outline-offset: 4px; border-radius: 4px; }
+.hr-technical-details summary svg { flex: none; color: var(--terra-dark); }
+.hr-technical-details[open] summary svg { transform: rotate(180deg); }
+.hr-technical-body { padding-top: 8px; }
+.hr-technical-steps, .hr-technical-branches { list-style: none; margin: 20px 0; padding: 0; display: grid; gap: 15px; }
+.hr-technical-steps { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.hr-technical-steps li { position: relative; min-width: 0; }
+.hr-technical-step { min-height: 100%; padding: 13px; border-radius: 14px; border: 1px solid var(--line); background: var(--paper); }
+.hr-technical-step h4 { margin: 6px 0; font-size: 16px; line-height: 1.18; }
+.hr-technical-step p, .hr-technical-branches span, .hr-technical-note p { font-size: 14px; line-height: 1.42; }
+.hr-technical-arrow { position: absolute; right: -15px; top: 48%; color: var(--terra-dark); }
+.hr-technical-branches { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 10px; }
+.hr-technical-branches li { padding: 11px 13px; border: 1px solid var(--line); border-radius: 12px; display: grid; gap: 3px; }
+.hr-technical-branches li[data-tone="pass"] { background: var(--mint); color: var(--green-dark); }
+.hr-technical-branches li[data-tone="extend"] { background: var(--note); }
+.hr-technical-branches li[data-tone="reject"] { background: var(--terra-soft); color: var(--terra-dark); }
+.hr-technical-note { display: flex; align-items: flex-start; gap: 8px; color: var(--green-dark); }
+.hr-technical-note svg { flex: none; margin-top: 2px; }
+.hr-technical-flow > .button { margin-top: 18px; }
+@media (max-width: 1000px) {
+  .hr-technical-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hr-technical-steps li:nth-child(3n) .hr-technical-arrow { display: none; }
+}
+@media (max-width: 600px) {
+  .hr-technical-steps, .hr-technical-branches { grid-template-columns: 1fr; }
+  .hr-technical-steps { gap: 18px; }
+  .hr-technical-steps li:nth-child(3n):not(:last-child) .hr-technical-arrow { display: block; }
+  .hr-technical-arrow { right: calc(50% - 7px); top: auto; bottom: -17px; transform: rotate(90deg); }
+}
