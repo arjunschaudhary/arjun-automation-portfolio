@@ -10,8 +10,8 @@ import type { Project } from "@/data/portfolio";
  * (Case Intake to Handoff, CRM Enrichment Engine).
  *
  * The popup plays the project's own flow steps in order, then its
- * readiness branches, then the flow diagram image, except HR which
- * shows only the main sequence. Nothing is invented:
+ * readiness branches, then the flow diagram image, except HR and
+ * Solar, which show only the main sequence. Nothing is invented:
  * steps, branches and the image all come from the project's entry in
  * src/data/portfolio.ts.
  *
@@ -23,7 +23,9 @@ export function FlowPopup({ project }: { project: Project }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const autoOpenedRef = useRef(false);
-  const stepsOnly = project.slug === "hr-lifecycle-recruitment-operations";
+  const stepsOnly =
+    project.slug === "hr-lifecycle-recruitment-operations" ||
+    project.slug === "solar-epc-operations-command-center";
   const shouldAutoOpen = project.slug !== "crm-enrichment-engine";
   const [open, setOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -120,7 +122,7 @@ export function FlowPopup({ project }: { project: Project }) {
             <X size={18} />
           </button>
           <span className="eyebrow">Animated flow</span>
-          <h2>{stepsOnly ? "HR Lifecycle" : project.title}</h2>
+          <h2>{project.slug === "hr-lifecycle-recruitment-operations" ? "HR Lifecycle" : project.title}</h2>
           <p>{project.summary}</p>
 
           <div className="flow-popup-steps" aria-live="polite">

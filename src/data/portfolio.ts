@@ -9,6 +9,9 @@ export type Project = {
   deliveryStory?: { heading: string; copy: string }[];
   validation?: string;
   screenshots?: { src: string; alt: string; caption: string; width: number; height: number }[];
+  carousel?: boolean;
+  screenshotsHeading?: string;
+  screenshotsCopy?: string;
   liveUrl?: string; demoLabel?: string; githubUrl?: string; stack: string[];
   sources: string[]; flow: string[]; overview: string; problem: string; role: string;
   logic: string[]; integrations: string[]; challenges: string[]; testing: string[];
@@ -61,9 +64,27 @@ export const projects: Project[] = [
     status: "Public portfolio application · synthetic data", statusTone: "live", featured: false,
     liveUrl: "https://solar-v2-private.vercel.app", demoLabel: "Open live Solar app",
     preview: { src: "/projects/solar-operations.webp", alt: "Solar command center with synthetic operational records" },
+    diagram: { src: "/projects/solar-epc-flow.svg", alt: "Solar EPC flow: validate and dedupe, lead intelligence, assign owner, follow up, site visit, versioned proposal, human approval, and delivery tracking, then Accepted, Declined or Needs review branches" },
+    diagramMobile: { src: "/projects/solar-epc-flow-mobile.svg", alt: "Vertical Solar EPC flow with Accepted, Declined, and Needs review outcomes" },
+    carousel: true,
+    screenshotsHeading: "Live workflows",
+    screenshotsCopy: "The six n8n workflows behind the system, captured from the live instance.",
+    screenshots: [
+      { src: "/projects/solar-n8n-01-enquiry-intake.webp", alt: "n8n Enquiry intake workflow: form rows normalised, deduped and queued", caption: "Enquiry intake — form rows normalised, deduped and queued.", width: 2048, height: 919 },
+      { src: "/projects/solar-n8n-02-followup-queue.webp", alt: "n8n Follow-up queue workflow: due follow-ups queued every 15 minutes", caption: "Follow-up queue — due follow-ups queued every 15 minutes.", width: 1220, height: 879 },
+      { src: "/projects/solar-n8n-03-email-delivery.webp", alt: "n8n Email delivery workflow: proposal PDFs and plain emails sent with outcome tracking", caption: "Email delivery — proposal PDFs and plain emails sent, with outcomes tracked.", width: 2048, height: 795 },
+      { src: "/projects/solar-n8n-04-site-visit-calendar.webp", alt: "n8n Site visit calendar workflow: calendar events created, updated and cancelled from the queue", caption: "Site visit calendar — events created, updated and cancelled from the queue.", width: 2047, height: 753 },
+      { src: "/projects/solar-n8n-05-proposal-documents.webp", alt: "n8n Proposal documents workflow: versioned Google Docs and PDFs generated privately", caption: "Proposal documents — versioned Google Docs and PDFs generated privately.", width: 2048, height: 732 },
+      { src: "/projects/solar-n8n-06-manager-summary.webp", alt: "n8n Manager summary workflow: one daily summary queued at 18:00 IST", caption: "Manager summary — one daily summary queued at 18:00 IST.", width: 1220, height: 1161 },
+    ],
     stack: ["Next.js", "n8n", "Google Sheets", "Apps Script", "Gmail", "Calendar", "Drive", "Docs"],
     sources: ["Form intake", "Public demo workspace"],
     flow: ["Validate & dedupe", "Lead intelligence", "Assign owner", "Follow up", "Site visit", "Version proposal", "Human approval", "Deliver & track"],
+    branches: [
+      { label: "Accepted", steps: ["Proposal shared", "Acceptance recorded", "Converted"] },
+      { label: "Declined", steps: ["Proposal declined", "Enquiry marked Lost", "Pending work stopped"] },
+      { label: "Needs review", steps: ["Send outcome uncertain", "Held — never auto-retried", "Operator verifies + reconciles"] },
+    ],
     overview: "The command center turns a multi-stage Solar EPC process into one traceable operating flow. The public application is an isolated portfolio workspace using fictional records; practice changes do not affect Google Sheets or client communications. The embedded case-study demo remains available as a guided preview.",
     problem: "Enquiries, follow-ups, site activity, proposal revisions and handoffs can fragment across forms, sheets, documents and inboxes. The system needed a shared operational state without allowing automation to bypass important approvals.",
     role: "I designed the V2 system architecture, built the protected interface and Apps Script bridge, connected the Google Workspace and n8n layers, and tested the end-to-end operating paths.",
