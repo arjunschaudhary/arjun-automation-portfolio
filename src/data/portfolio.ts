@@ -9,6 +9,9 @@ export type Project = {
   deliveryStory?: { heading: string; copy: string }[];
   validation?: string;
   screenshots?: { src: string; alt: string; caption: string; width: number; height: number }[];
+  carousel?: boolean;
+  screenshotsHeading?: string;
+  screenshotsCopy?: string;
   liveUrl?: string; demoLabel?: string; githubUrl?: string; stack: string[];
   sources: string[]; flow: string[]; overview: string; problem: string; role: string;
   logic: string[]; integrations: string[]; challenges: string[]; testing: string[];
@@ -63,6 +66,9 @@ export const projects: Project[] = [
     preview: { src: "/projects/solar-operations.webp", alt: "Solar command center with synthetic operational records" },
     diagram: { src: "/projects/solar-epc-flow.svg", alt: "Solar EPC flow: validate and dedupe, lead intelligence, assign owner, follow up, site visit, versioned proposal, human approval, and delivery tracking, then Accepted, Declined or Needs review branches" },
     diagramMobile: { src: "/projects/solar-epc-flow-mobile.svg", alt: "Vertical Solar EPC flow with Accepted, Declined, and Needs review outcomes" },
+    carousel: true,
+    screenshotsHeading: "Live demo",
+    screenshotsCopy: "Captured from the public demo app with synthetic records.",
     stack: ["Next.js", "n8n", "Google Sheets", "Apps Script", "Gmail", "Calendar", "Drive", "Docs"],
     sources: ["Form intake", "Public demo workspace"],
     flow: ["Validate & dedupe", "Lead intelligence", "Assign owner", "Follow up", "Site visit", "Version proposal", "Human approval", "Deliver & track"],

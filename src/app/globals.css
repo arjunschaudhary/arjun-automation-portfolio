@@ -911,6 +911,31 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .validation-gallery .shot-frame img { width: 100%; height: 100%; object-fit: contain; }
 .validation-gallery figcaption { color: var(--muted); font-size: 14px; line-height: 1.55; }
 
+/* Screenshot carousel (projects with carousel: true, e.g. Solar EPC).
+   Manual controls only — no autoplay. The active dot and arrow hover use
+   the project's accent, mapped the same way as .project-card above. */
+.screenshot-carousel { --accent: var(--terra); margin-top: 28px; }
+.screenshot-carousel[data-accent="solar"] { --accent: #e9a13b; }
+.screenshot-carousel[data-accent="crm"] { --accent: #ff7a59; }
+.screenshot-carousel[data-accent="hr"] { --accent: #33565e; }
+.screenshot-carousel[data-accent="job"] { --accent: #d97757; }
+.screenshot-carousel[data-accent="youtube"] { --accent: #d92b20; }
+.screenshot-carousel[data-accent="case-intake"] { --accent: #5560a0; }
+.screenshot-carousel figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.screenshot-carousel .shot-frame { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.screenshot-carousel .shot-frame img { width: 100%; height: 100%; object-fit: contain; }
+.screenshot-carousel figcaption { color: var(--muted); font-size: 14px; line-height: 1.55; }
+.carousel-controls { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+.carousel-arrow { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: var(--card); cursor: pointer; }
+.carousel-arrow:hover { border-color: var(--accent); color: var(--accent); }
+.carousel-dots { display: flex; gap: 8px; margin-inline: auto; }
+.carousel-dot { width: 10px; height: 10px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--soft); cursor: pointer; }
+.carousel-dot.is-active { border-color: var(--accent); background: var(--accent); }
+.carousel-count { color: var(--muted); font-size: 13px; font-weight: 650; }
+@media (max-width: 760px) {
+  .carousel-controls { gap: 10px; }
+}
+
 /* Guided walkthrough video (case-study pages with project.video). */
 .walkthrough { margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .walkthrough video { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
