@@ -1,5 +1,5 @@
 export type Project = {
-  slug: string; accent: "solar" | "crm" | "hr" | "job" | "youtube" | "case-intake";
+  slug: string; accent: "solar" | "crm" | "hr" | "job" | "youtube" | "case-intake" | "game";
   priority: number; title: string; eyebrow: string; summary: string;
   status: string; statusTone: "live" | "built" | "progress"; featured: boolean;
   preview?: { src: string; alt: string };
@@ -241,6 +241,26 @@ export const projects: Project[] = [
       { label: "Review Needed", steps: ["Assign Ops Manager", "Set review due date", "Save Review handoff"] },
       { label: "Incomplete / other", steps: ["Onboarding Team", "Waiting on Clarification", "Save Incomplete handoff — due +3 days"] },
     ],
+  },
+  {
+    slug: "hand-legends", accent: "game", priority: 7,
+    title: "Hand Legends", eyebrow: "Personal project · real-time game systems",
+    summary: "An original 3D arena-fighting game with five distinctive hand-shaped fighters, physics-based combat, CPU opponents, Gauntlet and same-device two-player modes.",
+    status: "Hosted browser demo · personal project", statusTone: "live", featured: false,
+    liveUrl: "https://hand-legends-arjun.vegetarjun.chatgpt.site/", demoLabel: "Play Hand Legends",
+    stack: ["Godot 4", "GDScript", "Blender", "WebAssembly", "WebGL", "Physics simulation"],
+    sources: ["Keyboard / touch input", "Fighter state and ability rules"],
+    flow: ["Read inputs", "Update fighter state", "Simulate arena", "Resolve contacts", "Render combat", "Resolve round"],
+    overview: "Hand Legends turns a childhood hand-fighting game into a playable 3D arena prototype. Five hand-shaped fighters have different movement styles and attacks. Players compete to knock their opponent out of the arena or deplete their health.",
+    problem: "The challenge was to preserve recognizable hand poses while making real-time movement, attacks and physics predictable and responsive, particularly on lower-powered devices.",
+    role: "I defined the original game concept, fighter identities and mechanics, and iterated on the game through AI-assisted engineering and direct playtesting.",
+    logic: ["Use buffered inputs and target assistance to make abilities easier to execute.", "Resolve knockback and ring-outs using real-time physics.", "Keep fighter abilities, cooldowns and counterplay distinct.", "Adapt browser rendering quality to protect responsiveness."],
+    integrations: ["Godot 4", "GDScript", "Blender", "WebAssembly / WebGL"],
+    challenges: ["Balancing distinct hand fighters without erasing their unique movement.", "Keeping input, physics and visual feedback aligned during close fights.", "Reducing rendering and update costs for lower-powered devices."],
+    testing: ["Automated combat, collision, movement and arena regression checks across development builds.", "Keyboard and simulated mobile multi-touch input checks.", "Iterative CPU matchup and performance comparisons. The latest hosted edition awaits additional real-device verification."],
+    result: "The hosted browser edition includes solo fights, Gauntlet and same-device local multiplayer, with improved rock visuals. Remote online 1v1 is still in development. Browser play requires WebGL2, and performance depends on the device.",
+    decisions: ["Keep the recognizable anatomy of each hand as the game's visual identity.", "Improve controls before changing damage and balance.", "Separate visual effects from combat outcomes and offer lighter rendering for slower devices."],
+    metric: { value: "5", label: "Fighters", note: "Distinct hand shapes, movement styles and character powers." },
   },
 ];
 
