@@ -112,6 +112,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .project-card[data-accent="job"] { --accent: #d97757; }
 .project-card[data-accent="youtube"] { --accent: #d92b20; }
 .project-card[data-accent="case-intake"] { --accent: #5560a0; }
+.project-card[data-accent="game"] { --accent: #c79443; }
 /* At-rest accent top line, as a real border — NOT an inset box-shadow:
    the preview image / flow band fills the card to its top edge and
    paints over an inset shadow, so the shadow line was invisible
@@ -526,6 +527,7 @@ body { background: radial-gradient(circle at 84% 3%, rgba(198, 90, 46, .12), tra
 .project-card[data-accent="job"] .project-cover { --cover-base: #38271f; }
 .project-card[data-accent="youtube"] .project-cover { --cover-base: #251a19; }
 .project-card[data-accent="case-intake"] .project-cover { --cover-base: #252b4b; }
+.project-card[data-accent="game"] .project-cover { --cover-base: #312a21; }
 .project-cover > span {
   color: var(--cover-highlight); font-size: 11px; font-weight: 750; letter-spacing: .11em;
   text-transform: uppercase; text-align: center;

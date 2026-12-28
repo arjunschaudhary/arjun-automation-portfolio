@@ -1,12 +1,12 @@
 import Link from "next/link";
 import {
   ArrowRight, CalendarCheck, ClipboardCheck, Contact, Database, FileCheck2, FileText,
-  GitBranch, Inbox, ListChecks, MapPin, MessageCircle, Play, Search, Sun,
+  Gamepad2, GitBranch, Inbox, ListChecks, MapPin, MessageCircle, Play, Search, Sun, Swords, Trophy,
   UsersRound, Video, WandSparkles, type LucideIcon,
 } from "lucide-react";
 import type { Project } from "@/data/portfolio";
 
-const accentMotifs = { solar: Sun, crm: Contact, hr: FileText, job: MessageCircle, youtube: Play, "case-intake": Inbox } as const;
+const accentMotifs = { solar: Sun, crm: Contact, hr: FileText, job: MessageCircle, youtube: Play, "case-intake": Inbox, game: Gamepad2 } as const;
 
 const covers = {
   solar: { title: "Solar operations", steps: [["Enquiry", Inbox], ["Site visit", MapPin], ["Proposal", FileCheck2]] },
@@ -15,6 +15,7 @@ const covers = {
   job: { title: "AI job outreach", steps: [["Discover", Search], ["Assess fit", ListChecks], ["Draft", FileText]] },
   youtube: { title: "Video production", steps: [["Plan", ListChecks], ["Render", Video], ["Review", ClipboardCheck]] },
   "case-intake": { title: "Case routing", steps: [["Intake", Inbox], ["Route", GitBranch], ["Handoff", CalendarCheck]] },
+  game: { title: "3D arena combat", steps: [["Choose", Gamepad2], ["Fight", Swords], ["Win", Trophy]] },
 } satisfies Record<Project["accent"], { title: string; steps: [string, LucideIcon][] }>;
 
 function ProjectCover({ accent }: { accent: Project["accent"] }) {
